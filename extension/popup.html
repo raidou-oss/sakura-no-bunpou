@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Postul</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f1f1f1);--grey:light-dark(#666,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--red:#e4002b}
+*{box-sizing:border-box}
+body{margin:0;width:340px;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;border-top:5px solid var(--ink)}
+header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+header img{width:22px;height:22px}
+header b{font-size:18px;font-weight:800}
+#status{margin-inline-start:auto;font-size:12px;color:var(--grey)}
+section{padding:12px 14px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+h2{font-size:13px;margin:0;color:var(--grey);font-weight:700}
+select,input{width:100%;font:inherit;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:38px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;padding:6px 12px}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px}.row button{flex:1}
+#msg{margin:0;font-size:13px;min-height:19px}
+.note{font-size:12px;color:var(--grey);margin:0}
+details summary{cursor:pointer;color:var(--grey);font-size:12px}
+</style>
+</head>
+<body>
+<header><img src="icons/48.png" alt=""><b>Postul</b><span id="status">…</span></header>
+<section>
+  <h2>Candidature à finaliser</h2>
+  <select id="app"></select>
+  <button class="red" id="fill">Remplir cette page</button>
+  <div class="row"><button class="ghost" id="done">J'ai postulé</button></div>
+  <p id="msg"></p>
+  <p class="note">L'extension remplit les champs et joint ton CV et ta lettre. Vérifie, puis clique toi-même sur le bouton d'envoi du site.</p>
+</section>
+<section>
+  <h2>Ton profil</h2>
+  <button class="ghost" id="grab">Envoyer cette page à mon profil Postul</button>
+  <p class="note">Ouvre ton profil Indeed ou LinkedIn, puis envoie la page : dans Postul, onglet Profil, l'IA s'en sert pour remplir ton profil.</p>
+</section>
+<section>
+  <details><summary>Adresse du serveur Postul</summary>
+    <div class="row" style="margin-top:6px"><input id="server" value="http://localhost:3000"><button class="ghost" id="save">OK</button></div>
+  </details>
+</section>
+<script src="fill.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

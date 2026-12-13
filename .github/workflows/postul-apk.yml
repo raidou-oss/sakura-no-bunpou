@@ -1,0 +1,52 @@
+# Compile l'appli Android à chaque envoi sur GitHub et publie l'APK à télécharger depuis le téléphone :
+# https://github.com/<ton-compte>/<ce-depot>/releases/latest/download/Postul.apk
+name: APK Postul
+
+on:
+  push:
+    branches: [main, postul]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Installer Capacitor et les plugins
+        working-directory: mobile
+        run: npm ci
+
+      - name: Copier l'interface dans le projet Android
+        working-directory: mobile
+        run: npx cap sync android
+
+      - name: Compiler l'APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Nommer le fichier
+        run: cp mobile/android/app/build/outputs/apk/debug/app-debug.apk Postul.apk
+
+      - name: Publier l'APK (onglet Releases du dépôt)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: postul-apk-${{ github.run_number }}
+          name: Postul — APK n°${{ github.run_number }}
+          body: Télécharge Postul.apk depuis ton téléphone, puis ouvre-le pour l'installer.
+          files: Postul.apk
+          make_latest: false

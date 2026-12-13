@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Postul – assistant de candidature",
+  "version": "0.1.0",
+  "description": "Sur le site d'un recruteur où tu es connecté, remplit le formulaire et joint le CV et la lettre préparés par Postul. C'est toi qui envoies.",
+  "action": {
+    "default_title": "Postul",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*"]
+}
