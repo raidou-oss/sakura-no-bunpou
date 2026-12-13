@@ -92,7 +92,12 @@ main{overflow:auto}
       <label class="f full">Trier par<select id="s-sort"><option value="match">Meilleur match avec mon profil</option><option value="date">Plus récentes</option></select></label>
       <label class="switch full"><input type="checkbox" id="s-direct" checked>Seulement les offres où l'appli envoie la candidature elle-même</label>
       <button class="btn red full" id="b-search">Chercher</button>
-      <div class="row native-only full"><span class="side-note">Chercher aussi sur :</span><button type="button" class="btn ghost sm" id="b-hw">HelloWork</button><button type="button" class="btn ghost sm" id="b-indeed">Indeed</button></div>
+      <div class="native-block full sites">
+        <span class="f">Chercher sur</span>
+        <div class="row" id="s-sites"></div>
+        <span class="f">Se connecter (une fois) ou parcourir le site</span>
+        <div class="row" id="s-logins"></div>
+      </div>
       <p class="side-note full" id="srcs">Sources : offres d'exemple.</p>
     </form>
   </div>
@@ -250,6 +255,7 @@ html.native .native-only{display:flex!important}
 .howto p{margin:6px 0 0;font-size:14px}
 .inbox{border:2px solid var(--red);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;background:var(--bg)}
 .inbox[hidden]{display:none}
+.sites{gap:6px}.chk{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;min-height:40px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
 .ideas{background:var(--soft);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;margin-bottom:8px}
 .ideas[hidden]{display:none}
 .style{background:var(--soft);border-radius:14px;padding:16px;display:grid;gap:10px;margin-top:18px}
@@ -316,7 +322,7 @@ html.native .native-only{display:flex!important}
         <label class="f">Modèle<select id="c-model"><option value="claude-haiku-5-5">Claude Haiku 5.5 : rapide et économique</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 : meilleure rédaction</option></select></label>
       </div>
       <h4>Offres d'emploi</h4>
-      <p>France Travail : l'identifiant et la clé secrète de ton application sur francetravail.io. Adzuna : facultatif, pour plus d'offres.</p>
+      <p>Facultatif : sans clés, l'appli lit directement les sites France Travail, HelloWork et Indeed (choix dans Offres). Avec l'identifiant et la clé secrète de francetravail.io, France Travail passe par son API officielle, plus complète. Adzuna ajoute encore d'autres offres.</p>
       <div class="pgrid">
         <label class="f">France Travail : identifiant<input id="c-ftid" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <label class="f">France Travail : clé secrète<input id="c-ftsecret" type="password" autocomplete="off"></label>
@@ -509,6 +515,7 @@ const S = {
   apps: saved.apps || [],
   web: saved.web || [],
   webNext: saved.webNext || {},
+  sites: saved.sites || {},
   autoWeb: saved.autoWeb !== false,
   search: saved.search || { q: '', city: 'Lille', contract: '', direct: false, sort: 'match' }
 };
@@ -754,8 +761,9 @@ function renderMode() {
   const m = $('#mode'); m.className = 'pill';
   const b = backend;
   if (!b && NATIVE) {
-    m.textContent = !CONF.aiKey ? 'Démo · IA non réglée' : localSources() ? 'Sur le téléphone' : "Sur le téléphone · offres d'exemple";
-    if (CONF.aiKey && localSources()) m.classList.add('live');
+    const real = localSources() || useSites();
+    m.textContent = !CONF.aiKey ? (real ? 'IA non réglée' : 'Démo · IA non réglée') : real ? 'Sur le téléphone' : "Sur le téléphone · offres d'exemple";
+    if (CONF.aiKey && real) m.classList.add('live');
   }
   else if (!b || b.mode === 'demo') m.textContent = "Démo · rien n'est envoyé";
   else if (!b.email) m.textContent = 'Envoi e-mail non configuré';
@@ -838,7 +846,7 @@ async function fetchOffers(page) {
   } else if (localSources()) {
     const r = await localSearch({ q, city, contract, time, page }); l = r.list; warns = r.warns;
     if (direct) l = l.filter(o => o.applyMethod === 'email');
-  } else if (page === 1) {
+  } else if (page === 1 && !useSites()) {
     l = demoSearch(q, contract, time);
     if (direct) l = l.filter(o => o.applyMethod === 'email');
   }
@@ -849,7 +857,11 @@ async function loadOffers() {
   $('#deck').innerHTML = '<div class="empty"><div class="spin"></div><p>Chargement des offres…</p></div>';
   $('#sum').textContent = summary();
   pageNo = 1; noMore = false;
+  const gen = ++searchGen;
+  const sites = useSites();
+  if (sites) { S.web = []; S.webNext = {}; siteLoading = siteNames()[0]; }
   const { l, warns } = await fetchOffers(1);
+  if (gen !== searchGen) return;
   if (!l.length) noMore = true;
   const seen = new Set(S.seen);
   offers = l.concat(S.web).filter(o => !seen.has(o.id));
@@ -857,9 +869,58 @@ async function loadOffers() {
   passed = [];
   renderNote(warns, l.length);
   renderDeck(false);
+  if (sites) loadSiteSearch(gen);
 }
 // Quand il reste peu de cartes : page suivante, en arrière-plan
 const webMore = () => NATIVE && S.autoWeb && Object.values(S.webNext).some(Boolean);
+
+/* ---------- Sites lus avec ta session : France Travail, HelloWork, Indeed ---------- */
+const SITES = {
+  'France Travail': {
+    login: 'https://candidat.francetravail.fr/espacepersonnel/',
+    search: async ({ q, city }) => {
+      const code = city ? await inseeCode(city) : null;
+      return 'https://candidat.francetravail.fr/offres/recherche?' + new URLSearchParams({ motsCles: q || '', ...(code ? { lieux: code, rayon: '10' } : {}), offresPartenaires: 'true', tri: '0' });
+    }
+  },
+  HelloWork: {
+    login: 'https://www.hellowork.com/fr-fr/',
+    search: async ({ q, city, contract }) => 'https://www.hellowork.com/fr-fr/emploi/recherche.html?' + new URLSearchParams({ k: q || '', l: city || '', ...(['CDI', 'CDD'].includes(contract) ? { c: contract } : {}) })
+  },
+  Indeed: {
+    login: 'https://secure.indeed.com/auth',
+    search: async ({ q, city, time }) => 'https://fr.indeed.com/jobs?' + new URLSearchParams({ q: q || '', l: city || '', ...(time ? { jt: time === 'plein' ? 'fulltime' : 'parttime' } : {}) })
+  }
+};
+// France Travail par l'API si tu as les identifiants, sinon par son site
+const siteNames = () => Object.keys(SITES).filter(n => S.sites[n] !== false && !(n === 'France Travail' && hasFT()));
+const useSites = () => NATIVE && !backend && Boolean(IAB()) && siteNames().length > 0;
+let searchGen = 0, siteLoading = '';
+async function loadSiteSearch(gen) {
+  for (const name of siteNames()) {
+    if (gen !== searchGen) return;
+    siteLoading = name; renderNote(); if (!offers.length) renderDeck(false);
+    const url = await SITES[name].search(S.search);
+    const r = await readPage(url, '(' + postulCollect.toString() + ')()', 3000);
+    if (gen !== searchGen) return;
+    if (!r?.items?.length) {
+      noteWarns = [...noteWarns, `${name} : aucune offre lue. S'il demande une vérification, ouvre-le avec le bouton ${name} puis relance la recherche.`];
+      continue;
+    }
+    S.webNext[name] = r.next;
+    const wasEmpty = !offers.length;
+    addWebOffers(r.items, name);
+    if (wasEmpty && !busy) renderDeck(); else renderNoteCount();
+  }
+  if (gen !== searchGen) return;
+  siteLoading = ''; save(); renderNote(); if (!offers.length && !busy) renderDeck();
+}
+function renderSites() {
+  $('#s-sites').innerHTML = Object.keys(SITES).map((n, i) => `<label class="chk"><input type="checkbox" id="site-${i}" data-site="${esc(n)}"${S.sites[n] !== false ? ' checked' : ''}>${esc(n)}</label>`).join('');
+  $('#s-logins').innerHTML = Object.keys(SITES).map((n, i) => `<button type="button" class="btn ghost sm" id="login-${i}" data-login="${esc(n)}">${esc(n)}</button>`).join('');
+  $$('#s-sites input').forEach(c => c.addEventListener('change', () => { S.sites[c.dataset.site] = c.checked; save(); }));
+  $$('#s-logins button').forEach(b => b.addEventListener('click', () => browseSite(SITES[b.dataset.login].login, b.dataset.login)));
+}
 async function loadMore() {
   if (loadingMore || (noMore && !webMore())) return;
   loadingMore = true;
@@ -884,13 +945,14 @@ async function loadMore() {
 let noteWarns = [], noteTotal = 0;
 function renderNote(warns = noteWarns, total = noteTotal) {
   noteWarns = warns; noteTotal = total;
-  const demo = backend ? backend.mode === 'demo' : !localSources();
+  const demo = backend ? backend.mode === 'demo' : !localSources() && !useSites();
   $('#note').innerHTML = `<span><b id="n-left"></b><span id="n-lbl"></span></span>` +
     (demo ? "<span>Offres d'exemple, entreprises fictives</span>" : `<span>${Number(total) || 0} trouvées</span>`);
   renderNoteCount();
   const w = $('#warn'); const parts = [];
   if (S.profile.isExample) parts.push(`<span>Profil d'exemple (Camille)</span><button class="btn ghost sm" id="b-goprof">Mettre le mien</button>`);
-  if (NATIVE && !backend && !CONF.aiKey) parts.push(`<span>Ajoute ta clé Claude et tes accès aux offres.</span><button class="btn ghost sm" id="b-goconf">Réglages</button>`);
+  if (siteLoading) parts.push(`<span>Lecture des offres sur ${esc(siteLoading)}…</span>`);
+  if (NATIVE && !backend && !CONF.aiKey) parts.push(`<span>Ajoute ta clé Claude pour que l'IA écrive tes candidatures.</span><button class="btn ghost sm" id="b-goconf">Réglages</button>`);
   if (warns.length) parts.push(`<span>${warns.map(esc).join(' · ')}</span>`);
   w.innerHTML = parts.join(''); w.hidden = !parts.length;
   $('#b-goprof')?.addEventListener('click', () => go('profil'));
@@ -920,7 +982,8 @@ function renderDeck(animate = true) {
   renderNoteCount();
   $('#b-undo').disabled = !passed.length;
   $('#b-pass').disabled = $('#b-yes').disabled = !offers.length;
-  if (offers.length < 6 && (!noMore || webMore())) loadMore();
+  if (offers.length < 6 && !siteLoading && (!noMore || webMore())) loadMore();
+  if (!offers.length && siteLoading) { deck.innerHTML = `<div class="empty"><div class="spin"></div><p>Lecture des offres sur ${esc(siteLoading)}…</p></div>`; return; }
   if (!offers.length && (!noMore || webMore())) { deck.innerHTML = '<div class="empty"><div class="spin"></div><p>Page suivante…</p></div>'; return; }
   if (!offers.length) {
     deck.innerHTML = `<div class="empty"><h3>Plus d'offres ici</h3><p>Élargis ta recherche (autre ville, autre contrat) ou revois les offres que tu as passées.</p><button class="btn ghost" id="b-reset">Revoir les offres passées</button></div>`;
@@ -1449,6 +1512,7 @@ function postulCollect() {
   var isOffer = function (u) {
     if (/hellowork\.com/.test(u)) return /\/emplois\/\d+\.html/.test(u);
     if (/indeed\./.test(u)) return /[?&]jk=|\/viewjob|\/rc\/clk|\/pagead\/clk/.test(u);
+    if (/francetravail\.fr/.test(u)) return /\/offres\/recherche\/detail\/\w+/.test(u);
     return false;
   };
   var seen = {}, items = [], links = document.querySelectorAll('a[href]');
@@ -1479,7 +1543,7 @@ function postulBar(mode, data) {
     ? '<button class="r" id="g">Envoyer cette page à mon profil</button>'
     : '<button class="r" id="f">Remplir avec Postul</button><button class="w" id="d">J\'ai postulé</button>';
   root.innerHTML = '<style>.bar{font:600 14px/1.4 system-ui,sans-serif;background:#111;color:#fff;border-radius:14px;padding:10px;box-shadow:0 4px 20px rgba(0,0,0,.4);display:grid;gap:8px}p{margin:0}span{display:flex;gap:8px}button{flex:1;font:700 15px system-ui,sans-serif;min-height:44px;border-radius:10px;border:0;cursor:pointer}.r{background:#e4002b;color:#fff}.w{background:#fff;color:#111}.x{flex:none;width:44px;background:transparent;color:#fff;border:1.5px solid #555}.min p,.min button:not(.x){display:none}.min{width:max-content;margin-left:auto}</style>'
-    + '<div class="bar"><p id="m">' + (mode === 'pick' ? 'Sur une liste de résultats : ajoute les offres au swipe. Sur une offre : postule.' : mode === 'grab' ? 'Connecte-toi, ouvre ta page de profil, puis envoie-la.' : 'Connecte-toi, va jusqu\'au formulaire, puis remplis.') + '</p><span>' + btns + '<button class="x" id="h" aria-label="Réduire la barre">–</button></span></div>';
+    + '<div class="bar"><p id="m">' + (mode === 'pick' ? 'Connecte-toi si besoin, puis ferme : tes recherches dans Postul utiliseront ta session. Sur une offre : postule.' : mode === 'grab' ? 'Connecte-toi, ouvre ta page de profil, puis envoie-la.' : 'Connecte-toi, va jusqu\'au formulaire, puis remplis.') + '</p><span>' + btns + '<button class="x" id="h" aria-label="Réduire la barre">–</button></span></div>';
   document.documentElement.appendChild(host);
   var msg = root.getElementById('m'), bar = root.querySelector('.bar');
   root.getElementById('h').onclick = function () { bar.classList.toggle('min'); };
@@ -1550,6 +1614,7 @@ function addWebOffers(items, name) {
   S.web = [...add, ...S.web].slice(0, 300); save();
   for (const o of add) o.m = match(o, S.profile);
   offers.push(...add);
+  noteTotal += add.length;
   return add.length;
 }
 // Lit le texte complet d'une offre dans un navigateur caché (avec ta session sur le site)
@@ -1671,8 +1736,7 @@ $('#b-conf').addEventListener('click', async () => {
   if (!backend && localSources()) notes.push(noteWarns.length ? noteWarns.join(' · ') : 'Offres réelles chargées.');
   $('#conf-msg').textContent = notes.join(' ') || 'Enregistré.';
 });
-$('#b-hw').addEventListener('click', () => browseSite('https://www.hellowork.com/fr-fr/', 'HelloWork'));
-$('#b-indeed').addEventListener('click', () => browseSite('https://fr.indeed.com/', 'Indeed'));
+renderSites();
 $('#b-grab-indeed').addEventListener('click', () => grabFrom('https://profile.indeed.com/'));
 $('#b-grab-linkedin').addEventListener('click', () => grabFrom('https://www.linkedin.com/in/me/'));
 $('#b-addform').addEventListener('click', () => addRep('form'));
@@ -1786,6 +1850,8 @@ $('#sum').textContent = summary();
 updateBadge();
 go(location.hash.slice(1) || 'offres', false);
 (async () => {
+  // Dans l'appli, attendre que le navigateur intégré soit prêt avant la première recherche
+  if (NATIVE && !IAB()) await new Promise(ok => { document.addEventListener('deviceready', ok, { once: true }); setTimeout(ok, 4000); });
   backend = await detect();
   renderMode();
   await loadOffers();
