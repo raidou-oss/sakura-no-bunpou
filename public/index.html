@@ -645,9 +645,13 @@ const aiName = () => useMistral() ? 'Mistral' : 'Claude';
 const aiDirect = prompt => useBridge() ? bridgeAsk(prompt) : useMistral() ? mistralDirect(prompt) : claudeDirect(prompt);
 
 // Pont avec Claude : c'est toi qui envoies le message dans Claude, Postul récupère la réponse que tu colles
+// Ouvre un lien dans TON navigateur (Chrome), avec ta session habituelle
+function openExt(url) {
+  try { if (IAB()) { window.cordova.InAppBrowser.open(url, '_system'); return true; } } catch (e) {}
+  return Boolean(window.open(url, '_blank'));
+}
 function openClaude(text) {
-  const url = 'https://claude.ai/new?q=' + encodeURIComponent(text.length > 6000 ? '' : text);
-  if (IAB()) window.cordova.InAppBrowser.open(url, '_system'); else window.open(url, '_blank');
+  openExt('https://claude.ai/new?q=' + encodeURIComponent(text.length > 6000 ? '' : text));
 }
 function bridgeAsk(prompt) {
   return new Promise((ok, ko) => {
@@ -1639,9 +1643,13 @@ function postulBar(mode, data) {
   }
 }
 function openInApp(url, mode, data, onClose, onList) {
-  const ref = IAB().open(url, '_blank', IAB_OPTS);
+  let ref = null;
+  try { ref = IAB().open(url, '_blank', IAB_OPTS); } catch (e) { ref = null; }
+  if (!ref) { onClose(null, "le navigateur intégré n'a pas pu s'ouvrir"); return; }
   const code = 'var postulFill = ' + postulFill.toString() + ';\nvar postulCollect = ' + postulCollect.toString() + ';\n(' + postulBar.toString() + ')(' + JSON.stringify(mode) + ', ' + JSON.stringify(data) + ');';
-  ref.addEventListener('loadstop', () => ref.executeScript({ code }));
+  let loaded = false, failed = null;
+  ref.addEventListener('loadstop', () => { loaded = true; failed = null; ref.executeScript({ code }); });
+  ref.addEventListener('loaderror', e => { if (!loaded) failed = (e && e.message) || 'page illisible'; });
   let result = null;
   const probe = mode === 'pick' ? 'window.__postul && (window.__postul.pick || window.__postul.list)'
     : 'window.__postul && window.__postul.' + (mode === 'grab' ? 'grab' : 'done');
@@ -1654,7 +1662,7 @@ function openInApp(url, mode, data, onClose, onList) {
     }
     result = v; ref.close();
   }), 1200);
-  ref.addEventListener('exit', () => { clearInterval(timer); onClose(result); });
+  ref.addEventListener('exit', () => { clearInterval(timer); onClose(result, result ? null : failed); });
 }
 async function openSite(entry, after) {
   const url = safeUrl(entry.offer.applyUrl); if (!url) return;
@@ -1667,8 +1675,13 @@ async function openSite(entry, after) {
   });
 }
 function browseSite(url, name) {
-  if (!IAB() || busy) return;
-  openInApp(url, 'pick', null, res => {
+  if (busy) return;
+  if (!IAB()) { toast(NATIVE ? "Navigateur intégré pas prêt : rouvre l'appli." : `Connexion à ${name} possible seulement dans l'appli.`); return; }
+  openInApp(url, 'pick', null, async (res, err) => {
+    if (err) {
+      if (await ask(`${name} n'a pas voulu s'ouvrir dans l'appli (${err}). L'ouvrir dans ton navigateur ?`, 'Ouvrir', 'Non')) openExt(url);
+      renderDeck(false); renderNote(); return;
+    }
     if (!res?.text) { renderDeck(false); renderNote(); return; }
     const title = String(res.title || 'Offre').split(/\s[|–-]\s/)[0].trim() || 'Offre';
     const o = { id: 'web-' + res.url, source: 'web', via: name, title, company: name, location: '', contract: '', salary: '', skills: [],
@@ -1721,10 +1734,17 @@ async function loadWebNext() {
   }
   return added;
 }
-function grabFrom(url) {
-  if (!IAB()) return;
-  openInApp(url, 'grab', null, res => {
-    if (res?.text) { $('#p-raw').value = res.text; $('#file-msg').textContent = 'Page reçue.'; parseText(); }
+function grabFrom(url, name) {
+  if (!NATIVE) { $('#file-msg').textContent = `Ouvre ${name} dans ton navigateur, télécharge ton CV, puis importe le PDF ici.`; openExt(url); return; }
+  if (!IAB()) { $('#file-msg').textContent = "Navigateur intégré pas prêt : ferme l'appli, rouvre-la, puis réessaie."; return; }
+  openInApp(url, 'grab', null, async (res, err) => {
+    if (res?.text) { $('#p-raw').value = res.text; $('#file-msg').textContent = 'Page reçue.'; parseText(); return; }
+    const why = err ? `${name} n'a pas voulu s'ouvrir dans l'appli (${err}).` : `Rien n'a été récupéré depuis ${name}.`;
+    $('#file-msg').textContent = why;
+    if (await ask(`${why} L'ouvrir dans ton navigateur pour télécharger ton CV ?`, 'Ouvrir', 'Non')) {
+      if (openExt(url)) $('#file-msg').textContent = `Télécharge ton CV depuis ${name}, puis reviens l'importer ici avec « Importer un CV ».`;
+      else $('#file-msg').textContent = `Ouvre ${name} à la main dans Chrome, télécharge ton CV, puis importe-le ici.`;
+    }
   });
 }
 function ask(q, yes, no) {
@@ -1812,8 +1832,8 @@ $('#b-conf').addEventListener('click', async () => {
   $('#conf-msg').textContent = notes.join(' ') || 'Enregistré.';
 });
 renderSites();
-$('#b-grab-indeed').addEventListener('click', () => grabFrom('https://profile.indeed.com/'));
-$('#b-grab-linkedin').addEventListener('click', () => grabFrom('https://www.linkedin.com/in/me/'));
+$('#b-grab-indeed').addEventListener('click', () => grabFrom('https://profile.indeed.com/', 'Indeed'));
+$('#b-grab-linkedin').addEventListener('click', () => grabFrom('https://www.linkedin.com/in/me/', 'LinkedIn'));
 $('#b-addform').addEventListener('click', () => addRep('form'));
 $('#b-addproj').addEventListener('click', () => addRep('proj'));
 const IDEAS_RULES = `Propose 3 petits projets personnels que le candidat peut VRAIMENT réaliser en un ou deux week-ends, utiles pour le métier qu'il vise, à partir de son profil. Pour chacun : un nom court, ce qu'il faut faire concrètement, et ce que ça montrera à un recruteur une fois fait. Termine par une phrase qui rappelle de ne les mettre sur le CV qu'une fois réalisés. Français, tutoiement, texte simple sans markdown, 180 mots maximum.`;
