@@ -255,6 +255,7 @@ html.native .native-only{display:flex!important}
 .howto p{margin:6px 0 0;font-size:14px}
 .inbox{border:2px solid var(--red);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;background:var(--bg)}
 .inbox[hidden]{display:none}
+#settings[data-ai=mistral] .ai-anthropic,#settings:not([data-ai=mistral]) .ai-mistral{display:none}
 .sites{gap:6px}.chk{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;min-height:40px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
 .ideas{background:var(--soft);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;margin-bottom:8px}
 .ideas[hidden]{display:none}
@@ -315,12 +316,18 @@ html.native .native-only{display:flex!important}
   <div class="style" id="settings" hidden>
     <h3 class="ptitle" style="margin:0">Réglages</h3>
     <div class="native-block sgroup">
-      <h4>IA (Claude)</h4>
-      <p>Ta clé API Claude : elle se crée sur console.anthropic.com et reste enregistrée sur ce téléphone. L'API est facturée à part de l'abonnement Claude.</p>
-      <div class="pgrid">
+      <h4>IA</h4>
+      <label class="f">IA utilisée<select id="c-provider"><option value="anthropic">Claude (payant à l'usage)</option><option value="mistral">Mistral (offre gratuite Experiment)</option></select></label>
+      <div class="pgrid ai-mistral">
+        <label class="f">Clé API Mistral<input id="c-mkey" type="password" placeholder="clé de console.mistral.ai" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="f">Modèle Mistral<select id="c-mmodel"><option value="mistral-small-latest">Mistral Small : rapide</option><option value="mistral-large-latest">Mistral Large : meilleure rédaction</option></select></label>
+      </div>
+      <p class="ai-mistral">Clé gratuite sur console.mistral.ai (offre Experiment, sans carte bancaire). Avec cette offre, Mistral peut utiliser tes requêtes pour entraîner ses modèles.</p>
+      <div class="pgrid ai-anthropic">
         <label class="f">Clé API Claude<input id="c-aikey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <label class="f">Modèle<select id="c-model"><option value="claude-haiku-5-5">Claude Haiku 5.5 : rapide et économique</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 : meilleure rédaction</option></select></label>
       </div>
+      <p class="ai-anthropic">Clé sur console.anthropic.com, facturée à l'usage, à part de l'abonnement Claude.</p>
       <h4>Offres d'emploi</h4>
       <p>Facultatif : sans clés, l'appli lit directement les sites France Travail, HelloWork et Indeed (choix dans Offres). Avec l'identifiant et la clé secrète de francetravail.io, France Travail passe par son API officielle, plus complète. Adzuna ajoute encore d'autres offres.</p>
       <div class="pgrid">
@@ -597,14 +604,30 @@ async function claudeDirect(prompt) {
   if (!r.ok) throw new Error(`Claude : ${j.error?.message || 'erreur ' + r.status}`);
   return (j.content || []).map(c => c.text || '').join('');
 }
+async function mistralDirect(prompt) {
+  const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${CONF.mistralKey}` },
+    body: JSON.stringify({ model: CONF.mistralModel || 'mistral-small-latest', max_tokens: 4000, messages: [{ role: 'user', content: prompt }] })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Mistral : ${j.message || j.detail || j.error?.message || 'erreur ' + r.status}`);
+  const c = j.choices?.[0]?.message?.content;
+  return Array.isArray(c) ? c.map(x => x.text || '').join('') : (c || '');
+}
+// L'IA choisie dans Réglages : Claude ou Mistral
+const useMistral = () => CONF.aiProvider === 'mistral';
+const aiReady = () => Boolean(useMistral() ? CONF.mistralKey : CONF.aiKey);
+const aiName = () => useMistral() ? 'Mistral' : 'Claude';
+const aiDirect = prompt => useMistral() ? mistralDirect(prompt) : claudeDirect(prompt);
 // Renvoie le texte de l'IA, ou null s'il n'y a aucune IA disponible
 async function aiText(prompt, onWords) {
   const s = await getSampler();
   if (s) {
     try { return (await s(prompt, onWords ? { onText: ({ text }) => onWords(words(text)) } : undefined)).text; }
-    catch (e) { if (e?.code === 'not_granted') sampler = null; if (!CONF.aiKey) throw e; }
+    catch (e) { if (e?.code === 'not_granted') sampler = null; if (!aiReady()) throw e; }
   }
-  if (CONF.aiKey) return claudeDirect(prompt);
+  if (aiReady()) return aiDirect(prompt);
   return null;
 }
 async function generate(p, o, onWords) {
@@ -612,7 +635,7 @@ async function generate(p, o, onWords) {
     const text = await aiText(`${RULES}\n\nPROFIL DU CANDIDAT (JSON) :\n${profileJSON(p)}${styleBlock(p)}\n\nOFFRE :\n${offerText(o)}`, onWords);
     if (text) return { ...sanitize(extractJson(text), p, o), ai: true };
   } catch (e) {
-    if (CONF.aiKey) throw e; // ta clé est réglée : on montre l'erreur au lieu d'un CV standard
+    if (aiReady()) throw e; // ta clé est réglée : on montre l'erreur au lieu d'un CV standard
     console.warn('IA indisponible, CV standard', e);
   }
   return { ...fallback(p, o), ai: false };
@@ -762,8 +785,8 @@ function renderMode() {
   const b = backend;
   if (!b && NATIVE) {
     const real = localSources() || useSites();
-    m.textContent = !CONF.aiKey ? (real ? 'IA non réglée' : 'Démo · IA non réglée') : real ? 'Sur le téléphone' : "Sur le téléphone · offres d'exemple";
-    if (CONF.aiKey && real) m.classList.add('live');
+    m.textContent = !aiReady() ? (real ? 'IA non réglée' : 'Démo · IA non réglée') : real ? 'Sur le téléphone' : "Sur le téléphone · offres d'exemple";
+    if (aiReady() && real) m.classList.add('live');
   }
   else if (!b || b.mode === 'demo') m.textContent = "Démo · rien n'est envoyé";
   else if (!b.email) m.textContent = 'Envoi e-mail non configuré';
@@ -952,7 +975,7 @@ function renderNote(warns = noteWarns, total = noteTotal) {
   const w = $('#warn'); const parts = [];
   if (S.profile.isExample) parts.push(`<span>Profil d'exemple (Camille)</span><button class="btn ghost sm" id="b-goprof">Mettre le mien</button>`);
   if (siteLoading) parts.push(`<span>Lecture des offres sur ${esc(siteLoading)}…</span>`);
-  if (NATIVE && !backend && !CONF.aiKey) parts.push(`<span>Ajoute ta clé Claude pour que l'IA écrive tes candidatures.</span><button class="btn ghost sm" id="b-goconf">Réglages</button>`);
+  if (NATIVE && !backend && !aiReady()) parts.push(`<span>Ajoute ta clé d'IA (Mistral gratuit ou Claude) pour que l'IA écrive tes candidatures.</span><button class="btn ghost sm" id="b-goconf">Réglages</button>`);
   if (warns.length) parts.push(`<span>${warns.map(esc).join(' · ')}</span>`);
   w.innerHTML = parts.join(''); w.hidden = !parts.length;
   $('#b-goprof')?.addEventListener('click', () => go('profil'));
@@ -1166,7 +1189,7 @@ async function reviseDemo(p, o, draft, msg, history) {
   const past = history.slice(-6).map(h => `${h.role === 'user' ? 'Candidat' : 'IA'} : ${h.text}`).join('\n');
   const prompt = `${REVISE_RULES}\n\nPROFIL DU CANDIDAT (JSON) :\n${profileJSON(p)}${styleBlock(p)}\n\nOFFRE :\n${offerText(o)}\n\nCANDIDATURE ACTUELLE (JSON) :\n${JSON.stringify({ cv: draft.cv, lettre: draft.lettre, email: draft.email })}${past ? `\n\nÉCHANGES PRÉCÉDENTS :\n${past}` : ''}\n\nDEMANDE DU CANDIDAT : ${msg}`;
   const text = await aiText(prompt);
-  if (!text) throw new Error(NATIVE ? "ajoute ta clé API Claude dans Profil → Réglages" : "l'IA n'est pas disponible ici");
+  if (!text) throw new Error(NATIVE ? "ajoute ta clé d’IA (Mistral ou Claude) dans Profil → Réglages" : "l'IA n'est pas disponible ici");
   const out = extractJson(text);
   return { draft: sanitize(out, p, o), reply: out.reponse || 'Retouche faite.' };
 }
@@ -1713,9 +1736,11 @@ $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg')
 $$('.tabs button').forEach(b => b.addEventListener('click', () => { docTab = b.dataset.t; renderDoc(); }));
 
 $('#b-addexp').addEventListener('click', () => addRep('exp'));
-const CFIELDS = { url: 'c-url', token: 'c-token', aiKey: 'c-aikey', aiModel: 'c-model', ftId: 'c-ftid', ftSecret: 'c-ftsecret', azId: 'c-azid', azKey: 'c-azkey' };
+const CFIELDS = { url: 'c-url', token: 'c-token', aiProvider: 'c-provider', mistralKey: 'c-mkey', mistralModel: 'c-mmodel', aiKey: 'c-aikey', aiModel: 'c-model', ftId: 'c-ftid', ftSecret: 'c-ftsecret', azId: 'c-azid', azKey: 'c-azkey' };
 for (const [k, id] of Object.entries(CFIELDS)) if (CONF[k]) $('#' + id).value = CONF[k];
 $('#c-autoweb').checked = S.autoWeb !== false;
+$('#settings').dataset.ai = $('#c-provider').value;
+$('#c-provider').addEventListener('change', e => { $('#settings').dataset.ai = e.target.value; });
 $('#c-autoweb').addEventListener('change', e => { S.autoWeb = e.target.checked; save(); });
 $('#b-conf').addEventListener('click', async () => {
   let url = $('#c-url').value.trim();
@@ -1729,8 +1754,8 @@ $('#b-conf').addEventListener('click', async () => {
   if (backend?.auth) { try { authOk = (await apiFetch('api/applications')).ok; } catch { authOk = false; } }
   const notes = [];
   if (url) notes.push(!backend ? 'Serveur injoignable : vérifie l’adresse et le Wi-Fi.' : authOk ? 'Connecté au serveur Postul.' : 'Serveur trouvé, mais le code d’accès est faux.');
-  if (!backend && CONF.aiKey) {
-    try { await claudeDirect('Réponds seulement : OK'); notes.push('Clé Claude valide.'); }
+  if (!backend && aiReady()) {
+    try { await aiDirect('Réponds seulement : OK'); notes.push(`Clé ${aiName()} valide.`); }
     catch (e) { notes.push(e.message); }
   }
   if (!backend && localSources()) notes.push(noteWarns.length ? noteWarns.join(' · ') : 'Offres réelles chargées.');
@@ -1749,7 +1774,7 @@ $('#b-ideas').addEventListener('click', async () => {
     let text;
     if (backend) text = (await post('api/ideas', { profile: p, target })).text;
     else text = await aiText(`${IDEAS_RULES}\n\nPROFIL (JSON) :\n${profileJSON(p)}\n\nMÉTIER VISÉ : ${target || 'non précisé'}`);
-    if (!text) throw new Error(NATIVE ? 'ajoute ta clé API Claude dans Réglages' : "l'IA n'est pas disponible ici");
+    if (!text) throw new Error(NATIVE ? 'ajoute ta clé d’IA (Mistral ou Claude) dans Réglages' : "l'IA n'est pas disponible ici");
     box.textContent = text.trim();
   } catch (e) { box.textContent = 'Impossible : ' + e.message; }
   btn.disabled = false;
@@ -1774,7 +1799,7 @@ async function parseText() {
       const j = await r.json(); if (!r.ok) throw new Error(j.error); p = j.profile;
     } else {
       const out = await aiText(`${PARSE_RULES}\n\nTEXTE DU CV :\n${text.slice(0, 12000)}`);
-      if (!out) throw new Error(NATIVE ? 'Ajoute ta clé API Claude dans Réglages (plus bas).' : "L'IA n'est pas disponible ici.");
+      if (!out) throw new Error(NATIVE ? 'Ajoute ta clé d’IA (Mistral ou Claude) dans Réglages (plus bas).' : "L'IA n'est pas disponible ici.");
       p = extractJson(out);
     }
     p.experiences = Array.isArray(p.experiences) ? p.experiences : [];

@@ -74,7 +74,7 @@ France Travail ne transmet l'e-mail d'un recruteur que si celui-ci a donné son 
 ## Appli Android (téléphone) : tout se fait sur le téléphone
 
 Le dossier `mobile/` contient l'appli Android. **Elle n'a pas besoin de l'ordinateur** :
-- **IA** : ta clé API Claude, rentrée dans l'appli (Profil, puis Réglages). L'appli appelle Claude directement pour le CV, la lettre, les retouches et l'import du profil.
+- **IA** : au choix Mistral (clé gratuite sur console.mistral.ai, offre Experiment) ou Claude (clé payante à l'usage), à rentrer dans l'appli (Profil, puis Réglages). L'appli appelle Claude directement pour le CV, la lettre, les retouches et l'import du profil.
 - **Offres** : ton identifiant et ta clé secrète France Travail (francetravail.io), et Adzuna si tu veux. Les recherches partent directement du téléphone.
 - **PDF** : le CV et la lettre sont fabriqués sur le téléphone.
 - **Envoi par e-mail** : en validant, ta messagerie (Gmail…) s'ouvre avec tout pré-rempli : destinataire, objet, message, CV et lettre en pièces jointes. Tu appuies sur Envoyer, puis tu confirmes dans Postul.
