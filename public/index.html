@@ -255,7 +255,7 @@ html.native .native-only{display:flex!important}
 .howto p{margin:6px 0 0;font-size:14px}
 .inbox{border:2px solid var(--red);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;background:var(--bg)}
 .inbox[hidden]{display:none}
-#settings[data-ai=mistral] .ai-anthropic,#settings:not([data-ai=mistral]) .ai-mistral{display:none}
+#settings:not([data-ai=anthropic]) .ai-anthropic,#settings:not([data-ai=mistral]) .ai-mistral,#settings:not([data-ai=bridge]) .ai-bridge{display:none}
 .sites{gap:6px}.chk{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;min-height:40px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
 .ideas{background:var(--soft);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;margin-bottom:8px}
 .ideas[hidden]{display:none}
@@ -317,7 +317,8 @@ html.native .native-only{display:flex!important}
     <h3 class="ptitle" style="margin:0">Réglages</h3>
     <div class="native-block sgroup">
       <h4>IA</h4>
-      <label class="f">IA utilisée<select id="c-provider"><option value="anthropic">Claude (payant à l'usage)</option><option value="mistral">Mistral (offre gratuite Experiment)</option></select></label>
+      <label class="f">IA utilisée<select id="c-provider"><option value="bridge">Claude avec mon abonnement (copier-coller)</option><option value="mistral">Mistral (offre gratuite Experiment)</option><option value="anthropic">Claude avec une clé API (payant à l'usage)</option></select></label>
+      <p class="ai-bridge">Sans clé : Postul prépare le texte et ouvre Claude, tu envoies le message toi-même, puis tu copies la réponse de Claude et tu la colles dans Postul.</p>
       <div class="pgrid ai-mistral">
         <label class="f">Clé API Mistral<input id="c-mkey" type="password" placeholder="clé de console.mistral.ai" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <label class="f">Modèle Mistral<select id="c-mmodel"><option value="ministral-14b-latest">Ministral 14B : gratuit, conseillé</option><option value="ministral-8b-latest">Ministral 8B : gratuit, plus rapide</option><option value="mistral-medium-latest">Mistral Medium : offre payante</option><option value="mistral-large-latest">Mistral Large : offre payante</option></select></label>
@@ -428,6 +429,16 @@ body.noscroll main{overflow:hidden}
   </div>
   <div class="dbody" id="dlg-b"></div>
   <div class="dtools" id="dlg-tools"></div>
+</dialog>
+<dialog id="bridge" aria-labelledby="br-t" style="max-width:520px">
+  <div class="dbody" style="display:grid;gap:10px">
+    <h3 id="br-t" style="font-size:22px">Rédiger avec Claude</h3>
+    <p style="margin:0">1. Ouvre Claude : le texte est prêt (et copié).<br>2. Envoie-le, attends la réponse, puis copie-la en entier.<br>3. Reviens ici, colle-la et valide.</p>
+    <button type="button" class="btn red" id="br-open">Ouvrir Claude</button>
+    <textarea id="br-in" rows="6" placeholder="Colle ici la réponse de Claude…"></textarea>
+    <p class="side-note" id="br-msg" style="margin:0"></p>
+    <div class="row"><button type="button" class="btn" id="br-use">Utiliser la réponse</button><button type="button" class="btn ghost" id="br-cancel">Annuler</button></div>
+  </div>
 </dialog>
 <dialog id="ask" aria-labelledby="ask-q" style="max-width:360px">
   <div class="dbody"><h3 id="ask-q" style="font-size:22px;margin-bottom:14px"></h3><div class="row"><button class="btn red" id="ask-y"></button><button class="btn ghost" id="ask-n"></button></div></div>
@@ -628,9 +639,36 @@ async function mistralDirect(prompt) {
 }
 // L'IA choisie dans Réglages : Claude ou Mistral
 const useMistral = () => CONF.aiProvider === 'mistral';
-const aiReady = () => Boolean(useMistral() ? CONF.mistralKey : CONF.aiKey);
+const useBridge = () => CONF.aiProvider === 'bridge';
+const aiReady = () => useBridge() || Boolean(useMistral() ? CONF.mistralKey : CONF.aiKey);
 const aiName = () => useMistral() ? 'Mistral' : 'Claude';
-const aiDirect = prompt => useMistral() ? mistralDirect(prompt) : claudeDirect(prompt);
+const aiDirect = prompt => useBridge() ? bridgeAsk(prompt) : useMistral() ? mistralDirect(prompt) : claudeDirect(prompt);
+
+// Pont avec Claude : c'est toi qui envoies le message dans Claude, Postul récupère la réponse que tu colles
+function openClaude(text) {
+  const url = 'https://claude.ai/new?q=' + encodeURIComponent(text.length > 6000 ? '' : text);
+  if (IAB()) window.cordova.InAppBrowser.open(url, '_system'); else window.open(url, '_blank');
+}
+function bridgeAsk(prompt) {
+  return new Promise((ok, ko) => {
+    const d = $('#bridge'), area = $('#br-in');
+    const full = prompt + '\n\n(Réponds uniquement avec le JSON demandé, ou le texte demandé, sans rien autour.)';
+    area.value = ''; $('#br-msg').textContent = '';
+    const close = () => { d.close(); $('#br-open').onclick = $('#br-use').onclick = $('#br-cancel').onclick = null; };
+    $('#br-open').onclick = async () => {
+      try { await navigator.clipboard.writeText(full); $('#br-msg').textContent = 'Texte copié. Si la conversation Claude est vide, colle-le, puis envoie.'; }
+      catch { $('#br-msg').textContent = 'Copie impossible : la conversation Claude devrait déjà contenir le texte.'; }
+      openClaude(full);
+    };
+    $('#br-use').onclick = () => {
+      const t = area.value.trim();
+      if (t.length < 20) { $('#br-msg').textContent = 'Colle d’abord la réponse complète de Claude.'; return; }
+      close(); ok(t);
+    };
+    $('#br-cancel').onclick = () => { close(); ko(new Error('Rédaction annulée')); };
+    d.showModal();
+  });
+}
 // Renvoie le texte de l'IA, ou null s'il n'y a aucune IA disponible
 async function aiText(prompt, onWords) {
   const s = await getSampler();
@@ -1765,7 +1803,8 @@ $('#b-conf').addEventListener('click', async () => {
   if (backend?.auth) { try { authOk = (await apiFetch('api/applications')).ok; } catch { authOk = false; } }
   const notes = [];
   if (url) notes.push(!backend ? 'Serveur injoignable : vérifie l’adresse et le Wi-Fi.' : authOk ? 'Connecté au serveur Postul.' : 'Serveur trouvé, mais le code d’accès est faux.');
-  if (!backend && aiReady()) {
+  if (!backend && useBridge()) notes.push('Mode Claude avec ton abonnement : Postul ouvrira Claude à chaque rédaction.');
+  else if (!backend && aiReady()) {
     try { await aiDirect('Réponds seulement : OK'); notes.push(`Clé ${aiName()} valide.`); }
     catch (e) { notes.push(e.message); }
   }
