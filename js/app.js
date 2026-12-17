@@ -1,32 +1,32 @@
 // 桜の文法 — routeur et pages principales.
-import { h, $, $$, ruby, blossom, toast, reducedMotion, shuffle, store, stack, jr } from './util.js?v=20261217125248';
-import * as D from './data.js?v=20261217125248';
-import * as S from './srs.js?v=20261217125248';
-import { buildSrsQueue, dayInfo, DAILY_CHOICES, runSession, countDue, sentenceHTML, practiceItems, wordAudio, gramAudio, sentenceText, vocabExamplesEl, sentenceLine, regSwitch } from './review.js?v=20261217125248';
-import { speakBtn, supported as voiceOK, japaneseVoices, refreshVoice, speak } from './voice.js?v=20261217125248';
-import { levelMastery, computeRank, rankLabel, rankTitle, RANK_NAMES, lessonProgress, lessonMastery, progressByLevel, isMastered, pct as toPct } from './level.js?v=20261217125248';
-import * as C from './cloud.js?v=20261217125248';
-import { wallpaperSVG, sectionWallpaperSVG, mountWallpaper } from './wallpaper.js?v=20261217125248';
-import { decorateHead } from './dyn.js?v=20261217125248';
-import { keigoGuide, keigoBanner } from './keigo.js?v=20261217125248';
-import { numbersLesson } from './numbers.js?v=20261217125248';
-import { sweep, enter, moveIndicator, bootSweep } from './transition.js?v=20261217125248';
-import { play, setVolume } from './sfx.js?v=20261217125248';
-import { mountDaily, dailyPanel, mountSideExtras } from './daily.js?v=20261217125248';
-import { celebrate, verdict } from './celebrate.js?v=20261217125248';
-import { lessonsHub, lessonPage } from './lessons.js?v=20261217125248';
-import { kanaPage, kanaQuiz } from './kana.js?v=20261217125248';
-import { initGloss } from './gloss.js?v=20261217125248';
-import { loadNotes, noteBox } from './notes.js?v=20261217125248';
-import { initLinks } from './links.js?v=20261217125248';
-import { streakBadge, weekStrip } from './aura.js?v=20261217125248';
-import { initLevelUp } from './levelup.js?v=20261217125248';
-import { confidentsPage } from './confidents.js?v=20261217125248';
-import { initTilt } from './tilt.js?v=20261217125248';
-import { profilePage, communityPage, accountPage, portalPage, rankBlock, navAccount, gauge, mountOnline, passwordBox } from './social.js?v=20261217125248';
+import { h, $, $$, ruby, blossom, toast, reducedMotion, shuffle, store, stack, jr } from './util.js?v=20261217131558';
+import * as D from './data.js?v=20261217131558';
+import * as S from './srs.js?v=20261217131558';
+import { buildSrsQueue, dayInfo, DAILY_CHOICES, runSession, countDue, sentenceHTML, practiceItems, wordAudio, gramAudio, sentenceText, vocabExamplesEl, sentenceLine, regSwitch } from './review.js?v=20261217131558';
+import { speakBtn, supported as voiceOK, japaneseVoices, refreshVoice, speak, speakLines, voiceHelp, voiceQuality } from './voice.js?v=20261217131558';
+import { levelMastery, computeRank, rankLabel, rankTitle, RANK_NAMES, lessonProgress, lessonMastery, progressByLevel, isMastered, pct as toPct } from './level.js?v=20261217131558';
+import * as C from './cloud.js?v=20261217131558';
+import { wallpaperSVG, sectionWallpaperSVG, mountWallpaper } from './wallpaper.js?v=20261217131558';
+import { decorateHead } from './dyn.js?v=20261217131558';
+import { keigoGuide, keigoBanner } from './keigo.js?v=20261217131558';
+import { numbersLesson } from './numbers.js?v=20261217131558';
+import { sweep, enter, moveIndicator, bootSweep } from './transition.js?v=20261217131558';
+import { play, setVolume } from './sfx.js?v=20261217131558';
+import { mountDaily, dailyPanel, mountSideExtras } from './daily.js?v=20261217131558';
+import { celebrate, verdict } from './celebrate.js?v=20261217131558';
+import { lessonsHub, lessonPage } from './lessons.js?v=20261217131558';
+import { kanaPage, kanaQuiz } from './kana.js?v=20261217131558';
+import { initGloss } from './gloss.js?v=20261217131558';
+import { loadNotes, noteBox } from './notes.js?v=20261217131558';
+import { initLinks } from './links.js?v=20261217131558';
+import { streakBadge, weekStrip } from './aura.js?v=20261217131558';
+import { initLevelUp } from './levelup.js?v=20261217131558';
+import { confidentsPage } from './confidents.js?v=20261217131558';
+import { initTilt } from './tilt.js?v=20261217131558';
+import { profilePage, communityPage, accountPage, portalPage, rankBlock, navAccount, gauge, mountOnline, passwordBox } from './social.js?v=20261217131558';
 
 const main = $('#main');
-import { GAMES } from './gamelist.js?v=20261217125248';
+import { GAMES } from './gamelist.js?v=20261217131558';
 
 const furiFor = lv => {
   const f = S.getSettings().furigana;
@@ -40,15 +40,17 @@ const routes = [
   [/^\/entrainement\/(N[1-5]|keigo|kansai|extra)(?:\/(\d+))?$/, practice],
   [/^\/grammaire(?:\/(N[1-5]|keigo|kansai|extra))?$/, grammarList],
   [/^\/keigo$/, () => keigoGuide(main)],
+  [/^\/keigo\/scene\/(\d+)$/, n => import('./scenes.js?v=20261217131558').then(m => m.scenePage(main, Number(n)))],
   [/^\/nombres$/, (params) => numbersLesson(main, params)],
   [/^\/point\/(\d+)$/, grammarPoint],
   [/^\/vocabulaire(?:\/(N[1-5]))?$/, vocabList],
   [/^\/vocabulaire\/(N[1-5])\/(\d+)$/, vocabUnit],
-  [/^\/jlpt$/, () => import('./jlpt.js?v=20261217125248').then(m => m.jlptPage(main))],
+  [/^\/jlpt$/, () => import('./jlpt.js?v=20261217131558').then(m => m.jlptPage(main))],
+  [/^\/express$/, () => import('./quests.js?v=20261217131558').then(m => m.expressPage(main))],
   [/^\/jeux$/, gamesHub],
   [/^\/jeux\/(\w+)$/, game],
   [/^\/reglages$/, settingsPage],
-  [/^\/app$/, () => import('./vitrine.js?v=20261217125248').then(m => m.installPage(main))],
+  [/^\/app$/, () => import('./vitrine.js?v=20261217131558').then(m => m.installPage(main))],
   [/^\/profil(?:\/([0-9a-f-]{36}))?$/, id => profilePage(main, id)],
   [/^\/communaute$/, () => communityPage(main)],
   [/^\/confidents$/, () => confidentsPage(main)],
@@ -76,7 +78,7 @@ async function route(opts) {
     const m = p.match(re);
     if (m) {
       const section = p.split('/')[1] || 'home';
-      $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === ({ point: 'grammaire', entrainement: 'grammaire', compte: 'profil', lecon: 'lecons', 'kana-quiz': 'kana', app: 'reglages' }[section] || section)));
+      $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === ({ point: 'grammaire', entrainement: 'grammaire', compte: 'profil', lecon: 'lecons', 'kana-quiz': 'kana', app: 'reglages', keigo: 'lecons' }[section] || section)));
       $$('.nav a').forEach(a => a.classList.contains('active') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       try {
         const kanji = { home: '庭', revision: '復習', entrainement: '練習', grammaire: '文法', point: '文法', vocabulaire: '単語', jeux: '遊び', communaute: '仲間', profil: '自分', compte: '自分', reglages: '設定', app: '導入', lecons: '授業', lecon: '授業', kana: '仮名', 'kana-quiz': '仮名', confidents: '絆', jlpt: '試験' }[section] || '桜';
@@ -159,13 +161,14 @@ function petalsLayer(n = 14) {
 async function resumeRow() {
   const last = S.getExtra('last', null);
   const chip = (href, ico, small, strong) => h('a.resume-chip', { href }, h('span.resume-ico', { lang: 'ja', 'aria-hidden': 'true' }, ico), h('span', h('small', small), h('strong', { lang: /[぀-ヿ一-鿿]/.test(strong) ? 'ja' : null }, strong)));
-  const lv = S.getSettings().grammarLevels[0] || 'N5';
+  const keigo = S.getSettings().studyFocus === 'keigo';
+  const lv = keigo ? 'keigo' : S.getSettings().grammarLevels[0] || 'N5';
   const games = Object.entries(GAMES);
   const [gk, g] = games[new Date().getDate() % games.length];
   return h('div.resume',
     last ? chip(`#/point/${last.id}`, '続', `Reprendre · ${last.lv}`, last.t)
-      : chip(`#/grammaire/${lv}`, '始', 'Commencer', `Grammaire ${lv}`),
-    chip(`#/lecons/${lv}`, '授', 'Leçons guidées', `Grammaire + vocabulaire`),
+      : keigo ? chip('#/keigo', '敬', 'Commencer', 'Guide du keigo') : chip(`#/grammaire/${lv}`, '始', 'Commencer', `Grammaire ${lv}`),
+    keigo ? chip('#/lecons/keigo', '授', 'Parcours keigo', 'Leçons + scènes') : chip(`#/lecons/${lv}`, '授', 'Leçons guidées', `Grammaire + vocabulaire`),
     chip(`#/jeux/${gk}`, g.glyph, 'Jeu du jour', g.name),
     chip('#/kana', '仮', 'Partir de zéro', 'Hiragana · Katakana'));
 }
@@ -194,7 +197,7 @@ async function home() {
       dayGauge(dayInfo()),
       queue.length
         ? h('a.btn.primary.big.wide', { href: '#/revision' }, 'Commencer la révision')
-        : h('a.btn.primary.big.wide', { href: '#/lecons' }, 'Apprendre du nouveau (Leçons)'),
+        : h('a.btn.primary.big.wide', { href: set.studyFocus === 'keigo' ? '#/lecons/keigo' : '#/lecons' }, set.studyFocus === 'keigo' ? 'Apprendre du keigo (Leçons)' : 'Apprendre du nouveau (Leçons)'),
       h('div.streak',
         h('span.streak-text', streakBadge(streak, { big: true }),
           h('span', streak ? (streak > 1 ? ' jours d’affilée' : ' jour d’affilée') : ' Ta série commence aujourd’hui'),
@@ -227,11 +230,13 @@ async function home() {
 
   // Sur téléphone, la barre latérale n'existe pas : le panneau du jour se place sous l'en-tête
   // Modules secondaires chargés à part : s'ils sont bloqués (bloqueur de pub…), le site marche quand même
-  const ticket = await import('./jlpt.js?v=20261217125248').then(m => m.jlptTicket()).catch(() => null);
+  const ticket = await import('./jlpt.js?v=20261217131558').then(m => m.jlptTicket()).catch(() => null);
   if (ticket) hero.querySelector('.hero-copy').append(ticket);
-  const promo = await import('./vitrine.js?v=20261217125248').then(m => m.appPromo()).catch(() => null);
+  const promo = await import('./vitrine.js?v=20261217131558').then(m => m.appPromo()).catch(() => null);
   if (promo) hero.querySelector('.hero-copy').append(promo);
-  main.replaceChildren(hero, h('div.daily-mobile', await dailyPanel({ compact: true })), garden, games);
+  const Q = await import('./quests.js?v=20261217131558').catch(() => null);
+  if (Q) hero.querySelector('.hero-copy').append(Q.expressButton());
+  main.replaceChildren(hero, h('div.daily-mobile', await dailyPanel({ compact: true })), ...(Q ? [Q.questsPanel()] : []), garden, games);
 }
 
 // --- Révisions -----------------------------------------------------------------
@@ -489,30 +494,41 @@ async function game(name, params) {
 }
 
 // --- Réglages --------------------------------------------------------------------
-/** Choix de la voix (les plus naturelles en premier), vitesse et timbre */
+/** Choix de la voix (les plus naturelles en premier), vitesse et timbre, aide pour installer une voix naturelle */
 function voiceSettings(s) {
   const box = h('div.voice-settings');
   const SAMPLE = 'こんにちは。今日（きょう）もいっしょに、日本語（にほんご）を勉強（べんきょう）しましょう。';
+  const DIALOG = [{ text: 'すみません、駅（えき）はどこですか。', who: 0 }, { text: 'まっすぐ行（い）って、二（ふた）つ目（め）の角（かど）を右（みぎ）です。', who: 1 }, { text: 'ありがとうございます！', who: 0 }];
   const render = () => {
     const voices = japaneseVoices();
     const current = refreshVoice();
-    const select = h('select.voice-select', { 'aria-label': 'Voix japonaise', onchange: e => { S.setSettings({ voiceName: e.target.value }); refreshVoice(); speak(SAMPLE); } },
+    const q = voiceQuality();
+    const QL = { natural: ['★ Naturelle', 'ok'], good: ['Correcte', 'mid'], basic: ['Robotique', 'ko'], none: ['Aucune voix', 'ko'] }[q];
+    const help = voiceHelp();
+    const select = h('select.voice-select', { 'aria-label': 'Voix japonaise', onchange: e => { S.setSettings({ voiceName: e.target.value }); refreshVoice(); speak(SAMPLE); render(); } },
       voices.map(v => h('option', { value: v.name, selected: current && v.name === current.name },
-        `${v.name}${/Natural|Neural|Online|Premium|Enhanced/i.test(v.name) ? ' ★ naturelle' : ''}`)));
+        `${v.name}${/Natural|Neural|Online|Premium|Enhanced/i.test(v.name) || (v.quality || 0) >= 400 ? ' ★ naturelle' : ''}${v.network ? ' (en ligne)' : ''}`)));
     box.replaceChildren(
       h('fieldset', h('legend', 'Voix'),
-        voices.length ? h('div.voice-row', select, speakBtn(SAMPLE, { label: 'Tester la voix' }))
+        h('p.voice-q', 'Qualité de la voix sur cet appareil : ', h('b', { class: `vq ${QL[1]}` }, QL[0])),
+        voices.length ? h('div.voice-row', select, speakBtn(SAMPLE, { label: 'Tester la voix' }),
+          h('button.btn.small', { type: 'button', onclick: () => speakLines(DIALOG) }, 'Tester un dialogue (2 voix)'))
           : h('p.small', 'Aucune voix japonaise trouvée sur cet appareil.'),
-        h('p.small', 'Les voix marquées ★ sont les plus naturelles. Sur Windows, ouvre le site avec Edge pour avoir « Nanami Online (Natural) » ; sur iPhone et Mac, télécharge « Kyoko (Premium) » dans Réglages › Accessibilité › Contenu énoncé › Voix › Japonais.')),
+        h('details.voice-help', { open: q === 'basic' || q === 'none' ? true : null },
+          h('summary', `Avoir une voix plus naturelle · ${help.device}`),
+          h('ol', help.steps.map(t => h('li', t))),
+          help.action ? h('button.btn.small.primary', { type: 'button', onclick: help.action.run }, help.action.label) : null)),
       h('fieldset', h('legend', 'Vitesse'),
-        h('div.checks', [[0.75, 'Lente'], [0.9, 'Posée'], [1.05, 'Normale']].map(([v, l]) =>
-          h('label.check', h('input', { type: 'radio', name: 'rate', checked: Math.abs((s.voiceRate || .9) - v) < .01, onchange: () => { S.setSettings({ voiceRate: v }); speak(SAMPLE); } }), h('span', l))))),
+        h('div.checks', [[0.7, 'Lente'], [0.85, 'Posée'], [1, 'Normale'], [1.15, 'Rapide (JLPT)']].map(([v, l]) =>
+          h('label.check', h('input', { type: 'radio', name: 'rate', checked: Math.abs((s.voiceRate || .9) - v) < .08, onchange: () => { S.setSettings({ voiceRate: v }); speak(SAMPLE); } }), h('span', l))))),
       h('fieldset', h('legend', 'Timbre'),
         h('div.checks', [[0.95, 'Grave'], [1.06, 'Doux'], [1.18, 'Clair']].map(([v, l]) =>
-          h('label.check', h('input', { type: 'radio', name: 'pitch', checked: Math.abs((s.voicePitch ?? 1.06) - v) < .01, onchange: () => { S.setSettings({ voicePitch: v }); speak(SAMPLE); } }), h('span', l))))));
+          h('label.check', h('input', { type: 'radio', name: 'pitch', checked: Math.abs((s.voicePitch ?? 1.06) - v) < .01, onchange: () => { S.setSettings({ voicePitch: v }); speak(SAMPLE); } }), h('span', l))))),
+      h('p.small', 'Astuce : sur un bouton 🔊, clic droit (ou appui long sur téléphone) pour écouter lentement.'));
   };
   render();
   window.speechSynthesis?.addEventListener?.('voiceschanged', render, { once: true });
+  window.addEventListener('sakura:tts', e => { if (e.detail?.state === 'ready' && box.isConnected) render(); });
   return box;
 }
 
@@ -537,6 +553,11 @@ function settingsPage() {
   main.replaceChildren(
     h('header.page-head', h('h1', h('span.jp-head', { lang: 'ja', html: jr('設定') }), 'Réglages')),
     h('div.card.settings',
+      h('h2', 'Mode d’étude'),
+      h('fieldset', h('legend', 'Ce que tu veux apprendre'),
+        h('div.checks', [['all', 'Tout le japonais (parcours JLPT)'], ['keigo', 'Keigo uniquement (敬語)']].map(([v, l]) =>
+          h('label.check', h('input', { type: 'radio', name: 'focus', checked: (s.studyFocus || 'all') === v, onchange: () => { S.setSettings({ studyFocus: v }); toast(v === 'keigo' ? 'Mode keigo : leçons, révisions, mot et point du jour, jeux recentrés sur le keigo' : 'Mode complet : tout le japonais'); refreshBadge(); } }), h('span', l)))),
+        h('p.small', 'En mode keigo, l’accueil, les révisions, le mot et le point du jour et les jeux (活用道場, 聴解) se concentrent sur le keigo. Tu peux revenir au mode complet à tout moment.')),
       h('h2', 'Niveaux travaillés'),
       levelBoxes('grammarLevels', 'Niveaux de grammaire (entraînement, jeux)'),
       levelBoxes('vocabLevels', 'Niveaux de vocabulaire (entraînement, jeux)'),
@@ -545,7 +566,7 @@ function settingsPage() {
       (() => {
         const st = h('p.small.rev-per');
         const box = h('div.study-set');
-        const draw = () => import('./etude.js?v=20261217125248').then(E => {
+        const draw = () => import('./etude.js?v=20261217131558').then(E => {
           const on = E.enabled(), g = E.goalHours();
           const val = h('b.study-goal-val', `${g} h`);
           const sayG = n => { st.textContent = `${n} h par semaine ≈ ${Math.round(n * 60 / 7)} min par jour. Clique sur le minuteur quand tu étudies : il décompte le temps restant de la semaine (du lundi au dimanche) et se met en pause dès que tu quittes le site (alt-tab, autre appli).`; };
@@ -693,8 +714,9 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 initGloss();
 initTilt();
-import('./immersion.js?v=20261217125248').then(m => m.initFullscreen()).catch(() => {});
-import('./etude.js?v=20261217125248').then(m => m.initStudy()).catch(() => {});
+import('./immersion.js?v=20261217131558').then(m => m.initFullscreen()).catch(() => {});
+import('./etude.js?v=20261217131558').then(m => m.initStudy()).catch(() => {});
+import('./quests.js?v=20261217131558').then(m => m.initQuests()).catch(() => {});
 if (C.enabled) initLinks();
 initLevelUp();
 // L'indication du bouton Kanji Dojo s'efface dès qu'on fait défiler la page

@@ -1,7 +1,7 @@
 // Plein écran pour les exercices (leçons, révisions, jeux…) — téléphones et tablettes uniquement.
 // On ne verrouille jamais l'orientation : tel tenu en portrait → plein écran en portrait, en paysage → paysage.
-import { h } from './util.js?v=20261217125248';
-import { play } from './sfx.js?v=20261217125248';
+import { h } from './util.js?v=20261217131558';
+import { play } from './sfx.js?v=20261217131558';
 
 const ua = navigator.userAgent;
 const bridge = () => typeof window.SakuraApp?.fullscreen === 'function';     // app Android : barres système masquées en natif
@@ -12,7 +12,7 @@ const webApi = !!(root.requestFullscreen || root.webkitRequestFullscreen) && (do
 const SUPPORTED = !/Electron/.test(ua) && touch && (bridge() || (webApi && !standalone() && !/SakuraApp/.test(ua)));   // ancienne APK sans pont : pas de bouton
 
 // Pages d'exercice où le bouton apparaît
-const EXERCISE = /^#\/(lecon\/|revision|entrainement\/|jeux\/\w|kana-quiz|nombres\?s=)/;
+const EXERCISE = /^#\/(lecon\/|revision|entrainement\/|jeux\/\w|kana-quiz|nombres\?s=|jlpt|keigo\/scene|express)/;
 
 let appFs = false;
 const isFs = () => bridge() ? appFs : !!(document.fullscreenElement || document.webkitFullscreenElement);

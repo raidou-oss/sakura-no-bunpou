@@ -1,13 +1,13 @@
 // Séances de révision : phrases à trous, sens des points de grammaire, vocabulaire.
-import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261217125248';
-import { strokeOrder } from './strokes.js?v=20261217125248';
-import { speak, speakBtn } from './voice.js?v=20261217125248';
-import { pitchSVG } from './pitch.js?v=20261217125248';
-import { play } from './sfx.js?v=20261217125248';
-import { burst, celebrate, verdict } from './celebrate.js?v=20261217125248';
-import * as D from './data.js?v=20261217125248';
-import * as S from './srs.js?v=20261217125248';
-import { noteBox } from './notes.js?v=20261217125248';
+import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261217131558';
+import { strokeOrder } from './strokes.js?v=20261217131558';
+import { speak, speakBtn } from './voice.js?v=20261217131558';
+import { pitchSVG } from './pitch.js?v=20261217131558';
+import { play } from './sfx.js?v=20261217131558';
+import { burst, celebrate, verdict } from './celebrate.js?v=20261217131558';
+import * as D from './data.js?v=20261217131558';
+import * as S from './srs.js?v=20261217131558';
+import { noteBox } from './notes.js?v=20261217131558';
 
 const showFuri = lv => {
   const f = S.getSettings().furigana;
@@ -144,7 +144,7 @@ let learnedP = null, learnedAt = 0;
 const learnedMap = () => {
   if (!learnedP || Date.now() - learnedAt > 8000) {
     learnedAt = Date.now();
-    learnedP = import('./lessons.js?v=20261217125248').then(m => m.lessonLearnedAt()).catch(() => new Map());
+    learnedP = import('./lessons.js?v=20261217131558').then(m => m.lessonLearnedAt()).catch(() => new Map());
   }
   return learnedP;
 };
@@ -172,8 +172,12 @@ export async function buildSrsQueue({ extra = 0 } = {}) {
   const removed = S.getExtra('removed', {}) || {};
   const learned = await learnedMap();
   const keys = new Set([...Object.keys(cards), ...learned.keys()]);
+  // Mode « keigo uniquement » : seules les cartes de keigo (points et vocabulaire) passent
+  const keigoOnly = S.getSettings().studyFocus === 'keigo';
+  const keigoIds = keigoOnly ? new Set((await D.grammar()).filter(g => g.lv === 'keigo').map(g => `g:${g.id}`)) : null;
   const scored = [];
   for (const k of keys) {
+    if (keigoOnly && !keigoIds.has(k) && !k.startsWith('v:keigo:')) continue;
     const c = cards[k];
     if (!c && removed[k]) continue;                                // retiré volontairement des révisions
     if (S.reviewedToday(k) && !(c && c.r === 0 && c.d <= now)) continue;   // déjà vu aujourd'hui (sauf raté à reprendre)

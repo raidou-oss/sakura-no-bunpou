@@ -1,21 +1,21 @@
 // Panneau « Aujourd'hui » de la barre latérale : remplit l'espace vide sous le menu avec ce qui
 // fait vraiment progresser : l'objectif de révisions du jour, la série, et un mot du jour
 // (voix, accent tonal, ajout aux révisions en un clic).
-import { h, ruby, kana, toast, jr } from './util.js?v=20261217125248';
-import * as D from './data.js?v=20261217125248';
-import * as S from './srs.js?v=20261217125248';
-import { countDue, dayInfo } from './review.js?v=20261217125248';
-import { streakBadge } from './aura.js?v=20261217125248';
-import { speakBtn } from './voice.js?v=20261217125248';
-import { pitchSVG } from './pitch.js?v=20261217125248';
-import { play } from './sfx.js?v=20261217125248';
+import { h, ruby, kana, toast, jr } from './util.js?v=20261217131558';
+import * as D from './data.js?v=20261217131558';
+import * as S from './srs.js?v=20261217131558';
+import { countDue, dayInfo } from './review.js?v=20261217131558';
+import { streakBadge } from './aura.js?v=20261217131558';
+import { speakBtn } from './voice.js?v=20261217131558';
+import { pitchSVG } from './pitch.js?v=20261217131558';
+import { play } from './sfx.js?v=20261217131558';
 
 const dayKey = () => new Date().toISOString().slice(0, 10);
 const hash = str => [...str].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381);
 
 /** Mot du jour : le même pour toute la journée, choisi parmi les mots pas encore appris si possible */
 export async function wordOfDay() {
-  const levels = S.getSettings().vocabLevels?.length ? S.getSettings().vocabLevels : ['N5'];
+  const levels = S.getSettings().studyFocus === 'keigo' ? ['keigo'] : S.getSettings().vocabLevels?.length ? S.getSettings().vocabLevels : ['N5'];
   const list = (await Promise.all(levels.map(lv => D.vocab(lv)))).flat();
   if (!list.length) return null;
   const cards = S.allCards();
@@ -75,10 +75,10 @@ export function mountDaily() {
 }
 
 // --- Colonne de droite, sous « En ligne » : point de grammaire du jour ------------
-import { sentenceHTML, sentenceText, sentenceLine } from './review.js?v=20261217125248';
+import { sentenceHTML, sentenceText, sentenceLine } from './review.js?v=20261217131558';
 
 export async function grammarOfDay() {
-  const levels = S.getSettings().grammarLevels?.length ? S.getSettings().grammarLevels : ['N5'];
+  const levels = S.getSettings().studyFocus === 'keigo' ? ['keigo'] : S.getSettings().grammarLevels?.length ? S.getSettings().grammarLevels : ['N5'];
   const all = (await D.grammar()).filter(g => levels.includes(g.lv));
   if (!all.length) return null;
   const cards = S.allCards();

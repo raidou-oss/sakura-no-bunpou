@@ -1,14 +1,14 @@
 // 試験 Centre JLPT : compte à rebours jusqu'à la prochaine session, objectif et plan quotidien,
 // examens blancs au format officiel (漢字読み, 表記, 文脈規定, 文法形式, ★ 文の組み立て, 聴解), corrigés détaillés.
-import { h, ruby, jr, esc, shuffle, sample, pick, toast, plain, kana, today, DAY } from './util.js?v=20261217125248';
-import * as D from './data.js?v=20261217125248';
-import * as S from './srs.js?v=20261217125248';
-import { speak, supported as voiceOK, stop as stopVoice } from './voice.js?v=20261217125248';
-import { play as sfx } from './sfx.js?v=20261217125248';
-import { celebrate } from './celebrate.js?v=20261217125248';
-import { progressByLevel, pct } from './level.js?v=20261217125248';
-import { gauge } from './social.js?v=20261217125248';
-import { noteBox, loadNotes } from './notes.js?v=20261217125248';
+import { h, ruby, jr, esc, shuffle, sample, pick, toast, plain, kana, today, DAY } from './util.js?v=20261217131558';
+import * as D from './data.js?v=20261217131558';
+import * as S from './srs.js?v=20261217131558';
+import { speak, supported as voiceOK, stop as stopVoice } from './voice.js?v=20261217131558';
+import { play as sfx } from './sfx.js?v=20261217131558';
+import { celebrate } from './celebrate.js?v=20261217131558';
+import { progressByLevel, pct } from './level.js?v=20261217131558';
+import { gauge } from './social.js?v=20261217131558';
+import { noteBox, loadNotes } from './notes.js?v=20261217131558';
 
 // --- Calendrier -------------------------------------------------------------------------------------
 /** Premier dimanche du mois (m : 0 = janvier) */

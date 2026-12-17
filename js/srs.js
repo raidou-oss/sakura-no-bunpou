@@ -2,7 +2,7 @@
 // Une carte ratée revient dans la même séance puis le lendemain ; une carte réussie
 // revient de plus en plus tard (1 j, 6 j, puis intervalle × facilité).
 
-import { store, today, dayKey, DAY } from './util.js?v=20261217125248';
+import { store, today, dayKey, DAY } from './util.js?v=20261217131558';
 
 const K_CARDS = 'sakura.cards.v1';
 const K_SETTINGS = 'sakura.settings.v1';
@@ -165,14 +165,17 @@ export const newLeftToday = type => Math.max(0, type === 'g'
 const STREAK_RULE_FROM = '2026-10-20';
 /** Dernier jour qui a compté pour la série (pour savoir si celle d'un autre élève est encore vivante) */
 export function streakDay() {
-  const keys = Object.keys(stats.days).filter(k => { const d = stats.days[k]; return d.rev > 0 || d.les > 0 || d.games > 0; }).sort();
+  const used = extra.omamori?.used || {};
+  const keys = [...Object.keys(stats.days).filter(k => { const d = stats.days[k]; return d.rev > 0 || d.les > 0 || d.games > 0; }), ...Object.keys(used)].sort();
   return keys[keys.length - 1] || null;
 }
 /** Série de jours consécutifs avec au moins une révision ou un jeu */
 export function streak() {
   let n = 0, t = today();
   // La série avance avec une révision, une leçon terminée ou une partie de jeu terminée
-  const has = k => { const d = stats.days[k]; return !!d && (d.rev > 0 || d.les > 0 || d.games > 0); };
+  // Un jour manqué mais couvert par une お守り compte comme un jour de série
+  const used = extra.omamori?.used || {};
+  const has = k => { const d = stats.days[k]; return (!!d && (d.rev > 0 || d.les > 0 || d.games > 0)) || !!used[k]; };
   if (!has(dayKey(t))) t -= DAY; // pas encore joué aujourd'hui : la série d'hier compte
   while (has(dayKey(t))) { n++; t -= DAY; }
   return n;
@@ -278,6 +281,10 @@ export function mergeData(A, B) {
     gameDetail: maxMerge(xa.gameDetail, xb.gameDetail),
     lessonsDone: maxMerge(xa.lessonsDone, xb.lessonsDone),
     study: maxMerge(xa.study, xb.study),   // temps d'étude par jour : le plus grand total
+    // Compteurs qui ne font que monter (quêtes, pétales, お守り, succès, conjugaison, examens blancs, scènes)
+    quests: maxMerge(xa.quests, xb.quests), petals: maxMerge(xa.petals, xb.petals), omamori: maxMerge(xa.omamori, xb.omamori),
+    badges: maxMerge(xa.badges, xb.badges), counters: maxMerge(xa.counters, xb.counters), flags: maxMerge(xa.flags, xb.flags),
+    conj: maxMerge(xa.conj, xb.conj), mock: maxMerge(xa.mock, xb.mock), keigoScenes: maxMerge(xa.keigoScenes, xb.keigoScenes),
     lessonsSeen: maxMerge(xa.lessonsSeen, xb.lessonsSeen),
     links: maxMerge(aNewer ? xa.links : xb.links, aNewer ? xb.links : xa.links),
     // xp et rang : le plus haut ; raw (XP brute du moment, qui baisse avec le temps) : la valeur la plus récente

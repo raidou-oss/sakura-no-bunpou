@@ -5,7 +5,14 @@ Site pour apprendre la grammaire japonaise du JLPT N5 au N1, dans une ambiance c
 - **Révisions en répétition espacée** : phrases à trous, sens des points de grammaire et vocabulaire. Une carte ratée revient plus loin dans la séance puis le lendemain ; une carte réussie revient de plus en plus tard (variante de SM-2, comme Anki).
 - **Grammaire** : 979 points (N5 → N1, kansai-ben, hors JLPT), 514 phrases d'exemple avec furigana et traduction.
 - **Vocabulaire** : ~9 100 mots rangés par unité.
+- **Fiches « Comment ça marche »** : construction, usage et piège pour chaque point du N5 et du N4 (`tools/grammar_notes/*.txt`, compilées par `python3 tools/build_grammar_notes.py`), affichées dans les leçons, sur la fiche du point et après une erreur.
+- **Centre JLPT** (`#/jlpt`) : compte à rebours jusqu'à la prochaine session (premier dimanche de juillet et de décembre), objectif et plan quotidien, examens blancs au format officiel (漢字読み, 表記, 文脈規定, 文法, ★ 文の組み立て, 聴解) avec score estimé sur 180 et corrigé ; les erreurs partent en révision.
+- **Parcours keigo** : mode « keigo uniquement » (accueil, révisions, mot et point du jour, jeux recentrés), 10 scènes dialoguées à deux voix avec jeu de rôle (`js/scenes.js`).
+- **Quêtes du jour, お守り et succès** : 3 quêtes par jour (pétales 花びら), une お守り gagnée protège la série un jour d'absence, 24 succès sur le profil, séance express de 5 minutes.
+- **Voix** : voix japonaise native d'Android dans l'app, découpage des longues phrases, dialogues à deux voix, appui long pour écouter lentement, aide pour installer une voix naturelle selon l'appareil.
 - **Mini-jeux** :
+  - **活用道場 Katsuyō Dōjō** : conjugaison (N5 → N3) et keigo, en chrono ou en entraînement ; les formes ratées reviennent plus souvent (`js/conj.js`).
+  - **聴解 Dojo** : sens d'une phrase entendue, réponse immédiate (即時応答), dictée et shadowing au micro.
   - **コトバ珈琲 Kotoba Kōhī** : un client francophone dicte sa commande, tu la passes au barista en japonais, puis tu lis le montant annoncé à la caisse.
   - **花びら Hanabira** : attrape le pétale qui porte le bon mot.
   - **助詞ダッシュ Joshi Dash** : 60 secondes de particules.
