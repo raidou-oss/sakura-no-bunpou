@@ -1,32 +1,32 @@
 // 桜の文法 — routeur et pages principales.
-import { h, $, $$, ruby, blossom, toast, reducedMotion, shuffle, store, stack, jr } from './util.js?v=20261217124547';
-import * as D from './data.js?v=20261217124547';
-import * as S from './srs.js?v=20261217124547';
-import { buildSrsQueue, dayInfo, DAILY_CHOICES, runSession, countDue, sentenceHTML, practiceItems, wordAudio, gramAudio, sentenceText, vocabExamplesEl, sentenceLine, regSwitch } from './review.js?v=20261217124547';
-import { speakBtn, supported as voiceOK, japaneseVoices, refreshVoice, speak } from './voice.js?v=20261217124547';
-import { levelMastery, computeRank, rankLabel, rankTitle, RANK_NAMES, lessonProgress, lessonMastery, progressByLevel, isMastered, pct as toPct } from './level.js?v=20261217124547';
-import * as C from './cloud.js?v=20261217124547';
-import { wallpaperSVG, sectionWallpaperSVG, mountWallpaper } from './wallpaper.js?v=20261217124547';
-import { decorateHead } from './dyn.js?v=20261217124547';
-import { keigoGuide, keigoBanner } from './keigo.js?v=20261217124547';
-import { numbersLesson } from './numbers.js?v=20261217124547';
-import { sweep, enter, moveIndicator, bootSweep } from './transition.js?v=20261217124547';
-import { play, setVolume } from './sfx.js?v=20261217124547';
-import { mountDaily, dailyPanel, mountSideExtras } from './daily.js?v=20261217124547';
-import { celebrate, verdict } from './celebrate.js?v=20261217124547';
-import { lessonsHub, lessonPage } from './lessons.js?v=20261217124547';
-import { kanaPage, kanaQuiz } from './kana.js?v=20261217124547';
-import { initGloss } from './gloss.js?v=20261217124547';
-import { loadNotes, noteBox } from './notes.js?v=20261217124547';
-import { initLinks } from './links.js?v=20261217124547';
-import { streakBadge, weekStrip } from './aura.js?v=20261217124547';
-import { initLevelUp } from './levelup.js?v=20261217124547';
-import { confidentsPage } from './confidents.js?v=20261217124547';
-import { initTilt } from './tilt.js?v=20261217124547';
-import { profilePage, communityPage, accountPage, portalPage, rankBlock, navAccount, gauge, mountOnline, passwordBox } from './social.js?v=20261217124547';
+import { h, $, $$, ruby, blossom, toast, reducedMotion, shuffle, store, stack, jr } from './util.js?v=20261217125248';
+import * as D from './data.js?v=20261217125248';
+import * as S from './srs.js?v=20261217125248';
+import { buildSrsQueue, dayInfo, DAILY_CHOICES, runSession, countDue, sentenceHTML, practiceItems, wordAudio, gramAudio, sentenceText, vocabExamplesEl, sentenceLine, regSwitch } from './review.js?v=20261217125248';
+import { speakBtn, supported as voiceOK, japaneseVoices, refreshVoice, speak } from './voice.js?v=20261217125248';
+import { levelMastery, computeRank, rankLabel, rankTitle, RANK_NAMES, lessonProgress, lessonMastery, progressByLevel, isMastered, pct as toPct } from './level.js?v=20261217125248';
+import * as C from './cloud.js?v=20261217125248';
+import { wallpaperSVG, sectionWallpaperSVG, mountWallpaper } from './wallpaper.js?v=20261217125248';
+import { decorateHead } from './dyn.js?v=20261217125248';
+import { keigoGuide, keigoBanner } from './keigo.js?v=20261217125248';
+import { numbersLesson } from './numbers.js?v=20261217125248';
+import { sweep, enter, moveIndicator, bootSweep } from './transition.js?v=20261217125248';
+import { play, setVolume } from './sfx.js?v=20261217125248';
+import { mountDaily, dailyPanel, mountSideExtras } from './daily.js?v=20261217125248';
+import { celebrate, verdict } from './celebrate.js?v=20261217125248';
+import { lessonsHub, lessonPage } from './lessons.js?v=20261217125248';
+import { kanaPage, kanaQuiz } from './kana.js?v=20261217125248';
+import { initGloss } from './gloss.js?v=20261217125248';
+import { loadNotes, noteBox } from './notes.js?v=20261217125248';
+import { initLinks } from './links.js?v=20261217125248';
+import { streakBadge, weekStrip } from './aura.js?v=20261217125248';
+import { initLevelUp } from './levelup.js?v=20261217125248';
+import { confidentsPage } from './confidents.js?v=20261217125248';
+import { initTilt } from './tilt.js?v=20261217125248';
+import { profilePage, communityPage, accountPage, portalPage, rankBlock, navAccount, gauge, mountOnline, passwordBox } from './social.js?v=20261217125248';
 
 const main = $('#main');
-import { GAMES } from './gamelist.js?v=20261217124547';
+import { GAMES } from './gamelist.js?v=20261217125248';
 
 const furiFor = lv => {
   const f = S.getSettings().furigana;
@@ -44,10 +44,11 @@ const routes = [
   [/^\/point\/(\d+)$/, grammarPoint],
   [/^\/vocabulaire(?:\/(N[1-5]))?$/, vocabList],
   [/^\/vocabulaire\/(N[1-5])\/(\d+)$/, vocabUnit],
+  [/^\/jlpt$/, () => import('./jlpt.js?v=20261217125248').then(m => m.jlptPage(main))],
   [/^\/jeux$/, gamesHub],
   [/^\/jeux\/(\w+)$/, game],
   [/^\/reglages$/, settingsPage],
-  [/^\/app$/, () => import('./vitrine.js?v=20261217124547').then(m => m.installPage(main))],
+  [/^\/app$/, () => import('./vitrine.js?v=20261217125248').then(m => m.installPage(main))],
   [/^\/profil(?:\/([0-9a-f-]{36}))?$/, id => profilePage(main, id)],
   [/^\/communaute$/, () => communityPage(main)],
   [/^\/confidents$/, () => confidentsPage(main)],
@@ -78,7 +79,7 @@ async function route(opts) {
       $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === ({ point: 'grammaire', entrainement: 'grammaire', compte: 'profil', lecon: 'lecons', 'kana-quiz': 'kana', app: 'reglages' }[section] || section)));
       $$('.nav a').forEach(a => a.classList.contains('active') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       try {
-        const kanji = { home: '庭', revision: '復習', entrainement: '練習', grammaire: '文法', point: '文法', vocabulaire: '単語', jeux: '遊び', communaute: '仲間', profil: '自分', compte: '自分', reglages: '設定', app: '導入', lecons: '授業', lecon: '授業', kana: '仮名', 'kana-quiz': '仮名', confidents: '絆' }[section] || '桜';
+        const kanji = { home: '庭', revision: '復習', entrainement: '練習', grammaire: '文法', point: '文法', vocabulaire: '単語', jeux: '遊び', communaute: '仲間', profil: '自分', compte: '自分', reglages: '設定', app: '導入', lecons: '授業', lecon: '授業', kana: '仮名', 'kana-quiz': '仮名', confidents: '絆', jlpt: '試験' }[section] || '桜';
         moveIndicator();
         // Changer de niveau dans une même section (onglets N5…N1) : pas de balayage, juste un fondu doux
         const LV_PAGE = /^\/(grammaire|vocabulaire|lecons)(?:\/(?:N[1-5]|keigo|nombres|kansai|extra))?$/;
@@ -114,7 +115,7 @@ window.addEventListener('hashchange', route);
 
 // Fond de page : celui du portail (voilé) sur l'accueil, un fond dédié par section ailleurs
 const WP_SECTION = { lecons: 'grammaire', lecon: 'grammaire', revision: 'revision', entrainement: 'revision', grammaire: 'grammaire', point: 'grammaire', vocabulaire: 'vocabulaire',
-  jeux: 'jeux', communaute: 'communaute', profil: 'profil', compte: 'profil', reglages: 'reglages', kana: 'vocabulaire', 'kana-quiz': 'vocabulaire', confidents: 'communaute' };
+  jeux: 'jeux', communaute: 'communaute', profil: 'profil', compte: 'profil', reglages: 'reglages', kana: 'vocabulaire', 'kana-quiz': 'vocabulaire', confidents: 'communaute', jlpt: 'revision' };
 function setWallpaper(locked) {
   let wrap = $('#page-wallpaper');
   if (locked) { wrap?.remove(); return; }       // le portail a le sien (mêmes id de dégradés)
@@ -226,7 +227,9 @@ async function home() {
 
   // Sur téléphone, la barre latérale n'existe pas : le panneau du jour se place sous l'en-tête
   // Modules secondaires chargés à part : s'ils sont bloqués (bloqueur de pub…), le site marche quand même
-  const promo = await import('./vitrine.js?v=20261217124547').then(m => m.appPromo()).catch(() => null);
+  const ticket = await import('./jlpt.js?v=20261217125248').then(m => m.jlptTicket()).catch(() => null);
+  if (ticket) hero.querySelector('.hero-copy').append(ticket);
+  const promo = await import('./vitrine.js?v=20261217125248').then(m => m.appPromo()).catch(() => null);
   if (promo) hero.querySelector('.hero-copy').append(promo);
   main.replaceChildren(hero, h('div.daily-mobile', await dailyPanel({ compact: true })), garden, games);
 }
@@ -542,7 +545,7 @@ function settingsPage() {
       (() => {
         const st = h('p.small.rev-per');
         const box = h('div.study-set');
-        const draw = () => import('./etude.js?v=20261217124547').then(E => {
+        const draw = () => import('./etude.js?v=20261217125248').then(E => {
           const on = E.enabled(), g = E.goalHours();
           const val = h('b.study-goal-val', `${g} h`);
           const sayG = n => { st.textContent = `${n} h par semaine ≈ ${Math.round(n * 60 / 7)} min par jour. Clique sur le minuteur quand tu étudies : il décompte le temps restant de la semaine (du lundi au dimanche) et se met en pause dès que tu quittes le site (alt-tab, autre appli).`; };
@@ -690,8 +693,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 initGloss();
 initTilt();
-import('./immersion.js?v=20261217124547').then(m => m.initFullscreen()).catch(() => {});
-import('./etude.js?v=20261217124547').then(m => m.initStudy()).catch(() => {});
+import('./immersion.js?v=20261217125248').then(m => m.initFullscreen()).catch(() => {});
+import('./etude.js?v=20261217125248').then(m => m.initStudy()).catch(() => {});
 if (C.enabled) initLinks();
 initLevelUp();
 // L'indication du bouton Kanji Dojo s'efface dès qu'on fait défiler la page

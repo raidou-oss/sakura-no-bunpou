@@ -1,13 +1,13 @@
 // Séances de révision : phrases à trous, sens des points de grammaire, vocabulaire.
-import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261217124547';
-import { strokeOrder } from './strokes.js?v=20261217124547';
-import { speak, speakBtn } from './voice.js?v=20261217124547';
-import { pitchSVG } from './pitch.js?v=20261217124547';
-import { play } from './sfx.js?v=20261217124547';
-import { burst, celebrate, verdict } from './celebrate.js?v=20261217124547';
-import * as D from './data.js?v=20261217124547';
-import * as S from './srs.js?v=20261217124547';
-import { noteBox } from './notes.js?v=20261217124547';
+import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261217125248';
+import { strokeOrder } from './strokes.js?v=20261217125248';
+import { speak, speakBtn } from './voice.js?v=20261217125248';
+import { pitchSVG } from './pitch.js?v=20261217125248';
+import { play } from './sfx.js?v=20261217125248';
+import { burst, celebrate, verdict } from './celebrate.js?v=20261217125248';
+import * as D from './data.js?v=20261217125248';
+import * as S from './srs.js?v=20261217125248';
+import { noteBox } from './notes.js?v=20261217125248';
 
 const showFuri = lv => {
   const f = S.getSettings().furigana;
@@ -144,7 +144,7 @@ let learnedP = null, learnedAt = 0;
 const learnedMap = () => {
   if (!learnedP || Date.now() - learnedAt > 8000) {
     learnedAt = Date.now();
-    learnedP = import('./lessons.js?v=20261217124547').then(m => m.lessonLearnedAt()).catch(() => new Map());
+    learnedP = import('./lessons.js?v=20261217125248').then(m => m.lessonLearnedAt()).catch(() => new Map());
   }
   return learnedP;
 };

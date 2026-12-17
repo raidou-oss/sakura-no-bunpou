@@ -1,7 +1,7 @@
 // 解説 Fiches « Comment ça marche » des points de grammaire : construction, explication, piège.
 // Données : data/grammar_notes.json (N5, N4… compilé par tools/build_grammar_notes.py) ; le keigo garde son champ x.
-import { h, ruby } from './util.js?v=20261217124547';
-import * as D from './data.js?v=20261217124547';
+import { h, ruby } from './util.js?v=20261217125248';
+import * as D from './data.js?v=20261217125248';
 
 let notesP = null;
 /** Charge les fiches (une seule fois) ; renvoie {} si le fichier manque */
