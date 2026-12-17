@@ -1,12 +1,13 @@
 // Séances de révision : phrases à trous, sens des points de grammaire, vocabulaire.
-import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261106103824';
-import { strokeOrder } from './strokes.js?v=20261106103824';
-import { speak, speakBtn } from './voice.js?v=20261106103824';
-import { pitchSVG } from './pitch.js?v=20261106103824';
-import { play } from './sfx.js?v=20261106103824';
-import { burst, celebrate, verdict } from './celebrate.js?v=20261106103824';
-import * as D from './data.js?v=20261106103824';
-import * as S from './srs.js?v=20261106103824';
+import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261217123845';
+import { strokeOrder } from './strokes.js?v=20261217123845';
+import { speak, speakBtn } from './voice.js?v=20261217123845';
+import { pitchSVG } from './pitch.js?v=20261217123845';
+import { play } from './sfx.js?v=20261217123845';
+import { burst, celebrate, verdict } from './celebrate.js?v=20261217123845';
+import * as D from './data.js?v=20261217123845';
+import * as S from './srs.js?v=20261217123845';
+import { noteBox } from './notes.js?v=20261217123845';
 
 const showFuri = lv => {
   const f = S.getSettings().furigana;
@@ -143,7 +144,7 @@ let learnedP = null, learnedAt = 0;
 const learnedMap = () => {
   if (!learnedP || Date.now() - learnedAt > 8000) {
     learnedAt = Date.now();
-    learnedP = import('./lessons.js?v=20261106103824').then(m => m.lessonLearnedAt()).catch(() => new Map());
+    learnedP = import('./lessons.js?v=20261217123845').then(m => m.lessonLearnedAt()).catch(() => new Map());
   }
   return learnedP;
 };
@@ -620,6 +621,7 @@ export async function runSession(root, { mode = 'srs', queue = [], items = [], t
       reveal.append(h('div.type-explain',
         h('p', h('strong', { lang: 'ja', html: ruby(D.gramLabel(item.g), true) }), ` : ${item.g.s}`),
         gramAudio(item.g, { compact: true }),
+        !right ? noteBox(item.g, { mode: 'compact' }) : null,
         h('a.gram-link', { href: `#/point/${item.g.id}` }, 'Ouvrir la fiche du point')));
     } else if (item.kind === 'vocab-type') {
       const v = item.v;
@@ -636,6 +638,7 @@ export async function runSession(root, { mode = 'srs', queue = [], items = [], t
           item.kind === 'cloze' ? regButton(item.s, big, { furi, cls: right ? 'ok' : 'ko' }) : null),
         item.kind === 'cloze-type' && !right ? h('p.small.type-explain', `Explication : ici on utilise `, h('span', { lang: 'ja', html: ruby(D.gramLabel(item.g), true) }),
           ` (« ${item.g.s} »). La phrase complète veut dire : ${item.s.fr}`) : null,
+        !right ? noteBox(item.g, { mode: 'compact' }) : null,
         h('a.gram-link', { href: `#/point/${item.g.id}` },
         h('span', { lang: 'ja', html: ruby(D.gramLabel(item.g), true) }), ' — ', item.g.s));
       if (S.getSettings().autoSpeak) speak(sentenceText(item.s));

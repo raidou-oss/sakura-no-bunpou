@@ -1,0 +1,186 @@
+# Fiches de grammaire N4 : id || construction || explication || piège (facultatif)
+88 || Nom + でも ; mot interrogatif + でも || Propose un exemple sans s'y limiter : « …ou quelque chose comme ça » : お茶（ちゃ）でも飲（の）みませんか. Avec un mot interrogatif : « n'importe… » : 何（なん）でもいい, 誰（だれ）でもできる. || 何（なん）でも = n'importe quoi ; 何（なに）も + négatif = rien.
+90 || Radical en -i + やすい || « facile à », ou « qui a tendance à » : この本（ほん）は読（よ）みやすい ; 風邪（かぜ）をひきやすい. Se conjugue comme un adjectif en -い. || Rien à voir avec 安（やす）い « pas cher », même si ça sonne pareil.
+100 || Radical en -i + にくい || « difficile à » (à cause de la chose elle-même) : この字（じ）は読（よ）みにくい. || Pour une gêne ressentie (douleur, malaise) : 〜づらい.
+1098 || Radical en -i + づらい || « pénible à, dur à » : on insiste sur ce qu'on ressent : 言（い）いづらい = dur à dire (on est mal à l'aise). || にくい = difficile objectivement ; づらい = difficile pour MOI.
+672 || だんだん + verbe de changement || « petit à petit » : un changement régulier : だんだん寒（さむ）くなってきた. || どんどん = vite et beaucoup ; だんだん = graduellement.
+362 || どんどん + verbe || « à toute vitesse, de plus en plus » : どんどん上手（じょうず）になる ; どんどん食（た）べて！ = sers-toi, mange autant que tu veux ! || Plus énergique que だんだん.
+385 || Personne ／ chose + ら || Suffixe de pluriel familier : 僕（ぼく）ら, 彼（かれ）ら, これら. || Poli : 〜たち ; très poli : 〜方（がた） (先生方（せんせいがた）). ら sur une personne qu'on respecte est impoli.
+137 || Forme en て + いく || 1) « y aller en faisant » : 歩（ある）いていく ; 2) un changement qui va continuer à partir de maintenant : これから寒（さむ）くなっていく. || ていく regarde vers le futur ; てくる vient vers moi, du passé jusqu'à maintenant.
+128 || Forme en て + くる || 1) « aller faire et revenir » : ちょっと買（か）ってくる = je vais l'acheter et je reviens ; 2) un changement qui arrive jusqu'à maintenant : 寒（さむ）くなってきた = il commence à faire froid. || 雨（あめ）が降（ふ）ってきた = il s'est mis à pleuvoir.
+729 || Radical en -i + 方（かた） || « la façon de » : 書（か）き方（かた）, 食（た）べ方（かた）. L'objet prend の : 漢字（かんじ）の書（か）き方（かた）. || Avec un verbe en する : 勉強（べんきょう）のし方（かた） (✘勉強し方).
+109 || Nom ／ verbe + だけで || « rien qu'à, juste en » : 考（かんが）えるだけで楽（たの）しい = rien que d'y penser, c'est amusant. || だけで insiste sur le minimum qui suffit.
+370 || Phrase。 だが／ですが、 phrase || « mais, pourtant » : à l'écrit (だが) ou poliment (ですが), souvent en début de phrase : 彼（かれ）は若（わか）い。だが、経験（けいけん）がある. || だが est écrit ou masculin ; à l'oral neutre : でも, けど.
+774 || Négatif sans い + くて || « ne pas… et… » : 雨（あめ）が降（ふ）らなくて、困（こま）った = il n'a pas plu, et ça nous a posé problème. Souvent une cause. || Pour « sans faire » (la manière), c'est ないで.
+775 || Négatif sans い + くて + sentiment ／ état || Cause négative : « parce que… pas » : 分（わ）からなくて、困（こま）っています ; 会（あ）えなくて、残念（ざんねん）です. || La suite est un sentiment ou un état, jamais un ordre ni une volonté.
+96 || Négatif (ない) + で || « sans faire » ou « au lieu de faire » : 朝（あさ）ご飯（はん）を食（た）べないで学校（がっこう）に行（い）った. || Pour une cause, plutôt なくて.
+145 || Godan : son en -a + れる ; ichidan : radical + られる ; する → される ; 来（く）る → 来（こ）られる || Le passif : 先生（せんせい）にほめられた = j'ai été félicité par le prof. Il exprime souvent qu'on SUBIT quelque chose : 雨（あめ）に降（ふ）られた = je me suis fait prendre par la pluie. || L'auteur de l'action prend に. Chez les ichidan, la forme est la même que le potentiel : 食（た）べられる.
+176 || Transitif : objet を + verbe ; intransitif : sujet が + verbe || Beaucoup de verbes vont par paires : ドアを開（あ）ける = j'ouvre la porte ; ドアが開（あ）く = la porte s'ouvre. Le transitif a quelqu'un qui agit, l'intransitif décrit ce qui se passe tout seul. || Paires à connaître : 始（はじ）める／始（はじ）まる, 閉（し）める／閉（し）まる, 消（け）す／消（き）える, 入（い）れる／入（はい）る.
+393 || Radical en -i + 直（なお）す || « refaire pour corriger » : 書（か）き直（なお）す = réécrire ; 考（かんが）え直（なお）す = reconsidérer. || Se conjugue comme un godan en す : 書（か）き直（なお）した.
+185 || Forme neutre + ということ || Transforme une phrase entière en nom : « le fait que… », ou reformule : つまり、来（こ）ないということですか = ça veut dire qu'il ne vient pas ? || ということは… = « cela signifie que… ».
+93 || Verbe ／ adj. + とき ; nom + のとき ; -な + なとき || « quand, au moment où » : 子供（こども）のとき, 寒（さむ）いとき. Le temps du verbe compte : 日本（にほん）に行（い）くとき = avant d'y aller ; 行（い）ったとき = une fois sur place. || Adj. en -な : 暇（ひま）なとき (✘暇とき).
+363 || まず、 phrase || « d'abord, pour commencer » : まず手（て）を洗（あら）ってください. || Pour enchaîner : まず → 次（つぎ）に → 最後（さいご）に.
+372 || Nom + まで || « même » (jusqu'au cas extrême) : 子供（こども）まで知（し）っている = même les enfants le savent. || Plus fort que も : on va jusqu'au cas le plus inattendu.
+104 || Moment + までに || « d'ici, avant (une limite) » : 金曜日（きんようび）までに出（だ）してください. || まで = une action qui DURE jusqu'à ; までに = une action faite une fois, avant la limite.
+364 || また + phrase || « encore, de nouveau » : また会（あ）いましょう ; à l'écrit, « de plus ». || また明日（あした）！ = à demain !
+115 || Radical en -i + 始（はじ）める || « commencer à » : 雨（あめ）が降（ふ）り始（はじ）めた. Se conjugue comme un ichidan. || 〜出（だ）す insiste sur le côté soudain.
+126 || Radical en -i + 終（お）わる || « finir de » : 読（よ）み終（お）わった = j'ai fini de lire. || Godan : 終（お）わります, 終（お）わった.
+125 || Heure ／ date + ごろ || « vers, aux alentours de » (un moment) : ３時（じ）ごろ. || Pour une durée ou une quantité : ぐらい.
+116 || Passé (た) + 後（あと）で ; nom + の後（あと）で || « après » : ご飯（はん）を食（た）べた後（あと）で ; 授業（じゅぎょう）の後（あと）で. Seul : « plus tard » : あとで電話（でんわ）する. || Le verbe devant 後（あと）で est TOUJOURS au passé (✘食べる後で).
+136 || Forme en て + いた || Passé de ている : « j'étais en train de », ou un état passé : 電話（でんわ）が鳴（な）ったとき、寝（ね）ていた. || Poli : 〜ていました.
+142 || Période + に + nombre de fois || « … fois par … » : 一週間（いっしゅうかん）に三回（さんかい） = trois fois par semaine. || Ordre japonais : la période d'abord, puis le nombre.
+368 || とうとう + verbe au passé || « finalement, au bout du compte » (après une longue attente, bon ou mauvais résultat) : とうとう合格（ごうかく）した ; とうとう来（こ）なかった. || やっと = enfin, avec soulagement (résultat positif attendu).
+108 || B より (A のほうが) + adjectif || « plus que B » : 去年（きょねん）より暑（あつ）い = plus chaud que l'an dernier. || より marque l'élément de comparaison, pas celui qui « gagne ».
+388 || Nom ／ verbe + ごとに || « à chaque…, tous les… » : ２時間（じかん）ごとに薬（くすり）を飲（の）む. || Proche de 毎（まい）〜 et de 〜たびに.
+384 || なるべく + verbe || « autant que possible » : なるべく早（はや）く来（き）てください. || Synonyme soutenu : できるだけ.
+135 || Verbe (dictionnaire) + ところだ || « être sur le point de » : 今（いま）から出（で）かけるところです. || ているところ = en plein dedans ; たところ = vient de finir.
+130 || Forme neutre + のに (nom ／ -な : なのに) || « alors que, bien que », avec déception ou reproche : 約束（やくそく）したのに、来（こ）なかった. || Plus émotionnel que けど. En fin de phrase, c'est un regret : 来（く）ればよかったのに.
+94 || Forme neutre + と思（おも）う (nom ／ -な + だと) || « je pense que » : 明日（あした）は晴（は）れると思（おも）います. || Pour quelqu'un d'autre : と思（おも）っている.
+89 || Nom + など || « etc., des choses comme » : りんごやバナナなど. Aussi pour adoucir une proposition : お茶（ちゃ）などいかがですか. || Souvent après une liste en や : A や B など.
+97 || Forme neutre + みたい (nom ／ -な sans だ) || « on dirait que » (oral) : 雨（あめ）みたい ; 誰（だれ）もいないみたい. || Version écrite et polie : ようだ.
+98 || Verbe (forme neutre) + こと || Transforme un verbe en nom : 趣味（しゅみ）は絵（え）を描（か）くことです = mon passe-temps, c'est dessiner. || Avec les verbes de perception (見（み）る, 聞（き）く), c'est の : 歌（うた）うのが聞（き）こえる.
+105 || Radical en -i ／ adjectif sans い ou な + そう || « avoir l'air » : une impression d'après ce qu'on VOIT : おいしそう, 雨（あめ）が降（ふ）りそう. || いい → よさそう ; ない → なさそう. Différent de « forme neutre + そうだ » = « il paraît que ».
+111 || Adjectif sans い ／ な + さ || Transforme un adjectif en nom de mesure : 高（たか）い → 高（たか）さ = la hauteur ; 大切（たいせつ）さ = l'importance. || いい → よさ.
+131 || A とか B とか || « par exemple A, B… » à l'oral : 寿司（すし）とか天（てん）ぷらとか. Plus familier que や. || Marche aussi avec des verbes : 歌（うた）うとか踊（おど）るとか.
+365 || そういう + Nom || « ce genre de » (ce dont on parle) : そういう人（ひと）. Série : こういう, そういう, ああいう, どういう. || どういう意味（いみ）ですか = qu'est-ce que ça veut dire ?
+121 || Godan : son en -o + う ; ichidan : radical + よう ; する → しよう ; 来（く）る → 来（こ）よう || Forme volitive neutre : « faisons ! », « je vais… » : 行（い）こう！ 食（た）べよう. || Poli : 〜ましょう.
+149 || Forme neutre + ようだ (nom + のようだ ; -な + なようだ) || « il semble que » : une déduction à partir de ce qu'on constate : 誰（だれ）かいるようだ. Plus soutenu que みたい. || らしい = d'après ce qu'on m'a dit ; ようだ = d'après ce que je vois.
+375 || 全然（ぜんぜん） + négatif || « pas du tout » : 全然（ぜんぜん）分（わ）からない. || À l'oral, les jeunes l'utilisent aussi au positif (全然大丈夫), mais à l'examen : toujours avec un négatif.
+120 || Phrase neutre + かな || « je me demande si… », en se parlant à soi-même : 明日（あした）は晴（は）れるかな. || Équivalent ancien et féminin : かしら.
+374 || あまり + négatif || « pas très, pas beaucoup » : あまり好（す）きじゃない. || Avec un affirmatif, あまり(に) = « trop ».
+154 || Godan : son en -e + ば ; ichidan : radical + れば ; adj. -い : 〜ければ ; nom ／ -な : なら(ば) || Conditionnel « si… alors » : la condition nécessaire pour un résultat : 安（やす）ければ買（か）う. || いい → よければ. Si la 1re partie est une action, pas d'ordre après : ✘雨が降れば、傘を持っていってください → 降（ふ）ったら.
+123 || Nom ／ phrase + なら || « si c'est le cas, quant à… » : on reprend ce que l'autre vient de dire pour conseiller : 京都（きょうと）に行（い）くなら、秋（あき）がいい. || Le conseil peut porter sur ce qu'il faut faire AVANT l'action.
+112 || Adjectif de sentiment sans い + がる || Pour décrire les sentiments de quelqu'un d'autre, vus de l'extérieur : 寒（さむ）がる = il montre qu'il a froid ; 怖（こわ）がる. || On ne le dit pas de soi-même : ✘私は寒がる.
+117 || Son ／ odeur ／ goût + がする || Percevoir une sensation : いい匂（にお）いがする = ça sent bon ; 変（へん）な音（おと）がする ; 気（き）がする = j'ai l'impression. || 声（こえ）がする = on entend une voix.
+1112 || Nom (aspect) + をしている || Décrire une caractéristique : 青（あお）い目（め）をしている = avoir les yeux bleus ; 変（へん）な顔（かお）をする = faire une drôle de tête. || Aussi pour certains accessoires : ネクタイをしている = porter une cravate.
+124 || Radical en -i + たがる (souvent たがっている) || « vouloir » pour quelqu'un d'autre, vu de l'extérieur : 弟（おとうと）はゲームを買（か）いたがっている. || Pour soi : 〜たい.
+113 || Forme neutre + かもしれない (nom ／ -な sans だ) || « peut-être » (50 % ou moins) : 雨（あめ）が降（ふ）るかもしれない. Poli : かもしれません. || Plus sûr : でしょう ; presque sûr : はずだ.
+107 || Nom + みたいな + nom ; nom + みたいに + verbe || « comme, du genre » à l'oral : 子供（こども）みたいに泣（な）く ; 夢（ゆめ）みたいな話（はなし）. || Version soutenue : のように／のような.
+118 || Radical ／ adj. + そうな + nom ; + そうに + verbe || La forme adjectivale de 〜そう : おいしそうなケーキ ; 楽（たの）しそうに話（はな）す. || いい → よさそうな.
+373 || Nom + のように + verbe ; nom + のような + nom || « comme » (comparaison ou exemple) : 鳥（とり）のように飛（と）びたい ; 東京（とうきょう）のような都会（とかい）. || Version orale : みたいに／みたいな.
+122 || Volitif + と思（おも）う (souvent と思（おも）っている) || « je pense faire, j'ai l'intention de » (décision personnelle) : 来年（らいねん）留学（りゅうがく）しようと思（おも）っています. || つもり = une intention plus ferme.
+1083 || Adj. -い : 〜く + verbe ; adj. -な : 〜に + verbe || Transformer un adjectif en adverbe : 早（はや）く起（お）きる, 静（しず）かに話（はな）す. || いい → よく.
+728 || Adj. -い sans い + くする ; -な ／ nom + にする || « rendre… » (on agit pour changer) : 部屋（へや）を明（あか）るくする ; 静（しず）かにしてください. || くなる = ça devient tout seul ; くする = quelqu'un le rend.
+1110 || Adjectif sans い + くは + ない || Ajoute un contraste ou adoucit une négation : 高（たか）くはない = ce n'est pas cher (mais…). || Même logique que では : 好（す）きではない.
+129 || Forme neutre + といい(ね／ですね) || « j'espère que, ce serait bien que » : 明日（あした）晴（は）れるといいね. || ばいい／たらいい = « il suffit de » (conseil).
+168 || Verbe (dictionnaire ／ potentiel) + ようになる || « en arriver à » : un changement de capacité ou d'habitude : 日本語（にほんご）が話（はな）せるようになった. || Au négatif : 〜なくなる (食（た）べなくなった = je n'en mange plus).
+626 || 毎（まい） + période + のように || « presque tous les… » : 毎日（まいにち）のように雨（あめ）が降（ふ）る. || のように adoucit : pas absolument tous les jours, mais presque.
+173 || Forme neutre + じゃないか || « tu vois bien que… ! », « non ? » : on rappelle une évidence ou on s'étonne : いいじゃないか！ || Poli : 〜じゃないですか (très fréquent à l'oral).
+155 || Forme neutre + らしい (nom ／ -な sans だ) || « il paraît que, apparemment » : une info entendue ou déduite de façon indirecte : 田中（たなか）さんは結婚（けっこん）するらしい. || ようだ = d'après ce que je constate moi-même.
+162 || Forme en て + おく (oral : 〜とく) || « faire à l'avance, en prévision » : 旅行（りょこう）の前（まえ）にホテルを予約（よやく）しておく. Aussi « laisser tel quel » : 窓（まど）を開（あ）けておく. || À l'oral : やっとく, 買（か）っとく.
+91 || Objet + が + 欲（ほ）しい || « vouloir (un objet) » : 新（あたら）しいパソコンが欲（ほ）しい. C'est un adjectif en -い. || Vouloir FAIRE : 〜たい. Pour quelqu'un d'autre : 欲（ほ）しがっている.
+101 || Forme en て + ほしい || « je veux que tu… » : quelqu'un d'autre fait l'action : もっと早（はや）く来（き）てほしい. La personne prend に. || Trop direct avec un supérieur : 〜ていただきたいです.
+157 || Forme neutre + と聞（き）いた || « j'ai entendu dire que » : 来週（らいしゅう）テストがあると聞（き）きました. || Proche de 〜そうだ (« il paraît ») ; と聞（き）いた fait référence à la source.
+767 || Son + が + 聞（き）こえる || « s'entendre, être audible » (sans le vouloir) : 鳥（とり）の声（こえ）が聞（き）こえる. Aussi « sembler » : 変（へん）に聞（き）こえる. || 聞（き）ける = pouvoir écouter (volontairement).
+768 || Chose + が + 見（み）える || « se voir, être visible » (naturellement) : 富士山（ふじさん）が見（み）える. Aussi « avoir l'air » : 若（わか）く見（み）える. || 見（み）られる = pouvoir regarder, avoir l'occasion de voir.
+178 || Radical en -i + 出（だ）す || « se mettre soudain à » : 急（きゅう）に雨（あめ）が降（ふ）り出（だ）した ; 泣（な）き出（だ）す. || Plus soudain et involontaire que 始（はじ）める.
+668 || Nombre + 代（だい） || « la …aine (d'âge) », « les années … » : ２０代（だい） = la vingtaine ; ９０年代（ねんだい） = les années 90. || 代 veut aussi dire « frais, prix » : 電気代（でんきだい） = la facture d'électricité.
+1111 || Durée ／ prix + かかる || « prendre (du temps), coûter (de l'argent) » : 駅（えき）まで１０分（ぷん）かかる. || Le temps et l'argent sont le sujet : 時間（じかん）がかかる.
+1113 || Prix + する || « coûter, valoir » (souvent cher) : この時計（とけい）は１０万円（まんえん）もする. || Avec も, on insiste : « ça coûte quand même… ».
+119 || Nombre + も || Insiste sur une grande quantité : ３時間（じかん）も待（ま）った = j'ai attendu 3 heures ! Avec un négatif : « même pas » : 一人（ひとり）もいない. || 一（ひと）つも〜ない = pas un seul.
+367 || ほとんど + nom ／ verbe ; ほとんど + négatif || « presque tout, la plupart » : ほとんど終（お）わった. Avec un négatif : « presque pas » : ほとんど寝（ね）ていない. || ほとんどの人（ひと） = la plupart des gens.
+369 || こんな／そんな／あんな／どんな + Nom || « un… comme ça, un tel » : こんな時間（じかん）に！ ; どんな映画（えいが）が好（す）き？ = quel genre de films ? || そんなことない = mais non, pas du tout.
+652 || 各（かく） + nom sino-japonais || « chaque, respectif » (écrit) : 各国（かっこく）, 各自（かくじ） = chacun. || À l'oral : それぞれ.
+1106 || Nom + の次（つぎ）に || « juste après, en deuxième » : 東京（とうきょう）の次（つぎ）に大（おお）きい町（まち）. || 次（つぎ）は = « le prochain, ensuite ».
+382 || Nombre + 以上（いじょう） || « au moins, … et plus » (le nombre est INCLUS) : 二十歳（はたち）以上（いじょう） = 20 ans et plus. || Pour « strictement plus que » : 〜を超（こ）える.
+383 || Nombre + 以下（いか） || « au plus, … et moins » (le nombre est inclus) : ３人（にん）以下（いか）. || 未満（みまん） = strictement moins que.
+390 || Nom + 以外（いがい） || « sauf, à part » : 日曜日（にちようび）以外（いがい）は働（はたら）いている. || 以外（いがい）の + nom : 日本語（にほんご）以外（いがい）の言語（げんご）.
+667 || ずっと + verbe ／ état || « tout le temps, sans interruption » : 朝（あさ）からずっと雨（あめ）だ. Aussi « bien plus » : ずっと大（おお）きい. || ずっと前（まえ） = il y a très longtemps.
+673 || だいたい + phrase || « en gros, à peu près, en général » : だいたい分（わ）かった. || だいたい peut aussi râler : « de toute façon… ».
+183 || Groupe + の中（なか）で || « parmi, dans » : クラスの中（なか）で一番（いちばん）背（せ）が高（たか）い. || Souvent avec 一番（いちばん） pour un superlatif.
+138 || Nom + のように ; verbe + ように || « comme » : 言（い）ったように = comme je l'ai dit ; 次（つぎ）のように = comme suit. || 前（まえ）に話（はな）したように = comme je le disais.
+634 || Nombre + は || « au moins » : 一日（いちにち）に２時間（じかん）は勉強（べんきょう）する. || Ici, は souligne un minimum.
+621 || 何（なん） + compteur + か || « quelques, plusieurs » : 何回（なんかい）か行（い）った = j'y suis allé quelques fois ; 何人（なんにん）か. || 何回（なんかい）も = de très nombreuses fois.
+394 || 真（ま）っ／真（ま）ん + couleur ／ adjectif || « complètement, d'un bout à l'autre » : 真（ま）っ白（しろ）, 真（ま）っ暗（くら）, 真（ま）ん中（なか）. || Le petit っ ou ん dépend du mot : 真（ま）っ赤（か）, 真（ま）ん丸（まる）.
+725 || Nombre + しか + négatif || « seulement, pas plus de », avec l'idée que c'est peu : ５００円（えん）しかない. || だけ est neutre ; しか〜ない se plaint du manque.
+391 || A は B の一（ひと）つだ || « A est l'un des B » : 寿司（すし）は日本料理（にほんりょうり）の一（ひと）つです. || Pour une personne : 〜の一人（ひとり）.
+378 || 〜ない + Nom + はない || Double négation : « il n'y a pas de… qui ne… pas » = tout le monde : 彼（かれ）を知（し）らない人（ひと）はいない = tout le monde le connaît. || Tournure d'insistance, surtout à l'écrit.
+381 || 少（すこ）しも + négatif || « pas le moins du monde » : 少（すこ）しも疲（つか）れていない. || Synonymes : 全然（ぜんぜん）, ちっとも (oral).
+650 || 少（すく）なくない || « pas mal, assez nombreux » (litote) : そう考（かんが）える人（ひと）は少（すく）なくない. || Litote typique de l'écrit, plus nuancée que 多（おお）い.
+133 || Verbe ／ adj. + 場合（ばあい）は ; nom + の場合（ばあい）は || « en cas de, si jamais » (règlements, consignes) : 火事（かじ）の場合（ばあい）は、エレベーターを使（つか）わないでください. || Registre formel, pour des situations précises.
+777 || Forme en て (seule) || Demande familière : « fais… ! » : ちょっと待（ま）って ; 見（み）て！ || Poli : 〜てください.
+140 || Forme en て + よかった || « je suis content de / que » : 日本（にほん）に来（き）てよかった. || Au négatif : 〜なくてよかった = heureusement que ce n'est pas arrivé.
+153 || Godan : son en -a + せる ; ichidan : radical + させる ; する → させる ; 来（く）る → 来（こ）させる || Le causatif : « faire faire » ou « laisser faire » : 子供（こども）に野菜（やさい）を食（た）べさせる. || Formule très utile : 〜させてください = permettez-moi de…
+147 || Phrase + と言（い）ってもいい || « on pourrait dire que » : これは傑作（けっさく）と言（い）ってもいい. || Atténue une affirmation forte.
+174 || Forme en て + も ; nom ／ -な + でも || « même si » : 雨（あめ）が降（ふ）っても行（い）く. || いくら〜ても = « on a beau… ».
+172 || Forme en て + しまう (oral : 〜ちゃう／〜じゃう) || 1) action finie complètement : 全部（ぜんぶ）食（た）べてしまった ; 2) regret, accident : 財布（さいふ）を忘（わす）れちゃった. || 〜でしまう devient じゃう : 飲（の）んじゃった.
+772 || A (forme en て)、 B (sentiment ／ état) || Une cause : « parce que » : 遅（おそ）くなって、すみません ; 声（こえ）が聞（き）けてうれしい. || La suite est un état ou un sentiment, pas un ordre.
+164 || Godan : son en -a + される (ou せられる) ; ichidan : radical + させられる || « être obligé de faire » (contre sa volonté) : 母（はは）に掃除（そうじ）をさせられた. || La forme courte des godan (飲（の）まされる) ne marche pas avec す : 話（はな）させられる.
+773 || A (て ／ で)、 B || La manière ou le moyen : 辞書（じしょ）を使（つか）って調（しら）べる ; 一人（ひとり）で行（い）く. || Avec un nombre de personnes : 二人（ふたり）で = à deux.
+159 || Verbe transitif (forme en て) + ある || Un état laissé EXPRÈS par quelqu'un : 窓（まど）が開（あ）けてある = la fenêtre a été ouverte (et le reste). L'objet prend が. || Intransitif + ている = l'état, sans auteur : 窓（まど）が開（あ）いている.
+379 || Verbe + ように + 〜てほしい || « je voudrais que… (de façon à ce que) » : 忘（わす）れないように、メモしてほしい. || Demande plus douce et indirecte.
+160 || Forme en て + いる間（あいだ）に || « pendant que » : une action ponctuelle pendant une période : 寝（ね）ている間（あいだ）に、雨（あめ）が降（ふ）った. || 間（あいだ） sans に = pendant TOUTE la période.
+171 || Négatif sans い + くてもいい || « pas besoin de, ne pas être obligé de » : 明日（あした）は来（こ）なくてもいいです. || C'est le contraire de 〜なければならない.
+99 || Forme en て + みる || « essayer de faire (pour voir) » : 食（た）べてみる = goûter. || Pour « s'efforcer de » : 〜ようとする.
+106 || Forme en て + すみません || « désolé de… » : 遅（おく）れてすみません. || Plus formel : 〜て申（もう）し訳（わけ）ありません.
+92 || Forme en て + あげる || « faire quelque chose pour quelqu'un » (je rends service) : 友（とも）だちに道（みち）を教（おし）えてあげた. || Peut sembler condescendant envers un supérieur : préfère お〜しましょうか.
+103 || Forme en て + くれる || « faire pour moi ／ pour nous » : 母（はは）が料理（りょうり）を作（つく）ってくれた. Exprime la reconnaissance. || Pour demander : 〜てくれる？ (familier), 〜てくれませんか (poli).
+114 || Forme en て + もらう || « se faire faire, obtenir que quelqu'un fasse » : 先生（せんせい）に説明（せつめい）してもらった. La personne qui agit prend に. || Plus poli : 〜ていただく.
+95 || Radical en -i + なさい || Ordre doux mais ferme (parents, profs) : 早（はや）く寝（ね）なさい. || Impossible envers un supérieur.
+776 || A (forme en て)、 B || Deux faits en parallèle ou en contraste : 兄（あに）は東京（とうきょう）に住（す）んでいて、姉（あね）は大阪（おおさか）に住（す）んでいる. || Pour un contraste net : が, けど.
+778 || Négatif (ない) + で || Demande familière : « ne… pas ! » : 心配（しんぱい）しないで. || Poli : 〜ないでください.
+371 || Forme en て + くれてありがとう || « merci de / d'avoir… » : 来（き）てくれてありがとう. || Poli : 〜てくださってありがとうございます.
+707 || Forme en て + くれない？／もらえない？ || Demande sous forme de question négative, plus douce : 手伝（てつだ）ってくれない？ Poli : 〜てもらえませんか. || 〜ていただけませんか est encore plus poli.
+366 || Forme neutre + のだろうか || « je me demande bien si… » (réflexion, écrit) : 本当（ほんとう）に正（ただ）しいのだろうか. || À l'oral : 〜のかな.
+190 || お + radical en -i + になる || Respect (尊敬語) : élève la personne qui agit : 先生（せんせい）がお帰（かえ）りになりました. || Jamais pour soi. Et pas avec les verbes qui ont une forme spéciale : ✘お行きになる → いらっしゃる.
+193 || なさる (respect de する) || « faire », en respect : 何（なに）をなさいますか. Forme en ます irrégulière : なさいます. || Pour soi : いたす.
+189 || お + radical en -i + ください ; ご + nom sino-japonais + ください || Demande très polie : お待（ま）ちください, ご利用（りよう）ください. || Plus poli que 〜てください : magasins, annonces, accueil.
+191 || いらっしゃる (respect de 行（い）く・来（く）る・いる) || Élève la personne qui va, vient ou est là : 社長（しゃちょう）はいらっしゃいますか. Forme polie : いらっしゃいます (✘いらっしゃります). || Pour soi : 参（まい）る, おる.
+187 || ございます (poli de ある) || « il y a, avoir », très poli (magasins, hôtels) : お手洗（てあら）いはあちらにございます. || Pour une personne : いらっしゃる (✘ございます).
+188 || Nom + でございます || Version très polie de です : こちらが会議室（かいぎしつ）でございます. || Pour une personne qu'on respecte : 〜でいらっしゃいます.
+726 || お + radical en -i + する ; ご + nom + する || Humilité (謙譲語) : je m'abaisse quand mon action concerne l'autre : お持（も）ちします = je vous le porte. || Seulement quand l'action touche la personne qu'on respecte.
+192 || いたす (humble de する) || « faire », en m'abaissant : 私（わたし）がいたします ; ご案内（あんない）いたします. || Pour l'autre : なさる.
+134 || Forme en て + いただけませんか || Demande très polie : « pourriez-vous… ? » : もう一度（いちど）説明（せつめい）していただけませんか. || Encore plus poli : 〜ていただけないでしょうか.
+102 || Passé (た) + ら || « si, quand, une fois que » : 駅（えき）に着（つ）いたら電話（でんわ）して. Le conditionnel le plus souple à l'oral : ordre ou volonté possibles après. || Découverte au passé : 家（いえ）に帰（かえ）ったら、手紙（てがみ）が来（き）ていた = en rentrant, une lettre m'attendait.
+395 || ほかに + phrase || « à part ça, en plus » : ほかに質問（しつもん）はありますか ; ほかにも方法（ほうほう）がある. || 〜のほかに = en plus de.
+127 || Nom + が必要（ひつよう）だ || « avoir besoin de » : パスポートが必要（ひつよう）です. || Avec un verbe : 〜必要（ひつよう）がある.
+144 || そんなに + adjectif ／ négatif || « tellement, à ce point » : そんなに怒（おこ）らないで. Au négatif : « pas tant que ça » : そんなに高（たか）くない. || こんなに = à ce point (ici, chez moi).
+139 || Verbe (dictionnaire) + 必要（ひつよう）がある || « il est nécessaire de » : 予約（よやく）する必要（ひつよう）がある. || Négatif : 〜必要（ひつよう）はない = pas besoin.
+376 || 例（たと）えば、 + exemple || « par exemple » : 例（たと）えば、寿司（すし）や天（てん）ぷらなど. || Souvent suivi de など ou de とか.
+132 || Godan : son en -e + る ; ichidan : radical + られる ; する → できる ; 来（く）る → 来（こ）られる || « pouvoir, savoir faire » : 漢字（かんじ）が読（よ）める ; 刺身（さしみ）が食（た）べられる. L'objet prend souvent が. || À l'oral, les ichidan perdent ら (食（た）べれる) : fréquent, mais faux à l'examen.
+631 || Forme neutre + んですが… || Introduit une demande ou une situation en laissant la suite en suspens : ちょっとお願（ねが）いがあるんですが… || Très naturel pour aborder quelqu'un poliment.
+151 || Forme neutre + はずだ (nom : のはず ; -な : なはず) || « normalement, il devrait » : une attente logique : もう着（つ）いたはずだ. || はずがない = c'est impossible.
+156 || Forme neutre + かどうか || « si… ou non », à l'intérieur d'une phrase : 行（い）けるかどうか分（わ）からない. || Avec un mot interrogatif, juste か : 何（なに）が起（お）きたか分（わ）からない.
+143 || Verbe (dictionnaire) + と || « quand, chaque fois que… » : un résultat automatique : このボタンを押（お）すと、ドアが開（あ）く ; 春（はる）になると、桜（さくら）が咲（さ）く. || Jamais d'ordre ni de volonté après と.
+766 || Négatif (ない) + と (いけない) || « il faut » (oral, familier) : もう行（い）かないと = je dois y aller. || Version complète : 〜ないといけない.
+161 || Forme neutre + はずがない || « c'est impossible que » : 彼（かれ）が嘘（うそ）をつくはずがない. || Plus fort que 〜ないはずだ.
+182 || Nom + しか + négatif || « ne… que », avec une idée de peu : 日本語（にほんご）しか話（はな）せない. || だけ = neutre ; しか = « seulement, et c'est tout ».
+380 || A だけでなく B も || « non seulement A, mais aussi B » : 英語（えいご）だけでなく、日本語（にほんご）も話（はな）せる. || À l'oral : 〜だけじゃなくて.
+110 || Verbe (dictionnaire) + ことができる || « pouvoir, être capable de » (plus formel que le potentiel) : ここで泳（およ）ぐことができる. || Avec un nom : 日本語（にほんご）ができる.
+175 || Phrase neutre + かい || Question familière, plutôt masculine et chaleureuse : 元気（げんき）かい？ || Un peu vieillot ; entre jeunes : 元気（げんき）？
+377 || もし + たら ／ ば ／ なら || Renforce « si (jamais) » : もし雨（あめ）が降（ふ）ったら、中止（ちゅうし）です. || もし seul ne suffit pas : il faut une forme conditionnelle derrière.
+141 || Forme neutre + し、 … + し || Donner plusieurs raisons : 安（やす）いし、おいしいし、この店（みせ）が好（す）き. || Sous-entend « …et pour d'autres raisons encore ».
+618 || Matériau visible + でできる ; matière transformée + からできる || « être fait de » : この机（つくえ）は木（き）でできている ; 紙（かみ）は木（き）からできる. || で = on reconnaît encore le matériau ; から = il a été transformé.
+148 || Radical en -i + ながら || « tout en faisant » (une seule personne, deux actions) : 音楽（おんがく）を聞（き）きながら勉強（べんきょう）する. || L'action principale est la DEUXIÈME.
+146 || Passé (た) + ところだ || « venir de faire » (à l'instant) : 今（いま）、家（いえ）に着（つ）いたところです. || たばかり = récemment, selon le ressenti (même si ça date un peu).
+150 || Forme en て + いるところだ || « être en plein en train de » : 今（いま）、調（しら）べているところです. || Insiste sur le moment précis.
+152 || A と B と、 どちらが + adjectif + か || « entre A et B, lequel est le plus… ? » : 夏（なつ）と冬（ふゆ）と、どちらが好（す）きですか. || Réponse : A のほうが〜.
+158 || Verbe (dictionnaire ／ ない) + ようにする || « faire en sorte de, faire l'effort de » (habitude) : 毎日（まいにち）野菜（やさい）を食（た）べるようにしている. || ようになる = le changement arrive ; ようにする = je fais l'effort.
+169 || Négatif sans い + ければいけない || « devoir, il faut » (situation personnelle) : 宿題（しゅくだい）をしなければいけない. || À l'oral : 〜なきゃ.
+170 || Négatif sans い + ければならない || « devoir » (règle, obligation générale) : 法律（ほうりつ）を守（まも）らなければならない. || Interchangeable avec いけない dans la plupart des cas.
+180 || Radical en -i + 続（つづ）ける || « continuer à » : 歩（ある）き続（つづ）ける. || Ichidan : 続（つづ）けた.
+386 || Verbe (dictionnaire ／ ない) + ように言（い）う || Rapporter une consigne : « dire de » : 先生（せんせい）に早（はや）く来（く）るように言（い）われた. || 〜ように頼（たの）む = demander de.
+181 || Verbe (dictionnaire) + 予定（よてい）だ ; nom + の予定（よてい）だ || « il est prévu que » (programme) : 来月（らいげつ）引（ひ）っ越（こ）す予定（よてい）です. || つもり = intention personnelle ; 予定（よてい） = programme fixé.
+638 || Verbe + ように祈（いの）る || « souhaiter, prier pour que » : 合格（ごうかく）できるように祈（いの）っています. || Formule de vœu : 〜ますように！
+165 || Passé (た) + ばかり || « venir juste de » (d'après le ressenti, même si ça date un peu) : 日本（にほん）に来（き）たばかりです. || たところ = juste à l'instant.
+635 || Nom + 化（か）する || « -iser » : 現代化（げんだいか）する ; 映画化（えいがか）する = adapter en film. || Le nom seul : 自動化（じどうか） = automatisation.
+1032 || Godan : son en -e ; ichidan : radical + ろ ; する → しろ ; 来（く）る → 来（こ）い || Impératif brutal : 走（はし）れ！ 食（た）べろ！ On l'entend dans le sport, en cas d'urgence, dans les mangas. || Adressé à quelqu'un : très impoli. Poli : 〜てください.
+628 || Verbe (dictionnaire ／ ない ／ potentiel) + ように || « pour que, afin de » (un but qu'on ne contrôle pas directement) : 忘（わす）れないようにメモする ; 聞（き）こえるように大（おお）きい声（こえ）で話（はな）す. || ために = but d'une action volontaire.
+194 || Phrase neutre + かしら || « je me demande » (féminin, un peu ancien) : 明日（あした）晴（は）れるかしら. || Version neutre : かな.
+637 || Nom + らしい || « digne de, typique de » : 男（おとこ）らしい ; 子供（こども）らしい = qui fait vraiment enfant. || À ne pas confondre avec « forme neutre + らしい » = « il paraît que ».
+1105 || Phrase + って感（かん）じ || Oral jeune : « genre…, un petit côté… » : 大人（おとな）って感（かん）じ. || Très familier.
+166 || Nom ／ -な + に見（み）える ; adj. -い (く) + 見（み）える || « avoir l'air » (apparence) : 学生（がくせい）に見（み）える ; 若（わか）く見（み）える. || 〜そう = impression ; 見（み）える = l'apparence visible.
+179 || Phrase + と見（み）える || « on peut en déduire que » (écrit) : 彼（かれ）は疲（つか）れていると見（み）える. || Registre soutenu.
+653 || Nom + 風（ふう） || « à la manière de, style » : 和風（わふう） = style japonais ; 学生風（がくせいふう）の男（おとこ）. || 風（かぜ） = le vent (autre lecture).
+622 || Nom + が見（み）られる || « on observe, on constate » (rapports, presse) : 改善（かいぜん）が見（み）られる. || Registre écrit.
+167 || Nom + に気（き）がつく || « remarquer, se rendre compte » : 間違（まちが）いに気（き）がついた. || Synonyme : 気付（きづ）く.
+387 || A でも B でも || « que ce soit A ou B » : 肉（にく）でも魚（さかな）でも好（す）きです. || Montre qu'on accepte toutes les options.
+389 || それに、 phrase || « en plus, de plus » : この店（みせ）は安（やす）い。それに、おいしい. || Ajoute un argument dans le même sens.
+632 || それで、 phrase || « et donc, c'est pour ça que » : 寝坊（ねぼう）した。それで、遅（おく）れた. En question : « et alors ? » || だから est plus direct.
+727 || Mot interrogatif … + か + verbe || Une question à l'intérieur d'une phrase : どこに行（い）ったか知（し）っていますか = sais-tu où il est allé ? || Après un nom, だ disparaît : 誰（だれ）か分（わ）からない.
+186 || それでも、 phrase || « et pourtant, malgré tout » : 何度（なんど）も失敗（しっぱい）した。それでも、あきらめない. || Plus fort que でも.
+177 || Passé (た) + らどう(ですか) || Suggestion : « et si tu… ? » : 医者（いしゃ）に行（い）ったらどうですか. || Peut sembler insistant envers un supérieur.
+392 || Phrase + と考（かんが）えられている || « on considère que » (avis général, écrit) : 地球（ちきゅう）は４６億年前（おくねんまえ）にできたと考（かんが）えられている. || Ton scientifique.
+659 || Phrase + とされている || « il est admis que » (règles, avis officiels) : この薬（くすり）は効果（こうか）があるとされている. || Encore plus impersonnel.
+184 || Phrase + と言（い）われている || « on dit que » (opinion répandue) : 日本人（にほんじん）は真面目（まじめ）だと言（い）われている. || Proche de 〜そうだ, mais plus général.
+163 || Conditionnel (ば) + よかった || Regret : « j'aurais dû » : もっと勉強（べんきょう）すればよかった. || Au négatif : 〜なければよかった = je n'aurais pas dû.

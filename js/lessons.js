@@ -1,15 +1,16 @@
 // Leçons guidées : grammaire seule, vocabulaire seul, ou les deux mélangés.
 // Une leçon se parcourt carte par carte (voix, accent, exemples), puis se termine par
 // un quiz, l'ajout aux révisions et un exercice de thème.
-import { h, ruby, kana, toast, store, shuffle, jr } from './util.js?v=20261106103824';
-import * as D from './data.js?v=20261106103824';
-import * as S from './srs.js?v=20261106103824';
-import { runSession, practiceItems, vocabPractice, typedCloze, typedVocab, wordAudio, gramAudio, sentenceHTML, sentenceText, vocabExamplesEl, sentenceLine } from './review.js?v=20261106103824';
-import { speakBtn, speak } from './voice.js?v=20261106103824';
-import { itemScore, isMastered, LESSON_CREDIT } from './level.js?v=20261106103824';
-import { play } from './sfx.js?v=20261106103824';
-import { strokeOrder } from './strokes.js?v=20261106103824';
-import { celebrate, verdict } from './celebrate.js?v=20261106103824';
+import { h, ruby, kana, toast, store, shuffle, jr } from './util.js?v=20261217123845';
+import * as D from './data.js?v=20261217123845';
+import * as S from './srs.js?v=20261217123845';
+import { runSession, practiceItems, vocabPractice, typedCloze, typedVocab, wordAudio, gramAudio, sentenceHTML, sentenceText, vocabExamplesEl, sentenceLine } from './review.js?v=20261217123845';
+import { speakBtn, speak } from './voice.js?v=20261217123845';
+import { itemScore, isMastered, LESSON_CREDIT } from './level.js?v=20261217123845';
+import { play } from './sfx.js?v=20261217123845';
+import { strokeOrder } from './strokes.js?v=20261217123845';
+import { celebrate, verdict } from './celebrate.js?v=20261217123845';
+import { loadNotes, noteBox } from './notes.js?v=20261217123845';
 
 const KINDS = {
   g: { label: 'Grammaire', jp: '文法', desc: 'Les points de grammaire d’une leçon, avec leurs exemples.' },
@@ -157,7 +158,7 @@ const lessonsHead = () => h('header.page-head', h('h1', h('span.jp-head', { lang
 
 export async function lessonsHub(main, lv = 'N5') {
   if (lv === 'nombres') {
-    const { numbersHub } = await import('./numbers.js?v=20261106103824');
+    const { numbersHub } = await import('./numbers.js?v=20261217123845');
     main.replaceChildren(lessonsHead(), tabsFor('nombres'), numbersHub());
     return;
   }
@@ -214,7 +215,7 @@ export async function lessonsHub(main, lv = 'N5') {
     if (animate) { grid.classList.remove('regrid'); void grid.offsetWidth; grid.classList.add('regrid'); }
   };
   render();
-  const banner = lv === 'keigo' ? (await import('./keigo.js?v=20261106103824')).keigoBanner() : null;
+  const banner = lv === 'keigo' ? (await import('./keigo.js?v=20261217123845')).keigoBanner() : null;
   main.replaceChildren(lessonsHead(), tabsFor(lv), ...(banner ? [banner] : []),
     h('div.lesson-controls', seg, countSeg), desc, grid);
 }
@@ -237,6 +238,7 @@ export async function lessonPage(main, lv, kind, n, { refreshBadge, params } = {
   const furi = S.getSettings().furigana === 'always' || (S.getSettings().furigana === 'auto' && (lv === 'N5' || lv === 'N4' || lv === 'keigo'));
   // Phrases rangées de la plus abordable à la plus difficile pour le niveau de la leçon
   const sentsByG = new Map(await Promise.all(c.g.map(async g => [g.id, await D.easiest(await D.sentencesFor(g.id), lv)])));
+  await loadNotes();
 
   // Étapes : en mode mixte, un point de grammaire puis quelques mots, en alternance
   const steps = [];
@@ -276,7 +278,8 @@ export async function lessonPage(main, lv, kind, n, { refreshBadge, params } = {
         h('h2.point-big', { lang: 'ja', html: ruby(D.gramLabel(g), true) }),
         gramAudio(g),
         h('p.point-sense', g.s),
-        g.x ? h('p.point-x', { html: jr(g.x) }) : null,
+        noteBox(g),
+        ex.length ? h('p.kicker.ex-kicker', 'En situation') : null,
         ex.length ? h('ol.example-list', ex.map(s => h('li',
           sentenceLine(s, { furi }),
           h('p.fr', s.fr)))) : h('p.section-note', 'Pas encore d’exemple pour ce point.'),

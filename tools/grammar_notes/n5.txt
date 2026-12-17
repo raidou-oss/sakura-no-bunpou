@@ -1,0 +1,134 @@
+# Fiches de grammaire N5 : id || construction || explication || piège (facultatif)
+# Japonais avec furigana : 漢字（かんじ）. Compilé par tools/build_grammar_notes.py → data/grammar_notes.json
+1 || Nom / adjectif en -な + だ || Copule neutre : « c'est… ». S'emploie entre amis, en famille ou dans un texte. C'est la version simple de です. || Jamais après un adjectif en -い : ✘高（たか）いだ → 高（たか）い. Dans une question neutre, on l'enlève souvent : 学生（がくせい）？
+2 || Nom / adjectif + です || Copule polie : « c'est… ». La forme à utiliser avec des inconnus, des profs, au travail. Après un adjectif en -い, です rend simplement la phrase polie : 高（たか）いです. || Au passé : でした pour un nom ou un adjectif en -な, mais 高（たか）かったです pour un adjectif en -い (✘高いでした).
+3 || Thème + は + ce qu'on en dit || は (prononcé « wa ») pose le thème : « quant à X… ». On annonce de quoi on parle, puis on dit quelque chose dessus : 私（わたし）は学生（がくせい）です. || は présente un thème déjà connu ou qu'on compare ; が met en avant une information nouvelle (voir が).
+4 || Nom + も (à la place de は, が, を) || « aussi » : 私（わたし）も学生（がくせい）です. Avec une négation : « non plus » : 私（わたし）も行（い）きません. || も remplace は, が, を, mais s'ajoute APRÈS に, で, と : 東京（とうきょう）にも行（い）きました.
+5 || これ + は／が／を… || « ceci » : une chose proche de moi, celui qui parle. Toute la série こ・そ・あ・ど fonctionne pareil : これ (près de moi), それ (près de toi), あれ (loin de nous deux), どれ (lequel ?). || これ remplace un nom : rien derrière. Pour « ce livre-ci », c'est この本（ほん）.
+11 || それ + は／が／を… || « cela » : une chose proche de la personne à qui je parle, ou dont on vient de parler. || Devant un nom, c'est その : その本（ほん）.
+19 || あれ + は／が／を… || « ça, là-bas » : une chose loin de nous deux. || Devant un nom, c'est あの : あの人（ひと）.
+6 || Nom A + の + Nom B || Relie deux noms : A possède ou précise B. 私（わたし）の本（ほん） = mon livre ; 日本語（にほんご）の本（ほん） = un livre de japonais. || L'ordre est inversé par rapport au français : 先生（せんせい）のかばん = « le sac DU prof ».
+7 || いい + Nom ; conjugaisons à partir de よい || « bien, bon » : un adjectif en -い très courant mais irrégulier, qui se conjugue à partir de よい. || ✘いくない ✘いかった → よくない (pas bien), よかった (c'était bien).
+24 || Adjectif en -い + Nom ; adjectif en -い (+ です) || Les adjectifs qui finissent par い (高（たか）い, 安（やす）い, おもしろい) se conjuguent eux-mêmes en changeant le い final : 高（たか）くない, 高（たか）かった. || きれい et きらい finissent par い mais sont des adjectifs en -な !
+28 || Adjectif en -な + な + Nom ; adjectif en -な + です || Ils se comportent comme des noms : な devant un nom (静（しず）かな町（まち）), です ou だ en fin de phrase. Ce n'est pas l'adjectif qui se conjugue, c'est だ／です. || Pièges classiques : きれい, きらい, 有名（ゆうめい） sont en -な : きれいな花（はな）.
+8 || Phrase polie + か || Transforme une phrase en question : 学生（がくせい）ですか. À l'écrit japonais, on met souvent 。 et pas de point d'interrogation. || En style neutre, か seul sonne brusque : on monte juste l'intonation (行（い）く？) ou on ajoute の (行（い）くの？).
+10 || Nom + が + verbe ／ adjectif || が marque le sujet, surtout quand c'est l'information nouvelle ou la réponse : 誰（だれ）が来（き）ましたか → 田中（たなか）さんが来（き）ました. On le trouve aussi avec ある／いる, 好（す）き, 分（わ）かる, 欲（ほ）しい. || Après un mot interrogatif sujet (誰（だれ）, 何（なに）, どれ), toujours が, jamais は.
+78 || Phrase + よ || Particule de fin de phrase : « je te le dis ». Elle apporte une information que l'autre ne connaît pas : このケーキ、おいしいよ. || Trop de よ sonne insistant, voire donneur de leçons, surtout avec un supérieur.
+71 || Phrase + ね || « …hein ? », « n'est-ce pas ? » : on cherche l'accord de l'autre ou on partage une impression : いい天気（てんき）ですね. || よね = « c'est bien ça, non ? » : on vérifie quelque chose qu'on croit savoir.
+12 || Radical + る → radical + ます／ない／た… || Verbes ichidan (groupe 2) : ils finissent en -iる ou -eる (食（た）べる, 見（み）る). Pour conjuguer, on enlève る et on colle la terminaison : 食（た）べ + ます. || Certains verbes en -iる／-eる sont des godan : 帰（かえ）る, 入（はい）る, 走（はし）る, 知（し）る, 切（き）る → 帰（かえ）ります, 帰（かえ）らない.
+26 || Dernier son en -u → son en -i + ます || Verbes godan (groupe 1) : la dernière syllabe change de « colonne » : 飲（の）む → 飲（の）みます, 書（か）く → 書（か）きます, 話（はな）す → 話（はな）します. || 行（い）く est régulier avec ます (行（い）きます) mais irrégulier en て : 行（い）って.
+21 || Objet + を + verbe || Marque le complément d'objet direct : ce qu'on mange, lit, achète… パンを食（た）べます. Prononcé « o ». || Avec un lieu qu'on traverse ou qu'on quitte, を aussi : 道（みち）を渡（わた）る, 家（いえ）を出（で）る.
+1082 || Radical en -i + ます || Terminaison polie des verbes, en 4 formes : ます (présent, futur), ません (négatif), ました (passé), ませんでした (passé négatif). || Le présent japonais sert aussi de futur : 明日（あした）行（い）きます = j'irai demain.
+51 || Radical + ない || Négatif neutre des verbes ichidan : る devient ない (食（た）べる → 食（た）べない). Poli : 食（た）べません. || ない se conjugue ensuite comme un adjectif en -い : 食（た）べなかった (passé).
+888 || Son en -a + ない || Négatif neutre des godan : la dernière syllabe passe dans la colonne -a : 飲（の）む → 飲（の）まない, 書（か）く → 書（か）かない. || Verbes en う : う devient わ (買（か）う → 買（か）わない). Et ある → ない (✘あらない).
+15 || Nom + と + Nom || « et » pour une liste complète de noms : パンと牛乳（ぎゅうにゅう）を買（か）った. || と ne relie que des noms : pour relier des phrases ou des adjectifs, on utilise la forme en て.
+14 || ここ + に／で／は… || « ici » : là où je suis. Série こ・そ・あ・ど : ここ, そこ, あそこ, どこ. || Version polie : こちら (qui veut aussi dire « par ici » ou « cette personne »).
+20 || そこ + に／で／は… || « là » : près de la personne à qui je parle, ou le lieu dont on vient de parler. || Version polie : そちら.
+29 || あそこ + に／で／は… || « là-bas » : loin de nous deux. || Version polie : あちら.
+25 || Lieu + で + verbe d'action || Le lieu où se déroule une action : 図書館（としょかん）で勉強（べんきょう）します. || Pour le lieu où l'on EST (ある, いる, 住（す）む), c'est に : 東京（とうきょう）に住（す）んでいます.
+32 || Heure ／ lieu ／ personne + に || に pointe une cible précise : une heure (７時（じ）に), une destination (学校（がっこう）に行（い）く), le lieu où l'on se trouve (家（いえ）にいる), la personne qui reçoit (友（とも）だちにあげる). || Pas de に après 今日（きょう）, 明日（あした）, 毎日（まいにち） : ✘明日に行く.
+33 || Nom + か + Nom || « ou » entre deux noms : コーヒーか紅茶（こうちゃ）. || Pour « soit… soit… » avec des phrases, on répète か : 行（い）くか行（い）かないか.
+955 || Personne + と || « avec » quelqu'un : 友（とも）だちと映画（えいが）を見（み）ます. || Avec un outil ou un moyen, c'est で : 箸（はし）で食（た）べる.
+9 || Forme neutre + でしょう (nom ／ -な sans だ) || « sans doute… », « …n'est-ce pas ? » : on suppose, ou on cherche l'accord poliment. C'est la version polie de だろう. || Avec un nom ou un adjectif en -な, pas de だ : 雨（あめ）でしょう (✘雨だでしょう).
+18 || Forme neutre + だろう (nom ／ -な sans だ) || « sans doute », « je suppose » ; à l'oral, « …pas vrai ? ». Version neutre de でしょう, assez masculine à l'oral. || Comme でしょう : 雨（あめ）だろう, 高（たか）いだろう (✘高いだだろう).
+13 || Chose + が + ある || « il y a », « exister », « avoir » pour les objets, les plantes, les événements : 時間（じかん）がある = j'ai le temps. || Pour un être vivant (personne, animal), c'est いる. Négatif : ない (✘あらない).
+23 || Être vivant + が + いる || « il y a », « être là » pour les personnes et les animaux : 猫（ねこ）がいます. || Une plante prend ある ; un taxi ou un robot qu'on voit bouger peut prendre いる.
+30 || この + Nom || « ce …-ci » : un nom proche de moi : この本（ほん）. || Toujours suivi d'un nom : ✘このは.
+37 || その + Nom || « ce …-là » : proche de toi, ou déjà mentionné : その話（はなし）. || Toujours suivi d'un nom.
+47 || あの + Nom || « ce …-là-bas » : loin de nous deux (あの山（やま）), ou une chose que nous connaissons tous les deux. || あの… seul sert aussi d'hésitation : « euh… ».
+17 || Forme neutre + んです (nom ／ -な : なんです) || Ajoute une nuance d'explication : « c'est que… », « en fait… ». Très fréquent pour se justifier ou demander une explication : どうしたんですか = qu'est-ce qui se passe ? || Après un nom : 病気（びょうき）なんです (✘病気だんです).
+1104 || Forme neutre + の？ || Question douce entre proches, qui demande une explication : どこに行（い）くの？ || Version polie : 〜んですか.
+874 || Adjectif sans い + かった || Passé des adjectifs en -い : 高（たか）い → 高（たか）かった. Poli : 高（たか）かったです. || いい → よかった (✘いかった).
+16 || Forme neutre + の (-な : なの) || Transforme une action en nom : « le fait de… ». 泳（およ）ぐのが好（す）きです = j'aime nager. || Avec un adjectif en -な : 静（しず）かなのが好（す）き.
+953 || Adjectif en -い + Nom || L'adjectif en -い se place directement devant le nom : 高（たか）い山（やま）. || Ni な ni の : ✘高いな山.
+954 || Adjectif en -な + な + Nom || On glisse な entre l'adjectif et le nom : 静（しず）かな部屋（へや）. || Sans な, c'est faux : ✘静か部屋.
+31 || Lieu + へ + 行（い）く || « aller à, vers » un lieu : 日本（にほん）へ行（い）きます. へ se prononce « e ». || に marche aussi (日本（にほん）に行（い）く) ; へ insiste sur la direction.
+22 || (Nom d'action +) する || « faire » : verbe irrégulier. Avec un nom d'action, il fabrique un verbe : 勉強（べんきょう）する. Formes : します, しない, した, して. || Avec un vrai objet : 勉強（べんきょう）をする est aussi correct.
+39 || 来（く）る (irrégulier) || « venir » : le kanji 来 change de lecture selon la forme : 来（く）る, 来（き）ます, 来（こ）ない, 来（き）た, 来（き）て. || Attention à la lecture : こない (pas くない), きた (pas くた).
+895 || Radical + た || Passé neutre des ichidan : る devient た (食（た）べる → 食（た）べた). Poli : 食（た）べました. || Même règle pour la forme en て : 食（た）べて.
+41 || Même changement que la forme en て, avec た／だ || Passé des godan selon la dernière syllabe : う・つ・る → った (買（か）った) ; む・ぶ・ぬ → んだ (飲（の）んだ) ; く → いた, ぐ → いだ ; す → した. || Exception : 行（い）く → 行（い）った (✘行いた).
+716 || Chose + が + 好（す）き + です || « aimer » : c'est un adjectif en -な, pas un verbe ! Ce qu'on aime prend が : 猫（ねこ）が好（す）きです. || Devant un nom : 好（す）きな食（た）べ物（もの） = mon plat préféré. 大好（だいす）き = adorer.
+717 || Chose + が + きらい + です || « ne pas aimer, détester » : adjectif en -な malgré le い final : 野菜（やさい）がきらいです. || Très direct : pour rester poli, on dit plutôt あまり好（す）きじゃないです.
+34 || Verbe (dictionnaire) + のが好（す）き || « aimer faire » : の transforme le verbe en nom. 本（ほん）を読（よ）むのが好（す）きです. || ことが好（す）き existe, mais のが好（す）き est plus naturel à l'oral.
+355 || [Nom A + がある] + Nom B || « un B qui a A » : la petite phrase se place devant le nom. 庭（にわ）がある家（いえ） = une maison avec jardin. || Dans une phrase qui qualifie un nom, が devient souvent の : 庭（にわ）のある家（いえ）.
+873 || Adjectif sans い + くない || Négatif des adjectifs en -い : 高（たか）い → 高（たか）くない. Poli : 高（たか）くないです ou 高（たか）くありません. || いい → よくない.
+36 || Moyen ／ outil ／ langue + で || « avec, en, par » : le moyen utilisé. バスで行（い）く (en bus), 日本語（にほんご）で話（はな）す (en japonais), 箸（はし）で食（た）べる. || « À pied » se dit 歩（ある）いて, pas ✘足で.
+62 || Forme neutre + ので (nom ／ -な : なので) || « parce que, comme » : une cause présentée de façon objective et douce. Parfait pour s'excuser ou se justifier poliment. || Après un nom ou un -な : 雨（あめ）なので (✘雨だので).
+45 || Phrase + から || « parce que » : la cause vient AVANT から. 雨（あめ）だから行（い）きません. Plus direct et personnel que ので. || Après un nom ou un -な, だ est obligatoire : 雨（あめ）だから.
+52 || Point de départ + から || « depuis, à partir de » (temps ou lieu) : ９時（じ）から, 駅（えき）から. Souvent avec まで (« jusqu'à »). || À ne pas confondre avec から « parce que » : ici, から suit un moment ou un lieu.
+361 || Phrase + けど || « mais », à l'oral : 高（たか）いけど、買（か）います. Il sert aussi à adoucir une demande : ちょっと聞（き）きたいんですけど… || だけど en début de phrase = « mais » (familier). Plus soutenu : けれども, が.
+44 || Phrase + が、 phrase || « mais », plus soutenu, à l'écrit ou dans un discours poli : 行（い）きたいですが、時間（じかん）がありません. || Rien à voir avec le が qui marque le sujet : ici, il termine une proposition.
+896 || Radical + なかった || « ne pas avoir fait » : 食（た）べる → 食（た）べなかった. Poli : 食（た）べませんでした. || ない se conjugue comme un adjectif en -い : ない → なかった.
+897 || Son en -a + なかった || 飲（の）む → 飲（の）まなかった ; 買（か）う → 買（か）わなかった. Poli : 飲（の）みませんでした. || ある → なかった.
+416 || Forme en て、 verbe suivant || La forme en て enchaîne des actions dans l'ordre : 起（お）きて、顔（かお）を洗（あら）って、出（で）かけた. Le temps et la politesse sont portés par le DERNIER verbe. || Formation : comme le passé, avec て／で à la place de た／だ (飲（の）んで, 書（か）いて, 行（い）って).
+27 || Forme en て + いる || Action en cours : « être en train de » : 今（いま）、テレビを見（み）ています. || À l'oral, le い tombe souvent : 見（み）てる.
+38 || Lieu + へ || Particule de direction, « vers » : 東京（とうきょう）へ向（む）かう. Prononcée « e ». || Devant un nom, on ajoute の : 友（とも）だちへの手紙（てがみ）.
+48 || Radical en -i + に + 行（い）く ／ 来（く）る || « aller faire » : le but du déplacement. 映画（えいが）を見（み）に行（い）きます. || Avec un nom d'action : 買（か）い物（もの）に行（い）く.
+714 || 誰（だれ） + が／に／と… || « qui ? ». Poli : どなた. 誰（だれ）が来（き）ましたか. || Sujet interrogatif → が, jamais は : ✘誰は来ましたか.
+1094 || なぜ + phrase + (の)ですか || « pourquoi », registre soutenu (écrit, discours, presse). || Souvent avec 〜のですか : なぜ遅（おく）れたのですか.
+1095 || どうして + phrase || « pourquoi » neutre, le plus courant à l'oral, même poli. || On y répond avec 〜から ou 〜ので.
+1096 || なんで + phrase || « pourquoi » familier, entre amis. || なんで peut aussi vouloir dire « avec quoi ? » (何（なに）で).
+951 || Sujet は／が + adjectif en -い (+ です) || L'adjectif en -い termine la phrase tout seul en style neutre : この本（ほん）は高（たか）い. Poli : 高（たか）いです. || Pas de だ : ✘高いだ.
+952 || Sujet は／が + adjectif en -な + だ／です || En fin de phrase, l'adjectif en -な prend だ ou です, pas な : この町（まち）は静（しず）かです. || な seulement devant un nom : ✘静かなです.
+40 || Nom ／ adjectif en -な + だった／でした || Passé de だ et です : « c'était ». 昨日（きのう）は雨（あめ）でした. || Adjectif en -い : 高（たか）かった（です）, ✘高いでした.
+49 || Nom ／ adjectif en -な + じゃない || « ce n'est pas » : 学生（がくせい）じゃない. Poli : じゃないです ou じゃありません. Écrit soutenu : ではありません. || Adjectif en -い : 〜くない (✘高いじゃない).
+50 || Nom ／ adjectif en -な + じゃなかった || « ce n'était pas » : 静（しず）かじゃなかった. Poli : じゃなかったです ou じゃありませんでした. || Adjectif en -い : 高（たか）くなかった.
+876 || Adjectif sans い + くなかった || « ce n'était pas… » : おいしくなかった. Poli : おいしくなかったです. || いい → よくなかった.
+356 || « Citation » + と + 言（い）う／思（おも）う || Marque ce qu'on dit ou pense : 「行（い）く」と言（い）った, 雨（あめ）だと思（おも）う. || Avec 思（おも）う, nom ou -な + だと : 学生（がくせい）だと思（おも）います.
+358 || Citation + って || Version familière de と (言（い）う) : 明日（あした）休（やす）みだって = il paraît que demain c'est férié. Il introduit aussi un sujet : 日本（にほん）って、どう？ || Familier : à éviter à l'écrit soutenu.
+950 || Forme du dictionnaire ／ ます || Le « non-passé » couvre le présent habituel et le futur : 毎日（まいにち）走（はし）る (je cours tous les jours), 明日（あした）行（い）く (j'irai demain). || Pour une action en train de se faire, il faut ている.
+357 || [Phrase neutre] + Nom || Une phrase entière peut qualifier un nom, placée DEVANT lui : 昨日（きのう）見（み）た映画（えいが） = le film que j'ai vu hier ; 本（ほん）を読（よ）んでいる人（ひと） = la personne qui lit. || Pas de « qui » ni de « que » en japonais : c'est l'ordre qui compte, et la phrase devant reste en forme neutre.
+1103 || [Sujet が／の + verbe] + Nom || Dans une phrase qui qualifie un nom, が peut devenir の : 母（はは）が作（つく）った料理（りょうり） = 母（はは）の作（つく）った料理（りょうり）. || Seulement dans la phrase qui qualifie, jamais dans la phrase principale.
+720 || Nom ／ adjectif + の (nom sous-entendu) || の remplace un nom évident : この傘（かさ）は私（わたし）のです (c'est le mien), 赤（あか）いのがいい (le rouge me plaît). || Après un nom : 私（わたし）の ; après un adjectif en -い : 赤（あか）いの ; après un -な : きれいなの.
+66 || Verbe (dictionnaire) + な || Interdiction très directe : « ne fais pas ! » 入（はい）るな！ On la voit sur des panneaux, dans le sport, ou dans un ordre sec. || Brutal : pour demander poliment, 〜ないでください.
+43 || Nom ／ verbe + だけ || « seulement, juste » : une limite neutre : 水（みず）だけください. || しか + négatif = « ne… que », avec une idée de manque : 水（みず）しかない.
+712 || どれ + が／を… || « lequel ? » parmi trois choses ou plus. || Entre deux : どちら. Sujet → どれが (✘どれは).
+56 || どこ + に／で／へ… || « où ? ». Poli : どちら. || どこか = quelque part ; どこも + négatif = nulle part.
+713 || どの + Nom || « quel … ? » parmi plusieurs : どの本（ほん）ですか. || どの est toujours suivi d'un nom (sinon, どれ).
+764 || Forme en て + いる (verbes de changement) || Avec un verbe qui change un état (結婚（けっこん）する, 来（く）る, 死（し）ぬ, 知（し）る), ている décrit le RÉSULTAT qui dure : 結婚（けっこん）している = être marié. || 知（し）っています = je sais ; mais « je ne sais pas » = 知（し）りません (✘知っていません).
+64 || Forme en て + から || « après avoir fait » : A d'abord, puis B. 手（て）を洗（あら）ってから食（た）べる. || Insiste sur l'ordre ; 〜た後（あと）で est proche.
+770 || A (forme en て)、 B || Suite d'actions ou manière de faire : 歩（ある）いて行（い）く (y aller à pied), 座（すわ）って話（はな）す. Le dernier verbe porte le temps. || Elle peut aussi donner une cause légère : 雨（あめ）が降（ふ）って、困（こま）った.
+42 || もう + verbe au passé ／ もう + négatif || « déjà » : もう食（た）べました. Avec un négatif : « ne… plus » : もう行（い）きません. || « Encore un » se dit aussi avec もう : もう一（ひと）つ.
+72 || まだ + affirmatif ／ négatif || « encore, toujours » : まだ寝（ね）ている = il dort encore. Avec un négatif : « pas encore ». || Pour répondre « pas encore » : いいえ、まだです.
+83 || まだ + forme en て + いません || « ne pas avoir encore fait » : まだ食（た）べていません. || ✘まだ食べませんでした ne s'emploie pas pour « pas encore ».
+46 || Forme en て + もいい || « on peut, c'est permis » : ここで写真（しゃしん）を撮（と）ってもいいですか = puis-je prendre une photo ? || Réponse polie : はい、どうぞ ; refus poli : すみません、ちょっと…
+59 || Radical en -i + たい || « vouloir faire » (moi, ou toi dans une question) : 日本（にほん）に行（い）きたい. Se conjugue comme un adjectif en -い : 行（い）きたくない, 行（い）きたかった. || Pour quelqu'un d'autre : 〜たがっている. Pour vouloir un OBJET : 欲（ほ）しい.
+79 || Passé + り、 passé + り + する || « faire des choses comme A et B » (liste non exhaustive) : 週末（しゅうまつ）は本（ほん）を読（よ）んだり、映画（えいが）を見（み）たりします. || La phrase se termine par する : ✘読んだり、見たりです.
+359 || けっこう + adjectif ／ verbe || « assez, pas mal » (plus que prévu) : けっこうおいしい. Seul, けっこうです = « non merci, ça ira ». || Attention : けっこうです est souvent un refus poli !
+715 || たくさん + verbe ／ たくさんの + Nom || « beaucoup » (quantité) : たくさん食（た）べる, たくさんの人（ひと）. || Pour « très » (un degré), c'est とても : とても高（たか）い.
+53 || Verbe (dictionnaire) + 前（まえ）に ／ Nom + の前（まえ）に || « avant de, avant » : 寝（ね）る前（まえ）に歯（は）を磨（みが）く. Aussi « devant » (lieu) : 駅（えき）の前（まえ）. || Le verbe devant 前（まえ）に reste au présent, même dans un récit au passé : ✘寝た前に.
+61 || Quantité + くらい／ぐらい || « environ » : ３時間（じかん）ぐらい. || Pour une heure précise : ３時（じ）ごろ.
+58 || Nom + まで || « jusqu'à » (temps ou lieu) : 駅（えき）まで歩（ある）く, ５時（じ）まで. Souvent en duo : 〜から〜まで. || までに = « avant (une limite) » : ５時（じ）までに来（き）て = viens avant 5 h.
+360 || Verbe (dictionnaire) + まで || « jusqu'à ce que » : 雨（あめ）がやむまで待（ま）つ. || L'action principale dure pendant tout ce temps.
+76 || Radical en -i ／ adjectif sans い ou な + すぎる || « trop » : 食（た）べすぎる, 高（たか）すぎる, 静（しず）かすぎる. Se conjugue comme un verbe ichidan : 食（た）べすぎた. || いい → よすぎる ; ない → なさすぎる.
+84 || Nom + にする || « choisir, décider » : コーヒーにします = je prends un café. Aussi « rendre… » : 部屋（へや）をきれいにする. || Avec un adjectif en -い : 〜くする (明（あか）るくする).
+57 || Nom ／ -な + になる ; adjectif en -い sans い + くなる || « devenir » : 先生（せんせい）になる, 静（しず）かになる, 寒（さむ）くなる. || ✘寒いになる → 寒（さむ）くなる.
+55 || Groupe + の中（なか）で + X が一番（いちばん） + adjectif || Le superlatif : « parmi…, X est le plus… » : 果物（くだもの）の中（なか）でりんごが一番（いちばん）好（す）きです. || Question : 〜の中（なか）で何（なに）が一番（いちばん）〜ですか.
+73 || B より A のほうが + adjectif || Comparatif : « A est plus… que B » : 犬（いぬ）より猫（ねこ）のほうが好（す）き. || Question : A と B と、どちらが〜ですか.
+718 || 何（なに）か + affirmatif ; 何（なに）も + négatif || 何（なに）か = « quelque chose » ; 何（なに）も + négatif = « rien » : 何（なに）も食（た）べなかった. || ✘何も食べた : 何（なに）も exige un verbe négatif.
+721 || 誰（だれ）か／どこか + affirmatif ; 誰（だれ）も／どこも + négatif || か = « quelqu'un, quelque part » ; も + négatif = « personne, nulle part » : 誰（だれ）もいない. || La particule se place avant も : どこにも行（い）かない.
+70 || Radical en -i + ましょう || « faisons… ! » : proposition enthousiaste, quand l'autre est déjà partant : 行（い）きましょう. || Version neutre : 行（い）こう (forme volitive).
+75 || Radical en -i + ましょうか || 1) « et si on… ? » : 休（やす）みましょうか ; 2) « voulez-vous que je… ? » (offrir son aide) : 窓（まど）を開（あ）けましょうか. || Pour proposer ton aide, c'est LA forme idéale.
+82 || Radical en -i + ませんか || Invitation polie : « ça vous dirait de… ? » 一緒（いっしょ）に行（い）きませんか. Plus délicat que ましょう : on laisse le choix. || Réponse enthousiaste : いいですね、行（い）きましょう！
+35 || Forme en て + もいいですか || Demander la permission : « puis-je… ? » 窓（まど）を開（あ）けてもいいですか. || Plus poli : 〜てもよろしいでしょうか.
+60 || Forme en て + ください || Demande polie : « faites…, s'il vous plaît » : ここに名前（なまえ）を書（か）いてください. || Plus doux encore : 〜てくださいませんか.
+65 || Négatif en ない + でください || « ne faites pas…, s'il vous plaît » : ここでたばこを吸（す）わないでください. || Formation : 吸（す）わない + でください.
+67 || Forme en て + はいけない || Interdiction : « il ne faut pas » : ここで泳（およ）いではいけません. || À l'oral : 〜ちゃだめ (食（た）べちゃだめ).
+86 || Négatif sans い + くてはいけない || Obligation : « il faut, je dois » : 薬（くすり）を飲（の）まなくてはいけない. || Logique de double négation : « ne pas le faire, ce n'est pas permis ».
+87 || Négatif sans い + くてはならない || Même sens que なくてはいけない (« devoir »), plus formel et général : règles, devoirs. || Variante très fréquente : 〜なければならない.
+68 || Passé (た) + ほうがいい || Conseil : « tu ferais mieux de » : 早（はや）く寝（ね）たほうがいい. || Le verbe est au passé, même pour un conseil sur le futur.
+69 || Négatif (ない) + ほうがいい || « mieux vaut ne pas » : 無理（むり）しないほうがいい. || Ici, le négatif reste en ない : pas de passé.
+74 || Négatif sans い + くちゃ ／ きゃ || Version orale et familière de « je dois » : 行（い）かなくちゃ, 行（い）かなきゃ. || Entre amis seulement ; à l'écrit, 〜なければならない.
+81 || Nom + や + Nom (+ など) || « et, entre autres » : une liste incomplète : りんごやバナナを買（か）った. || と = liste complète ; や = quelques exemples.
+63 || Passé (た) + ことがある || Expérience : « avoir déjà fait (au moins une fois) » : 日本（にほん）に行（い）ったことがあります. || Négatif : 行（い）ったことがない = je n'y suis jamais allé.
+765 || Forme en て + いる || Habitude ou métier : 毎朝（まいあさ）走（はし）っている = je cours tous les matins ; 銀行（ぎんこう）で働（はたら）いている. || C'est le contexte qui dit s'il s'agit d'une action en cours ou d'une habitude.
+769 || Adjectif en -い : 〜くて ; -な ／ nom : 〜で || Relier des adjectifs ou des noms : 安（やす）くておいしい = pas cher et bon ; 静（しず）かできれい. || いい → よくて.
+771 || A (くて ／ で)、 B || Relier deux qualités, ou une qualité et sa conséquence : この部屋（へや）は広（ひろ）くて明（あか）るい ; 暑（あつ）くて眠（ねむ）れない = il fait trop chaud pour dormir. || Deux qualités qui vont dans le même sens ; pour une opposition, が ou けど.
+85 || Verbe + のが下手（へた） ／ Nom + が下手（へた） || « être mauvais en » : 歌（うた）うのが下手（へた）です. || Pour parler de soi avec modestie : 苦手（にがて） (« pas à l'aise avec »).
+77 || Verbe + のが上手（じょうず） ／ Nom + が上手（じょうず） || « être doué pour » : 料理（りょうり）が上手（じょうず）ですね. || On ne dit pas 上手（じょうず） de soi-même (prétentieux) : on dit 得意（とくい）.
+719 || Adjectif + の (は／が／を) || « celui qui est… » : の remplace un nom : 大（おお）きいのをください = le grand, s'il vous plaît. || Adjectif en -な : きれいなの.
+722 || Donneur は + receveur に + chose を + あげる || « donner » vers quelqu'un d'autre (moi → toi, lui → elle). || Jamais vers moi : pour « me donner », c'est くれる.
+723 || Donneur が + (私（わたし）に) + chose を + くれる || « donner (à moi ou à mes proches) » : 友（とも）だちが本（ほん）をくれた. || Vers une autre personne : あげる.
+724 || Receveur は + donneur に／から + chose を + もらう || « recevoir » : 私（わたし）は母（はは）に花（はな）をもらった. || Le point de vue est celui de la personne qui reçoit.
+54 || Phrase + けれども || « mais, cependant » : la version complète et polie de けど. || Du plus familier au plus soutenu : けど → けれど → けれども.
+80 || Verbe (dictionnaire ／ ない) + つもりだ || « avoir l'intention de » : 来年（らいねん）日本（にほん）に行（い）くつもりです. || Pour un programme fixé (horaire, plan officiel) : 予定（よてい）です.

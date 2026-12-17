@@ -1,11 +1,11 @@
 // 並べ替え (Narabe) : remettre les morceaux d'une phrase dans l'ordre.
-import { h, ruby, shuffle, jr } from '../util.js?v=20261106103824';
-import { play as sfx } from '../sfx.js?v=20261106103824';
-import { burst } from '../celebrate.js?v=20261106103824';
-import { tileBoard } from './tiles.js?v=20261106103824';
-import { speakBtn } from '../voice.js?v=20261106103824';
-import * as D from '../data.js?v=20261106103824';
-import * as S from '../srs.js?v=20261106103824';
+import { h, ruby, shuffle, jr } from '../util.js?v=20261217123845';
+import { play as sfx } from '../sfx.js?v=20261217123845';
+import { burst } from '../celebrate.js?v=20261217123845';
+import { tileBoard } from './tiles.js?v=20261217123845';
+import { speakBtn } from '../voice.js?v=20261217123845';
+import * as D from '../data.js?v=20261217123845';
+import * as S from '../srs.js?v=20261217123845';
 
 const ROUNDS = 8;
 
