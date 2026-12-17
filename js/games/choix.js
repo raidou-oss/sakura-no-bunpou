@@ -1,10 +1,10 @@
 // 選択クイズ (Sentaku) : les anciennes questions à choix, en jeu. Trois vies, des séries qui rapportent.
-import { play as sfx } from '../sfx.js?v=20261217123845';
-import { burst } from '../celebrate.js?v=20261217123845';
-import { h, shuffle, toast, jr, ruby } from '../util.js?v=20261217123845';
-import * as D from '../data.js?v=20261217123845';
-import * as S from '../srs.js?v=20261217123845';
-import { sentenceHTML, clozeDisp, regChip, vocabPractice, highlightFr } from '../review.js?v=20261217123845';
+import { play as sfx } from '../sfx.js?v=20261217124547';
+import { burst } from '../celebrate.js?v=20261217124547';
+import { h, shuffle, toast, jr, ruby } from '../util.js?v=20261217124547';
+import * as D from '../data.js?v=20261217124547';
+import * as S from '../srs.js?v=20261217124547';
+import { sentenceHTML, clozeDisp, regChip, vocabPractice, highlightFr } from '../review.js?v=20261217124547';
 
 const LIVES = 3;
 const MODES = [['m', 'Les deux'], ['g', 'Grammaire'], ['v', 'Vocabulaire']];
