@@ -1,5 +1,5 @@
-import { h, jr } from './util.js?v=20261218124958';
-import { play } from './sfx.js?v=20261218124958';
+import { h, jr } from './util.js?v=20261218145242';
+import { play } from './sfx.js?v=20261218145242';
 
 // Page « Installer l'app » : le même site, en application (moteur Chromium partout où c'est possible)
 const DL = 'https://github.com/raidou-oss/sakura-no-bunpou/releases/download/app/';

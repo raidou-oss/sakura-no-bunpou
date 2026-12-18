@@ -1,16 +1,16 @@
 // Pages sociales : profil, communauté, connexion / inscription, rang N5 → N1.
-import { h, $, toast, jr, ruby, reducedMotion } from './util.js?v=20261218124958';
-import * as D from './data.js?v=20261218124958';
-import * as S from './srs.js?v=20261218124958';
-import { wallpaperSVG } from './wallpaper.js?v=20261218124958';
-import * as C from './cloud.js?v=20261218124958';
-import { play } from './sfx.js?v=20261218124958';
-import { computeRank, rankLabel, rankTitle, RANK_NAMES, THRESHOLD, pct as toPct, playerLevel, publicScores, myXp } from './level.js?v=20261218124958';
-import { streakFor, withAura, streakBadge, auraTier, AURAS, nextAura, flame, weekStrip } from './aura.js?v=20261218124958';
+import { h, $, toast, jr, ruby, reducedMotion } from './util.js?v=20261218145242';
+import * as D from './data.js?v=20261218145242';
+import * as S from './srs.js?v=20261218145242';
+import { wallpaperSVG } from './wallpaper.js?v=20261218145242';
+import * as C from './cloud.js?v=20261218145242';
+import { play } from './sfx.js?v=20261218145242';
+import { computeRank, rankLabel, rankTitle, RANK_NAMES, THRESHOLD, pct as toPct, playerLevel, publicScores, myXp } from './level.js?v=20261218145242';
+import { streakFor, withAura, streakBadge, auraTier, AURAS, nextAura, flame, weekStrip } from './aura.js?v=20261218145242';
 // Pour moi, l'XP vient toujours de ma progression locale (la plus à jour) : même Lv partout
 const xpFor = p => (p?.id && p.id === C.currentUser()?.id ? (myXp() ?? p.xp) : p?.xp);
-import { GAMES } from './gamelist.js?v=20261218124958';
-import * as L from './links.js?v=20261218124958';
+import { GAMES } from './gamelist.js?v=20261218145242';
+import * as L from './links.js?v=20261218145242';
 
 const fmtDate = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 const initials = name => (name || '?').slice(0, 2).toUpperCase();
@@ -212,7 +212,7 @@ export async function profilePage(main, id) {
     const reactBox = h('section.glass.react-box');
     const linksBox = me ? linksSection(isMe ? null : p) : null;
     const badges = isMe ? h('div.badges-slot') : null;
-    if (badges) import('./quests.js?v=20261218124958').then(m => badges.replaceWith(m.badgesSection())).catch(() => {});
+    if (badges) import('./quests.js?v=20261218145242').then(m => badges.replaceWith(m.badgesSection())).catch(() => {});
     main.replaceChildren(...[header, stats, isMe ? streakCard() : null, badges, scoresSection(isMe ? publicScores() : p.scores, { mine: isMe }), linksBox, reactBox].filter(Boolean));
 
     if (isMe) {
@@ -273,7 +273,7 @@ async function localProfile(main) {
     h('section.profile-stats',
       h('div.glass.rank-card', rankBlock(r), levelBar(r.xp)),
       h('div.stat-chips', chip(r.xp, 'XP'), streakChip(r.streak), chip(r.learned, 'cartes apprises'))),
-    (() => { const slot = h('div.badges-slot'); import('./quests.js?v=20261218124958').then(m => slot.replaceWith(m.badgesSection())).catch(() => {}); return slot; })(),
+    (() => { const slot = h('div.badges-slot'); import('./quests.js?v=20261218145242').then(m => slot.replaceWith(m.badgesSection())).catch(() => {}); return slot; })(),
     scoresSection(publicScores(), { mine: true }),
     h('section.glass.react-box',
       C.enabled

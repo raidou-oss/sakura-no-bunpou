@@ -33,7 +33,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'tools', 'grammar_notes', '*.txt
         notes[gid] = [parts[1], parts[2]] + ([parts[3]] if len(parts) == 4 and parts[3] else [])
 if errors:
     print('\n'.join(errors)); sys.exit(1)
-missing = {lv: [g['id'] for g in grammar.values() if g['lv'] == lv and g['id'] not in notes] for lv in ('N5', 'N4')}
+missing = {lv: [g['id'] for g in grammar.values() if g['lv'] == lv and g['id'] not in notes] for lv in ('N5', 'N4', 'N3')}
 for lv, ids in missing.items():
     if ids: print(f'{lv} sans fiche : {ids}')
 json.dump({str(k): v for k, v in sorted(notes.items())}, open(os.path.join(ROOT, 'data', 'grammar_notes.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

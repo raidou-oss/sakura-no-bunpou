@@ -1,0 +1,50 @@
+# Fiches de grammaire N3 (3/4)
+485 || 遂（つい）に || « Enfin, finalement » après une longue attente ou des efforts. ついに夢（ゆめ）が叶（かな）った. || Différent de つい (« sans le vouloir »).
+484 || 既（すで）に || « Déjà » : version écrite de もう. 既に締（し）め切（き）りを過（す）ぎている. || Souvent nuance de « trop tard ».
+303 || Verbe-ない (sans ない) + ずに || « Sans faire » : version écrite de ないで. 朝ご飯を食べずに出かけた. する devient せずに. || しずに est une faute : on dit せずに.
+315 || Verbe-ない (sans ない) + ずにはいられない || « Je ne peux pas m'empêcher de ». この映画を見ると、泣かずにはいられない. || する → せずにはいられない.
+663 || Nom + 無（な）し（で） || « Sans ». 砂糖（さとう）なしでお願いします. 断（ことわ）りなしに入（はい）る. || Écrit ou court ; à l'oral on dit aussi 〜なしで.
+1077 || Nom + あり || « Avec, il y a » dans les annonces et les menus : 駐車場（ちゅうしゃじょう）あり. Familier : それもありだね = « c'est une option ». || Opposé direct de なし.
+661 || 考（かんが）えられない || « Impensable ». そんなミスをするなんて考えられない. || Exprime l'incrédulité, souvent avec なんて.
+486 || 必（かなら）ずしも～ない || « Pas forcément ». 必ずしも正しいとは限らない. || Toujours négatif, souvent avec とは限らない ou わけではない.
+470 || Radical-ます (sans ます) comme liaison || À l'écrit, remplace la forme て pour enchaîner deux phrases : 朝起き、顔を洗う. Avec いる : おり ; avec する : し. || Réservé à l'écrit formel (articles, rapports).
+261 || Nom + 向（む）き || « Adapté à » (convient naturellement) : 初心者（しょしんしゃ）向きの本. || Comparer : 向け = « conçu pour » (intention).
+272 || Nom + 向（む）け || « Destiné à, conçu pour » un public. 子供向けの番組（ばんぐみ）. || L'intention du créateur est mise en avant.
+479 || Radical + 上（あ）がる || « Être fini, terminé » (résultat complet). 料理（りょうり）ができ上がった. 出来上がり. || Pas pour toutes les actions : surtout できる, 書く, 焼く.
+282 || Radical + 切（き）る || « Faire complètement, jusqu'au bout ». 全部（ぜんぶ）読み切った. 疲れ切った = épuisé. || Version négative : 切れない.
+293 || Radical + 切（き）れない || « Impossible de finir / trop pour ». 食べ切れない, 数（かぞ）え切れない星（ほし）. || Exprime souvent une quantité excessive.
+309 || きり || « Seulement » (二人きり), ou « depuis… et plus rien » (出かけたきり帰らない). || それっきり = « et depuis plus rien ».
+307 || Radical + かけ || « À moitié fait » : 食べかけのパン, 読みかけの本. || Devient un nom (かけの) ou verbe (かける).
+311 || Nom + にかけて || « De… à » (période ou zone large). 夜から朝にかけて雨が降る. || Moins précis que から～まで.
+483 || Radical + たて || « Tout juste… » : 焼きたてのパン, 生まれたて. || Pas pour tous les verbes : surtout nourriture, fabrication.
+664 || Radical + 込（こ）む (dedans) || « Faire entrer, mettre dedans ». 飛び込む (plonger), 書き込む (écrire dans). || Le verbe garde le sens d'origine + « vers l'intérieur ».
+762 || Radical + 込（こ）む (intensité) || « À fond, en profondeur, rester » : 考え込む (réfléchir intensément), 黙（だま）り込む (se taire et rester muet). || Le sens est souvent figé : apprendre les mots tels quels.
+269 || Forme neutre + 振（ふ）りをする || « Faire semblant ». 寝たふりをする. 知らないふりをする. || Écrit en kana : ふり.
+471 || できれば／できたら || « Si possible » : demande polie. できれば、明日までにお願いします. || Adoucit la demande.
+476 || Nom + で良（よ）ければ || « Si cela te convient ». 私でよければ、手伝（てつだ）います. || Formule de modestie très utile.
+300 || Radical／Nom + 次第（しだい） || « Dès que (fait) ». 準備（じゅんび）ができ次第、出発します. Aussi « dépend de » : 天気次第だ. || Le premier sens est formel (annonces, travail).
+289 || Verbe-る／-た + 通（とお）り（に） || « Comme, exactement comme ». 言われた通りにする. その通り = « exactement ». || Après un nom : 予定（よてい）通り (どおり).
+666 || Nom + でもある || « Être aussi ». 彼は医者であり、作家でもある. || Ajoute une identité supplémentaire.
+491 || どうしても || « Coûte que coûte » (positif) ou « malgré tout impossible » (négatif). どうしても行きたい / どうしても分からない. || Le sens dépend de la fin de la phrase.
+493 || もしも～なら／ても || « Si jamais » : renforce l'hypothèse. もしも地震（じしん）が起きたら… || Plus insistant que もし.
+656 || Nom + 同士（どうし） || « Entre…, compagnons » : 友達同士, 隣（となり）同士. || S'emploie pour un groupe de même nature.
+257 || Radical + がたい || « Difficile à (moralement, psychologiquement) ». 信（しん）じがたい話. || Pas pour une difficulté physique : là, にくい.
+467 || まさか || « Pas possible ! / jamais je n'aurais cru ». まさか彼が犯人だとは. まさか！ seul. || Toujours avec surprise ou incrédulité.
+468 || 前者（ぜんしゃ）／後者（こうしゃ） || « Le premier / le second » pour reprendre deux éléments. A と B があるが、前者は安く、後者は速い. || Écrit, typique du 読解.
+488 || つい || « Sans le vouloir, malgré moi ». つい食べすぎた. つい～てしまう. || Souvent avec てしまう.
+274 || Nom の／Forme neutre + せいで || « À cause de » (blâme). 君のせいで遅れた. || Pour un bon résultat : おかげで.
+295 || Nom の／Forme neutre + くせに || « Alors que, et pourtant » avec reproche. 知っているくせに教えてくれない. || Très critique, à éviter envers un supérieur.
+305 || Radical／Nom + がち || « Avoir tendance à » (négatif). 病気がち, 忘れがち. || Pour un trait positif, on ne l'utilise pas.
+306 || Radical／Nom + 気味（ぎみ） || « Un peu, légèrement » (état). 風邪（かぜ）気味, 疲れ気味. || Ton léger, souvent pour la santé.
+312 || Nom／Radical + っぽい || « Qui ressemble à, -âtre, a tendance à ». 子供っぽい, 白っぽい, 忘れっぽい. || Souvent légèrement péjoratif.
+299 || Radical + っぱなし || « Laisser (dans cet état) » : 窓を開けっぱなし, 電気をつけっぱなし. || Nuance de négligence.
+492 || わざわざ || « Se donner la peine de ». わざわざ来てくれてありがとう. || Positif (gratitude) ou négatif (inutile), selon le contexte.
+475 || 一体（いったい） || Renforce une question : « mais enfin, qui diable… ». 一体何があったの？ || Toujours avec un mot interrogatif.
+646 || せっかく || « Pour une fois que, avec tant de peine » : dommage de gâcher. せっかく来たのに、閉（し）まっていた. || Souvent suivi de のに ou だから.
+308 || Forme neutre + っけ || « C'était quoi déjà ? » : on essaie de se souvenir. 会議は何時だっけ？ || Familier.
+281 || Nom の／Verbe + 代（か）わりに || « Au lieu de, en échange ». 母の代わりに行く. 手伝う代わりに、ご飯をおごって. || Deux sens : remplacement et contrepartie.
+297 || Nom + に代（か）わって || « À la place de, au nom de ». 社長に代わって挨拶（あいさつ）します. || Formel.
+304 || Forme neutre + どころか || « Loin de…, au contraire ». 休むどころか、もっと忙しくなった. || La réalité est à l'opposé.
+645 || Forme neutre + という理由（りゆう）で || « Pour la raison que ». 高いという理由で買わなかった. || Explicite et un peu formel.
+636 || A は B となっている || « A est fixé à B » (règle, état officiel). 開始時間（かいしじかん）は九時となっております. || Typique des annonces et règlements.
+677 || Nom + を左右（さゆう）する || « Influencer de façon décisive ». 天気が試合（しあい）を左右する. || Écrit.

@@ -1,0 +1,83 @@
+# Fiches de grammaire N3 (1/4) : id || construction || explication || piège (facultatif)
+195 || Verbe en -ば + いい || Conseil ou souhait : « il suffit de… », « tu n'as qu'à… ». 薬（くすり）を飲（の）めばいい. En question, on demande quoi faire : どうすればいい？ || Avec un ton de regret (〜ばよかった), c'est « j'aurais dû ».
+212 || たら／と + いい || Souhait (« ce serait bien si… ») ou conseil doux. 晴（は）れるといいね = « pourvu qu'il fasse beau ». たらいい sert surtout au conseil : 先生（せんせい）に聞（き）いたらいい. || といい exprime un espoir sur ce qu'on ne contrôle pas ; on ne l'emploie pas pour demander conseil (どうしたらいい, pas どうするといい).
+197 || Nom + 中（ちゅう）／中（じゅう） || ちゅう : « en cours de » (会議中（かいぎちゅう）, 工事中（こうじちゅう）). じゅう : « tout au long de / partout dans » (一日中（いちにちじゅう）, 世界中（せかいじゅう）). || La lecture change le sens : 今日中（きょうじゅう）に = « d'ici la fin de la journée ».
+210 || Nom の／Verbe-る + 間（あいだ）に || Une action ponctuelle qui se produit à un moment de la période. 留守（るす）の間に泥棒（どろぼう）が入（はい）った. || Sans に (間), l'action dure toute la période : 夏休（なつやす）みの間、ずっと働（はたら）いた.
+211 || Verbe-る／-ている／Adj + うちに || « Tant que… » : faire avant que la situation change. 若（わか）いうちに旅行（りょこう）しなさい. Aussi « pendant que, sans s'en rendre compte » : 話（はな）しているうちに眠（ねむ）くなった. || Insiste sur une fenêtre qui va se fermer, contrairement à 間に plus neutre.
+451 || Verbe-ない + うちに || « Avant que… (ne se produise) ». 雨（あめ）が降（ふ）らないうちに帰（かえ）ろう. || Pas de vraie négation : le sens est « avant que », pas « pendant qu'il ne pleut pas ».
+196 || Verbe-る + べき（だ） || Devoir moral ou bon sens : « on devrait ». 約束（やくそく）は守（まも）るべきだ. Avec する, on dit aussi すべき. || Ne s'emploie pas pour une obligation légale ou une règle : là on dit なければならない.
+209 || Verbe-る + べきではない || « On ne devrait pas » : jugement moral fort. 人（ひと）の悪口（わるぐち）を言（い）うべきではない. || Plus dur que ないほうがいい ; à éviter envers un supérieur.
+435 || って (≈ は, という) || Familier : introduit le sujet dont on parle, souvent avec curiosité. 日本（にほん）の夏（なつ）って暑（あつ）いね. Aussi « ce qu'on appelle » : ポケモンってなに？ || Ne remplace jamais が. Réservé à l'oral détendu.
+437 || なかなか + forme positive || « Plutôt, vraiment (plus qu'attendu) » : compliment mesuré. この映画（えいが）はなかなか面白（おもしろ）い. || Avec un verbe négatif, le sens bascule complètement (voir なかなか～ない).
+218 || あまり (の) + Nom／Adj + に || « Tellement… que », avec une conséquence souvent négative. あまりの寒（さむ）さに震（ふる）えた. || Distinct de あまり～ない (« pas très »).
+444 || なかなか + Verbe négatif || « N'arrive pas à…, ça prend du temps » : on essaie mais ça ne vient pas. バスがなかなか来（こ）ない. || Ce n'est pas « jamais » : l'effort ou l'attente est sous-entendu.
+204 || Nom + によると／によれば || Indique la source d'une info. Se termine presque toujours par そうだ, らしい ou ということだ. 天気予報（てんきよほう）によると、明日（あした）は雨（あめ）だそうだ. || Oublier そうだ à la fin sonne comme si l'info venait de toi.
+214 || Nom + によって／による || Plusieurs sens : « selon, ça dépend de » (人によって違（ちが）う), « par » (agent d'un passif : この絵（え）はピカソによって描（か）かれた), « à cause de » (事故（じこ）による遅（おく）れ). || Devant un nom : による (地震による被害（ひがい）).
+439 || 全（まった）く + négatif || « Pas du tout », plus fort que あまり. 全く分（わ）からない. || Avec une forme positive, 全く = « vraiment, complètement » (全くその通（とお）りだ).
+199 || Verbe-る／-ない + ことだ || Conseil appuyé : « le mieux, c'est de… ». 上手（じょうず）になりたければ、毎日（まいにち）練習（れんしゅう）することだ. || Ton paternaliste : on ne le dit pas à un supérieur.
+200 || Forme neutre + そうだ (ouï-dire) || « Il paraît que » : on rapporte une info. 来週（らいしゅう）テストがあるそうだ. Ne se conjugue pas (pas de そうだった). || Ne pas confondre avec l'apparence : 雨が降りそうだ (racine + そう) = « on dirait qu'il va pleuvoir ».
+438 || すると || « Et alors, aussitôt » : ce qui arrive juste après une action, souvent surprenant. ドアを開（あ）けた。すると、猫（ねこ）が飛（と）び出（だ）した. || Récit au passé : la seconde partie ne peut pas être un ordre ou une volonté.
+445 || そうすると || « Si tu fais ça, alors… » : conséquence logique d'une action. 右（みぎ）に曲（ま）がってください。そうすると駅（えき）が見（み）えます. || Plus explicatif que すると, très courant dans les indications.
+633 || AのはBの方（ほう）だ || Met en relief : « celui qui…, c'est (plutôt) B ». 悪（わる）いのは君（きみ）の方だ. || Souvent pour rétablir la vérité face à une accusation.
+625 || Nom + 型（がた） || « Type, modèle, en forme de ». 最新型（さいしんがた）のスマホ, ハート型のケーキ, 血液型（けつえきがた）. || Lecture がた en suffixe, かた seul (型 = moule).
+314 || Verbe-て + ごらん || « Essaie de… / regarde » dit gentiment, à un enfant ou un subordonné. 食（た）べてごらん. || Interdit envers un supérieur : utiliser てみてください.
+1102 || Verbe causatif-て + もらう／いただく || « Me permettre de… » : on fait quelque chose avec la permission (réelle ou polie) de l'autre. 今日（きょう）は休（やす）ませてもらいます. En keigo : 説明（せつめい）させていただきます. || させていただく à chaque phrase sonne excessif : garder pour les vraies demandes.
+620 || Particule + の || Une particule devant の permet de qualifier un nom : 友達（ともだち）からの手紙（てがみ） (« lettre de la part d'un ami »), 東京（とうきょう）での生活（せいかつ）. || Jamais がの ni をの : on dit 先生への質問（しつもん）, pas 先生をの.
+436 || である || Copule écrite et formelle, équivalent de だ. 人間（にんげん）は考（かんが）える動物（どうぶつ）である. Typique des articles, thèses et romans. || Ne se mélange pas avec です dans un même texte.
+206 || ところが || « Pourtant, mais (contre toute attente) » : le résultat contredit ce qu'on prévoyait. 簡単（かんたん）だと思（おも）った。ところが、全然（ぜんぜん）できなかった. || Ne sert pas à exprimer sa volonté ou un ordre dans la suite.
+217 || ところで || « Au fait » : change de sujet. ところで、明日（あした）暇（ひま）？ || Différent de ところが (opposition).
+201 || 程（ほど） || Degré : « au point de… » (泣（な）きたいほど痛（いた）い), ou quantité approximative (一時間（いちじかん）ほど). || ほど approximatif est plus soutenu que ぐらい.
+207 || Verbe-ば + Verbe-る + ほど || « Plus… plus… ». 練習（れんしゅう）すればするほど上手（じょうず）になる. Avec un adjectif : 安（やす）ければ安いほどいい. || On répète le même mot : forme ば puis forme dictionnaire.
+221 || A は B ほど～ない || « A n'est pas aussi… que B ». 今年（ことし）の夏は去年（きょねん）ほど暑（あつ）くない. || ほど impose la négation ; pour une comparaison positive, utiliser より.
+450 || では／それでは／じゃあ || « Bon, alors, dans ce cas » : conclure, passer à la suite ou réagir. では、始（はじ）めましょう. じゃあ est l'équivalent familier. || では en tête de phrase n'a rien à voir avec la particule では.
+440 || Verbe-る + のに (but) || « Pour, servir à » : usage ou utilité. この箱（はこ）は本（ほん）を入（い）れるのに便利（べんり）だ. Souvent avec 便利, 使（つか）う, 必要（ひつよう）, かかる. || Le のに « alors que » (reproche) est un autre point.
+205 || Verbe-る／Nom の + ために (but) || « Pour, dans le but de » avec un verbe volontaire. 日本で働（はたら）くために日本語を勉強している. || Le sujet doit être le même dans les deux parties. Avec un verbe non volontaire (なる, できる), on utilise ように.
+215 || Forme neutre／Nom の + ために (cause) || « À cause de, en raison de » : écrit ou formel. 台風（たいふう）のために電車（でんしゃ）が止（と）まった. || Même forme que le but : le contexte décide.
+202 || Nom + という + Nom || « Appelé, nommé ». 「さくら」という店（みせ）. Aussi pour décrire un contenu : 試験（しけん）に合格（ごうかく）したという知（し）らせ. || À l'oral, devient って (さくらって店).
+216 || Forme neutre + ということだ || Ouï-dire formel (« on dit que ») ou conclusion (« ça veut dire que »). 来週から値上（ねあ）げするということだ. || Plus écrit que そうだ.
+228 || Nom + というのは || Définit ou explique un mot : « ce qu'on appelle… c'est ». 「積読（つんどく）」というのは、本を買（か）って読まないことだ. Se termine souvent par ことだ ou ということだ. || À l'oral : って.
+443 || Nom + 的（てき） || Transforme un nom en adjectif en -な : 経済的（けいざいてき）な, 個人的（こじんてき）に (« personnellement »). || Adjectif en な : 経済的な問題, pas 経済的の問題.
+213 || Forme neutre + もの／もん || Justification, surtout à l'oral, souvent un peu enfantine ou boudeuse : だって、眠（ねむ）いんだもん. || Familier : pas au travail.
+223 || Forme neutre + ものだ || Vérité générale ou bon sens (« c'est comme ça, il faut ») : 子供（こども）はよく遊（あそ）ぶものだ. Ou émotion : 時間（じかん）が経（た）つのは早いものだ. || た + ものだ = habitude passée nostalgique, c'est un autre point.
+226 || Nom の／Verbe-ている + 最中（さいちゅう）に || « En plein milieu de » : on est interrompu au pire moment. 食事（しょくじ）の最中に電話（でんわ）が鳴（な）った. || Plus fort que 間に : souligne l'interruption.
+198 || Verbe-た + 上（うえ）で || « Après avoir (bien)… », ordre logique : d'abord vérifier, ensuite agir. よく考（かんが）えた上で決（き）めます. || Ton formel ; à l'oral simple, てから suffit.
+238 || Nom の／Forme neutre + おかげで || « Grâce à » : cause d'un bon résultat. 先生のおかげで合格（ごうかく）しました. || Pour un mauvais résultat : せいで. おかげで ironique existe (« merci bien… »).
+495 || Nom + に基（もと）づいて／基づく || « Sur la base de, fondé sur ». 事実（じじつ）に基づいた映画（えいが）. || Ton écrit et formel.
+644 || Nom の／Forme neutre + 点（てん） || « Sur le plan de, en ce qui concerne ». 値段（ねだん）の点では問題ない. Pour pointer un aspect précis. || Fréquent dans les textes JLPT de 読解.
+203 || なぜなら～からだ || « Parce que, la raison est que » : la cause vient en second, dans une nouvelle phrase. 行（い）けない。なぜなら、仕事（しごと）があるからだ. || Écrit et un peu raide : à l'oral, on dit simplement 〜から.
+258 || Nom + こそ || Met en avant : « c'est justement, précisément ». 今年（ことし）こそ合格する！ こちらこそ = « c'est moi (qui vous remercie) ». || Remplace は／が, jamais à côté.
+446 || Forme neutre + からこそ || « C'est justement parce que… que ». 好（す）きだからこそ厳（きび）しくする. || Souligne une cause qu'on n'attendait pas.
+219 || ばかり || « Rien que, que… » (avec une nuance de reproche) : 遊（あそ）んでばかりいる. Avec た : « venir juste de » (食べたばかり). || た + ばかり = ressenti récent ; た + ところ = vraiment juste à l'instant.
+231 || Verbe-る + ばかりだ || « Ne fait que (empirer) » : évolution dans un seul sens, souvent négative. 物価（ぶっか）は上（あ）がるばかりだ. || Proche de 一方だ.
+242 || Forme neutre + ばかりに || « Rien que parce que… (résultat regrettable) ». お金（かね）がないばかりに、大学（だいがく）に行けなかった. || Toujours un résultat malheureux.
+222 || Verbe-る + ことがある || « Il arrive que » : fréquence occasionnelle. 朝（あさ）ご飯（はん）を食べないことがある. || Verbe-た + ことがある = expérience passée (« j'ai déjà »).
+294 || Verbe-る／-ない + ことにする || « Décider de » (décision personnelle). 毎日（まいにち）走（はし）ることにした. ことにしている = règle qu'on s'est fixée. || Décision des autres ou des circonstances : ことになる.
+630 || Nom + ってことなの？／ということなの？ || Demander une reformulation : « ça veut dire que… ? ». つまり、来（こ）ないってことなの？ || Ton familier, souvent un peu surpris.
+283 || Verbe-る／-ない + ことになる || « Il a été décidé que » (par d'autres, par la situation). 来月（らいげつ）大阪（おおさか）に転勤（てんきん）することになった. ことになっている = règle établie. || Permet de présenter sa propre décision avec modestie.
+441 || A は B で有名（ゆうめい）だ || « A est célèbre pour B ». 京都（きょうと）はお寺（てら）で有名だ. || Avec une personne célèbre pour un trait : として有名 (en tant que).
+233 || Verbe-る + ことはない || « Pas besoin de » : rassurer. 心配（しんぱい）することはない. || Plus doux que 必要（ひつよう）はない. Ne veut pas dire « jamais ».
+442 || Forme neutre + といっても || « Même si je dis…, en fait » : on nuance ce qu'on vient d'affirmer. 料理（りょうり）ができるといっても、卵焼（たまごや）きだけだ. || La seconde partie réduit toujours l'attente.
+240 || Nom + といえば || « En parlant de… » : rebondir sur un sujet. 日本といえば、富士山（ふじさん）だね. || といったら et というと existent avec le même sens.
+627 || Radical-ます + 合（あ）う || « Mutuellement, l'un l'autre ». 話（はな）し合う (discuter), 助（たす）け合う (s'entraider). || Le verbe devient un nouveau verbe complet : 話し合いましょう.
+457 || Nom + に合（あ）わせて || « En s'adaptant à, au rythme de ». 音楽（おんがく）に合わせて踊（おど）る. || に合う seul = « convenir, aller bien ».
+225 || Nom + について || « Au sujet de, sur ». 日本の文化（ぶんか）について調（しら）べる. Devant un nom : についての本. || Pas « vis-à-vis de quelqu'un » : là, に対して.
+669 || Nom の + 姿（すがた） || « Silhouette, apparence, tenue ». 着物（きもの）姿の女性（じょせい） = une femme en kimono. 姿を消（け）す = disparaître. || Ton descriptif, souvent littéraire.
+629 || Forme neutre + と言（い）える || « On peut dire que » : jugement prudent. これは成功（せいこう）と言える. Négatif : とは言えない. || Fréquent en 読解 pour la conclusion d'un auteur.
+678 || ちゃんと／きちんと || « Correctement, comme il faut ». ちゃんと食べてね. きちんと est un peu plus soigné (rangement, tenue). || ちゃんと est très oral.
+447 || そのために || « Pour cela » (but) ou « à cause de cela » (cause), selon le contexte. 試験がある。そのために勉強している. || Lire la phrase d'après pour savoir si c'est un but ou une cause.
+288 || その結果（けっか） || « En conséquence, résultat : ». 毎日練習した。その結果、優勝（ゆうしょう）できた. || Écrit et logique, fréquent en 読解.
+224 || Nom + に比（くら）べて || « Par rapport à ». 去年に比べて、今年は雪（ゆき）が多（おお）い. || Plus formel que より.
+220 || どんなに + Verbe-ても／Adj-くても || « Aussi… que ce soit, peu importe à quel point ». どんなに忙（いそが）しくても、毎日勉強する. || Ne pas oublier ても à la fin.
+232 || いくら + ても／でも || « Peu importe combien ». いくら食べても太（ふと）らない. || いくら seul = « combien (prix) ».
+619 || Interrogatif + か + は + Nom によって違（ちが）う || « … dépend de… ». 何を食べるかは国によって違う. || Ne pas oublier か après la question.
+675 || かなり || « Assez, pas mal » : plus que normal, moins que とても. かなり難（むずか）しい. || Positif ou négatif selon le contexte.
+230 || あまりに(も) + Adj／Verbe || « Trop, tellement… que ». あまりにも高（たか）くて買（か）えなかった. || Proche de すぎる mais plus émotionnel.
+229 || Forme neutre + わけだ || « Voilà pourquoi, normal que » : conclusion logique. 毎日練習しているから、上手なわけだ. || Plus naturel que だから à l'oral quand on comprend soudain.
+241 || Forme neutre + わけではない || « Ce n'est pas que… » : nier partiellement. 嫌（きら）いなわけではない. || Plus nuancé que ない seul : laisse une porte ouverte.
+453 || Verbe-る／Nom + と同時（どうじ）に || « En même temps que, au moment où ». ドアが開くと同時に走（はし）り出した. Aussi « à la fois » : 楽しいと同時に疲（つか）れる. || Plutôt écrit.
+448 || Verbe-る + ところだった || « J'ai failli… » : ça a presque eu lieu. 遅刻（ちこく）するところだった. Souvent avec もう少（すこ）しで. || Le danger ne s'est pas produit.
+452 || だって || Familier : « parce que… » pour se justifier (だって、疲れたんだもん), ou « il paraît » (明日休みだって), ou « même » (子供だって分かる). || Le sens dépend de la position : début = justification, fin = ouï-dire.
+246 || Forme neutre + んだって || Ouï-dire familier : « il paraît que ». 田中（たなか）さん、結婚（けっこん）するんだって. || Version orale de そうだ.
+642 || Nom + と関係（かんけい）がある || « Avoir un lien avec ». この事件（じけん）と関係がある人. Nég. : 関係ない = « ça n'a rien à voir ». || 関係ない peut sonner sec envers quelqu'un.
+236 || Nom + に関（かん）して／に関する || « Au sujet de » : plus formel que について. 環境（かんきょう）に関する問題. || Devant un nom : に関する.
+237 || Nom + に対（たい）して || « Envers, face à » (先生に対して失礼（しつれい）だ), ou contraste « tandis que » (兄は背が高いのに対して、弟は低い). || Pour le sujet d'un discours, utiliser について.

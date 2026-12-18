@@ -1,0 +1,90 @@
+# Fiches de grammaire N3 (2/4)
+234 || Forme neutre + くらい／ぐらい (degré) || « Au point que, tellement que » : donne une idée du degré par un exemple. 立（た）てないくらい疲（つか）れた. || Moins dramatique que ほど.
+469 || A は B くらいだ || « Il n'y a que B qui… » : B est à peu près le seul cas. そんなことを言（い）うのは君（きみ）くらいだ. || Souvent un peu critique ou admiratif.
+761 || さ (interjection) || En début de phrase pour lancer : さあ、行（い）こう！ さあ… seul = « qui sait… » (hésitation). || さあ allongé, avec une intonation descendante, = « je n'en sais rien ».
+665 || さ (tic de langage) || Remplit les pauses entre les morceaux de phrase, comme « genre, tu vois » : 昨日（きのう）さ、駅（えき）でさ… || Très familier, à éviter en contexte formel ou en rédaction.
+760 || Phrase + さ || Fin de phrase familière, détachée : « bah, c'est comme ça ». 何とかなるさ. Surtout masculin. || Pas après だ : on dit 平気（へいき）さ, pas 平気ださ.
+449 || それぞれ || « Chacun, respectivement ». 人にはそれぞれ考（かんが）え方（かた）がある. それぞれの国（くに）. || Peut être nom (それぞれの) ou adverbe (それぞれ違う).
+235 || Verbe-た／Nom の + まま || « Tel quel, en laissant… ». 電気（でんき）をつけたまま寝（ね）た. 靴（くつ）のまま入（はい）らないで. || Avec ない : 帰（かえ）らないまま = « sans jamais rentrer ».
+454 || そこで || « C'est pourquoi, alors (on a agi) » : réaction concrète à une situation. 道（みち）が分からなかった。そこで、交番（こうばん）で聞いた. || Suivi d'une action volontaire, pas d'un simple résultat.
+249 || Verbe-る + しかない || « Il n'y a plus qu'à » : seule option. 待（ま）つしかない. || Différent de しか + négatif sur un nom (« seulement »).
+239 || Verbe-て + も構（かま）わない || « Ça ne me dérange pas que » : permission. ここに座（すわ）っても構いませんか. || Plus poli que てもいい.
+456 || Verbe-ても + Verbe-なくても || « Que tu le fasses ou non ». 来ても来なくても、連絡（れんらく）してください. || Toujours le même verbe, d'abord positif puis négatif.
+1081 || Verbe-る + んじゃない || Interdiction sèche : « ne fais pas ça ! ». 触（さわ）るんじゃない！ Utilisé par les parents. || En question, んじゃない？ signifie au contraire « n'est-ce pas ? / je crois que ».
+253 || Forme neutre + わけがない || « Il est impossible que » : conviction forte. 彼（かれ）が嘘（うそ）をつくわけがない. || Plus fort que はずがない, souvent émotionnel.
+251 || Forme neutre + としたら／とすれば／とすると || « À supposer que » : hypothèse. 宝（たから）くじが当（あ）たったとしたら、何（なに）をしますか. || La suite est une réflexion, pas un ordre direct.
+265 || Nom + として || « En tant que ». 留学生（りゅうがくせい）として日本に来た. としては = « pour un… » ; としても = « même en tant que ». || Ne pas confondre avec にしては (« pour quelqu'un qui… »).
+273 || Forme neutre + にしては || « Pour un… (c'est étonnant) ». 初（はじ）めてにしては上手（じょうず）だ. || Exprime une surprise : la réalité dépasse ou déçoit l'attente.
+262 || Forme neutre + にしても || « Même si, quand bien même ». 忙（いそが）しいにしても、電話（でんわ）くらいできるでしょう. || Souvent avec un léger reproche.
+455 || Forme neutre + というのは事実（じじつ）だ || « C'est un fait que ». 彼が来なかったというのは事実だ. Souvent suivi de が pour nuancer. || Style écrit et argumentatif.
+244 || Nom + から言（い）うと || « Du point de vue de ». 経験（けいけん）から言うと、無理（むり）だ. || Proche de から見（み）ると.
+247 || Nom + にとって || « Pour (quelqu'un) » : point de vue d'une personne. 私にとって家族（かぞく）が一番（いちばん）大切（たいせつ）だ. || Pas « pour » de but (ために) ni de destination (へ).
+259 || Forme neutre + ことから || « Du fait que, comme (on l'observe) » : origine d'un nom ou d'une déduction. 形（かたち）が似（に）ていることから、この名前（なまえ）がついた. || Écrit, fréquent pour expliquer l'origine d'un nom.
+250 || A というより B || « Plutôt B que A » : rectifier une formulation. 涼（すず）しいというより寒い. || La seconde partie est la plus juste.
+463 || Nom + はもちろん || « Sans parler de, bien sûr… et aussi ». 英語（えいご）はもちろん、中国語（ちゅうごくご）も話せる. || Le premier élément est évident, le second impressionne.
+263 || Nom + をはじめ（として） || « À commencer par » : premier exemple d'une liste. 社長（しゃちょう）をはじめ、社員（しゃいん）全員（ぜんいん）が来た. || Le premier élément est le plus représentatif.
+277 || Verbe-て + 初（はじ）めて || « Ce n'est qu'après… que » : prise de conscience. 病気（びょうき）になって初めて健康（けんこう）の大切さが分かった. || La seconde partie est souvent 分かる, 気づく.
+248 || Nom + さえ || « Même » (cas extrême). 子供（こども）でさえ知（し）っている. || Avec un sujet, on dit でさえ ; avec un objet, さえ remplace を.
+264 || さえ～ば || « Il suffit que, pourvu que ». お金（かね）さえあれば何（なん）でもできる. 薬（くすり）を飲みさえすれば治（なお）る. || Avec un verbe : radical + さえすれば.
+487 || Verbe-た + ものだ || Habitude passée racontée avec nostalgie : « je faisais souvent… ». 子供の頃（ころ）、よくこの川（かわ）で泳（およ）いだものだ. || Souvent avec よく.
+458 || さて || « Bon, bien » : passer à l'étape suivante ou réfléchir. さて、次（つぎ）の問題（もんだい）です. || Plus calme que では.
+459 || むしろ || « Plutôt, au contraire » : l'inverse de ce qu'on croit est plus juste. 休（やす）むより、むしろ働（はたら）きたい. || Souvent avec より.
+252 || つまり || « Bref, autrement dit ». つまり、君は来ないんだね. || Résume ou reformule, ne contredit pas.
+490 || すなわち || « C'est-à-dire » : version écrite de つまり. 日本の首都（しゅと）、すなわち東京. || Très formel.
+464 || かえって || « Au contraire, plutôt » : le résultat est l'inverse de l'intention. 薬を飲んだら、かえって悪（わる）くなった. || Différent de むしろ : かえって = effet inattendu.
+260 || まるで～ようだ／みたいだ || « Comme si » : comparaison imagée. まるで夢（ゆめ）のようだ. || まるで renforce ; sans lui la phrase reste correcte.
+254 || Forme neutre + ような気（き）がする || « J'ai l'impression que » : intuition vague. 誰（だれ）かに見（み）られているような気がする. || Plus incertain que と思う.
+460 || とても + potentiel négatif || « Absolument impossible ». こんな量（りょう）はとても食べられない. || とても avec un positif = « très » : c'est la négation qui change tout.
+256 || 別（べつ）に～ない || « Pas spécialement ». 別に怒（おこ）っていない. 別に… seul = « pas vraiment ». || Seul, 別に peut sonner froid ou boudeur.
+255 || Forme neutre + ばかりでなく || « Non seulement… mais aussi », écrit. 子供ばかりでなく大人（おとな）も楽しめる. || Souvent suivi de も ou まで.
+474 || A ではなくて B || « Pas A mais B ». 紅茶（こうちゃ）じゃなくて、コーヒーです. || じゃなくて à l'oral, ではなく à l'écrit.
+481 || A だけでなく B も || « Non seulement A, mais aussi B ». 日本語だけでなく、韓国語（かんこくご）も勉強している. || だけじゃなくて à l'oral.
+489 || だけしか + négatif || « Rien que, seulement » : insiste davantage que しか. 千円（せんえん）だけしかない. || Toujours avec un verbe négatif.
+647 || Nom + は言（い）うまでもない || « Il va sans dire que ». 健康が大切なのは言うまでもない. || Formel ; fréquent dans les essais.
+268 || 決（けっ）して + négatif || « Jamais, en aucun cas » : promesse ou interdiction forte. このことは決して忘（わす）れない. || Toujours avec une négation.
+266 || Verbe-る + わけにはいかない || « Je ne peux pas me permettre de » (raison morale ou sociale). 約束（やくそく）したから、行かないわけにはいかない. || Verbe-ない + わけにはいかない = « je suis obligé de ».
+279 || Verbe volitif + としない || « Refuser de, ne pas vouloir » (sujet autre que soi). 子供が野菜（やさい）を食べようとしない. || Pas pour soi-même.
+284 || もしかしたら／もしかすると || « Peut-être ». もしかしたら雨が降るかもしれない. Souvent avec かもしれない. || Exprime une faible probabilité.
+276 || たとえ～ても || « Même si » (hypothèse forte). たとえ反対（はんたい）されても、やる. || たとえ annonce la forme ても qui suit.
+270 || Adj／Verbe-た + ことに || « À ma grande… » : émotion avant le fait. 残念（ざんねん）なことに、試合（しあい）に負（ま）けた. 驚（おどろ）いたことに… || Écrit, plutôt littéraire.
+245 || Interrogatif + ことか || « Combien… ! » : exclamation émotionnelle. どんなに心配したことか. || Ce n'est pas une question.
+649 || なぜ／どうして～かというと || « Si tu demandes pourquoi, c'est que… ». なぜ遅（おく）れたかというと、電車が止まったからだ. || Se termine par からだ.
+755 || どちらかというと || « Plutôt, si je devais choisir ». どちらかというと、夏が好きだ. || Nuance la réponse.
+651 || Nom + で言（い）うと || « Si on le dit en…, en termes de ». 日本円で言うと、千円ぐらいだ. || Souvent pour convertir ou comparer.
+654 || Quantité + ずつ || « Chacun, à la fois, petit à petit ». 一人（ひとり）二つずつ取（と）ってください. 少しずつ上手になる. || Toujours après un nombre ou une quantité.
+759 || ずっと + comparatif || « De loin, bien plus ». こちらの方がずっといい. || ずっと seul = « tout le temps, depuis longtemps ».
+243 || Nom + だらけ || « Couvert de, plein de » (négatif). 泥（どろ）だらけ, 間違（まちが）いだらけ. || Toujours négatif : on ne dit pas 花だらけ pour un beau jardin.
+466 || もっとも || « Cela dit, toutefois » : ajoute une réserve. 明日は休み。もっとも、仕事がなければの話だが. || もっとも + adj = « le plus » (最も), autre sens.
+465 || 再（ふたた）び || « De nouveau » : version écrite de また. 再び会（あ）えて嬉（うれ）しい. || Très écrit.
+462 || Adj + 味（み） || Transforme un adjectif en nom de qualité « -eur, -ité » : 甘（あま）み, 面白み, 新鮮味（しんせんみ）. || Moins courant que さ ; souvent pour une qualité perçue.
+624 || A と同（おな）じくらい B || « Aussi… que ». 兄と同じくらい背が高い. || Plus égal que ほど.
+494 || と同じで／と違（ちが）って || « Comme… / contrairement à… ». 兄と違って、弟は静（しず）かだ. || Utile pour comparer en 作文.
+658 || Nom + と並（なら）んで || « Au même rang que ». 京都は奈良（なら）と並んで古（ふる）い町（まち）だ. || Écrit.
+286 || Forme neutre + に違（ちが）いない || « Sans aucun doute ». 彼は犯人（はんにん）に違いない. || Plus fort que だろう, plus écrit que きっと.
+461 || Nom + 当（あ）たり || « Par… » : 一人当たり千円, 一日当たり. || Lecture あたり.
+640 || Nom + に当（あ）たる || « Correspondre à, tomber sur ». 今年の誕生日（たんじょうび）は日曜日に当たる. || Aussi « être touché » (光（ひかり）が当たる).
+472 || Nom／Verbe-る + に限（かぎ）る || « Rien de mieux que » : 疲れた時は寝るに限る. Ou « réservé à » : 女性に限る. || Deux sens très différents : vérifier le contexte.
+278 || Forme neutre + とは限（かぎ）らない || « Pas forcément ». 高（たか）いものがいいとは限らない. || Souvent avec 必ずしも.
+271 || 滅多（めった）に + négatif || « Rarement ». 滅多に怒らない. || Toujours négatif.
+302 || Nom の／Forme neutre + 割（わり）に || « Pour… (c'est plutôt…) » : décalage par rapport à l'attente. 値段の割においしい. || Proche de にしては mais plus libre.
+267 || Verbe volitif + とする || « Essayer de » ou « être sur le point de ». 出かけようとした時、電話が鳴った. || Le sens « essayer » : souvent avec 一生懸命（いっしょうけんめい）.
+482 || Verbe volitif + としたが || « J'ai essayé de…, mais » ou « j'allais…, quand ». ドアを開けようとしたが、開かなかった. || Signale un échec.
+758 || 言（い）うまでもなく || « Évidemment, inutile de dire ». 言うまでもなく、安全（あんぜん）が第一だ. || Adverbe de 言うまでもない.
+275 || Radical + そうもない／そうにない || « Ça ne semble pas près de ». 雨はやみそうもない. || C'est l'apparence (そう) qui est niée.
+310 || Verbe-ない + ことはない || « Ce n'est pas que je ne peux pas » : double négation prudente. 行けないことはないが、大変だ. || Souvent suivi de が ou けど.
+296 || なんか／なんて || « Des choses comme » (relativise) ou mépris/surprise : 私なんか無理（むり）だ ; 嘘（うそ）なんてつかない. || Ton familier et émotif.
+623 || また + Nom も || « Et aussi, de plus » pour ajouter un argument. 彼は医者（いしゃ）であり、また作家（さっか）でもある. || Style écrit.
+290 || Nom の／Verbe + ついでに || « Profiter de… pour ». 買い物のついでに、郵便局（ゆうびんきょく）に寄（よ）った. || L'action principale vient en premier.
+291 || Nom／Verbe-る + とともに || « Avec, en même temps que, à mesure que ». 時代（じだい）とともに言葉（ことば）は変（か）わる. || Écrit.
+298 || Verbe-る／Nom + につれて || « Au fur et à mesure que ». 年をとるにつれて、体力（たいりょく）が落（お）ちる. || Les deux parties sont des changements progressifs.
+473 || 直（ただ）ちに || « Immédiatement » : écrit ou officiel. 直ちに避難（ひなん）してください. || Plus urgent que すぐに.
+313 || Verbe-た + 途端（とたん）に || « Juste au moment où » : surprise immédiate. 立ち上がった途端に、めまいがした. || La suite n'est pas une action volontaire.
+478 || Durée／Quantité + おきに || « Tous les… / à intervalles ». 一日おきに = un jour sur deux. 5分おきにバスが来る. || 一日おき ≠ 毎日 : attention au sens.
+301 || Nom の／Verbe-る + たびに || « Chaque fois que ». この歌を聞くたびに、故郷（こきょう）を思い出す. || Plus marqué que いつも.
+477 || あるいは || « Ou bien, ou peut-être » : version écrite de または／かもしれない. 電話あるいはメールで連絡してください. || Formel.
+285 || ながらも || « Bien que » : opposition. 狭（せま）いながらも楽しい我が家（わがや）. || Le sens « en même temps » appartient à ながら simple.
+287 || Nom + において／における || « Dans, à » (lieu, domaine) très formel. 会議は東京において行われる. || Version écrite de で.
+660 || 第一（だいいち） || « Premièrement, avant tout ». 第一、時間がない. || Utilisé pour la raison principale.
+480 || ますます || « De plus en plus ». ますます寒くなる. || Évolution qui s'accentue.
+280 || Verbe-る + 一方（いっぽう）だ || « Ne cesse de (empirer) ». 人口（じんこう）は減（へ）る一方だ. || Souvent négatif.
+292 || Forme neutre + 一方（いっぽう）で || « D'un côté…, de l'autre » : contraste ou deux faces d'une même chose. 便利（べんり）な一方で、危険（きけん）もある. || Écrit.

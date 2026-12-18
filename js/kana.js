@@ -1,9 +1,9 @@
 // 仮名 : hiragana et katakana pour ceux qui partent de zéro. Tableaux à écouter + entraînement à la lecture.
-import { h, shuffle, jr, toast, toHira } from './util.js?v=20261218124958';
-import * as S from './srs.js?v=20261218124958';
-import { speak, speakBtn } from './voice.js?v=20261218124958';
-import { play } from './sfx.js?v=20261218124958';
-import { burst, celebrate, verdict } from './celebrate.js?v=20261218124958';
+import { h, shuffle, jr, toast, toHira } from './util.js?v=20261218145242';
+import * as S from './srs.js?v=20261218145242';
+import { speak, speakBtn } from './voice.js?v=20261218145242';
+import { play } from './sfx.js?v=20261218145242';
+import { burst, celebrate, verdict } from './celebrate.js?v=20261218145242';
 
 // Gojūon : [romaji des 5 colonnes a i u e o], null = case vide
 const BASE = [

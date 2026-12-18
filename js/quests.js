@@ -1,10 +1,10 @@
 // 任務 Quêtes du jour, 花びら (pétales), お守り (protège la série) et 実績 (succès).
 // Tout est rangé dans la progression du compte avec des compteurs qui ne font que monter,
 // pour que la synchro entre appareils garde toujours le plus grand (aucune perte, aucun doublon).
-import { h, toast, dayKey, today, DAY, reducedMotion } from './util.js?v=20261218124958';
-import * as S from './srs.js?v=20261218124958';
-import { play as sfx } from './sfx.js?v=20261218124958';
-import { celebrate } from './celebrate.js?v=20261218124958';
+import { h, toast, dayKey, today, DAY, reducedMotion } from './util.js?v=20261218145242';
+import * as S from './srs.js?v=20261218145242';
+import { play as sfx } from './sfx.js?v=20261218145242';
+import { celebrate } from './celebrate.js?v=20261218145242';
 
 // --- Quêtes -----------------------------------------------------------------------------------------
 const dailyTarget = () => { const n = Number(S.getSettings().revPerDay); return [10, 20, 30, 40, 50, 60].includes(n) ? n : 10; };
@@ -228,8 +228,8 @@ export function expressButton() {
 
 // --- Séance express ----------------------------------------------------------------------------------
 export async function expressPage(main) {
-  const R = await import('./review.js?v=20261218124958');
-  const D = await import('./data.js?v=20261218124958');
+  const R = await import('./review.js?v=20261218145242');
+  const D = await import('./data.js?v=20261218145242');
   const { queue } = await R.buildSrsQueue({ extra: 4 });
   const end = [h('a.btn.primary', { href: '#/jeux/katsuyou' }, 'Encore 90 s : 活用道場'), h('a.btn', { href: '#/' }, 'Accueil')];
   if (queue.length) return R.runSession(main, { mode: 'srs', queue: queue.slice(0, 8), title: '5 minutes', extraActions: end });
