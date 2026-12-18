@@ -3,12 +3,12 @@
 //  · 応答 Réponse : une réplique est lue, choisis la bonne réaction (即時応答 du JLPT) ;
 //  · 書取 Dictée : un mot est lu, écris-le ;
 //  · 影 Shadowing : écoute, puis répète au micro : la reconnaissance vocale compare ta phrase.
-import { play as sfx } from '../sfx.js?v=20261218145242';
-import { burst } from '../celebrate.js?v=20261218145242';
-import { h, ruby, shuffle, sample, pick, toast, plain, kana, toHira, answerRegex, normJa, kanaKeyboardToggle } from '../util.js?v=20261218145242';
-import * as D from '../data.js?v=20261218145242';
-import * as S from '../srs.js?v=20261218145242';
-import { speak, stop as stopVoice, supported as voiceOK } from '../voice.js?v=20261218145242';
+import { play as sfx } from '../sfx.js?v=20261218152243';
+import { burst } from '../celebrate.js?v=20261218152243';
+import { h, ruby, shuffle, sample, pick, toast, plain, kana, toHira, answerRegex, normJa, kanaKeyboardToggle } from '../util.js?v=20261218152243';
+import * as D from '../data.js?v=20261218152243';
+import * as S from '../srs.js?v=20261218152243';
+import { speak, stop as stopVoice, supported as voiceOK } from '../voice.js?v=20261218152243';
 
 const LIVES = 3;
 const Rec = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;

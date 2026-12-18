@@ -2,7 +2,7 @@
 // Une carte ratée revient dans la même séance puis le lendemain ; une carte réussie
 // revient de plus en plus tard (1 j, 6 j, puis intervalle × facilité).
 
-import { store, today, dayKey, DAY } from './util.js?v=20261218145242';
+import { store, today, dayKey, DAY } from './util.js?v=20261218152243';
 
 const K_CARDS = 'sakura.cards.v1';
 const K_SETTINGS = 'sakura.settings.v1';
@@ -189,6 +189,8 @@ export function reviewedOn(k) {
 }
 /** Le jour a-t-il déjà vu cet élément révisé ? */
 export const reviewedToday = key => !!stats.days[dayKey()]?.rv?.[key];
+/** Clés des éléments révisés un jour donné (pour compter séparément révisions de base et keigo) */
+export const reviewedKeysOn = k => Object.keys(stats.days[k]?.rv || {});
 
 /** Les 7 derniers jours pour le petit historique de l'accueil */
 export function lastDays(n = 7) {
@@ -285,6 +287,9 @@ export function mergeData(A, B) {
     quests: maxMerge(xa.quests, xb.quests), petals: maxMerge(xa.petals, xb.petals), omamori: maxMerge(xa.omamori, xb.omamori),
     badges: maxMerge(xa.badges, xb.badges), counters: maxMerge(xa.counters, xb.counters), flags: maxMerge(xa.flags, xb.flags),
     conj: maxMerge(xa.conj, xb.conj), mock: maxMerge(xa.mock, xb.mock), keigoScenes: maxMerge(xa.keigoScenes, xb.keigoScenes),
+    // Palais de la semaine, おみくじ, aptitudes (rangs atteints), blocus, trésors : eux aussi ne font que monter
+    palace: maxMerge(xa.palace, xb.palace), omikuji: maxMerge(xa.omikuji, xb.omikuji), stats5: maxMerge(xa.stats5, xb.stats5),
+    blocus: maxMerge(xa.blocus, xb.blocus), treasures: maxMerge(xa.treasures, xb.treasures),
     lessonsSeen: maxMerge(xa.lessonsSeen, xb.lessonsSeen),
     links: maxMerge(aNewer ? xa.links : xb.links, aNewer ? xb.links : xa.links),
     // xp et rang : le plus haut ; raw (XP brute du moment, qui baisse avec le temps) : la valeur la plus récente

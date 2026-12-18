@@ -1,14 +1,14 @@
 // Panneau « Aujourd'hui » de la barre latérale : remplit l'espace vide sous le menu avec ce qui
 // fait vraiment progresser : l'objectif de révisions du jour, la série, et un mot du jour
 // (voix, accent tonal, ajout aux révisions en un clic).
-import { h, ruby, kana, toast, jr } from './util.js?v=20261218145242';
-import * as D from './data.js?v=20261218145242';
-import * as S from './srs.js?v=20261218145242';
-import { countDue, dayInfo } from './review.js?v=20261218145242';
-import { streakBadge } from './aura.js?v=20261218145242';
-import { speakBtn } from './voice.js?v=20261218145242';
-import { pitchSVG } from './pitch.js?v=20261218145242';
-import { play } from './sfx.js?v=20261218145242';
+import { h, ruby, kana, toast, jr } from './util.js?v=20261218152243';
+import * as D from './data.js?v=20261218152243';
+import * as S from './srs.js?v=20261218152243';
+import { countDue, dayInfo, trackSummary, defaultTrack, trackHref } from './review.js?v=20261218152243';
+import { streakBadge } from './aura.js?v=20261218152243';
+import { speakBtn } from './voice.js?v=20261218152243';
+import { pitchSVG } from './pitch.js?v=20261218152243';
+import { play } from './sfx.js?v=20261218152243';
 
 const dayKey = () => new Date().toISOString().slice(0, 10);
 const hash = str => [...str].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381);
@@ -28,7 +28,8 @@ export async function wordOfDay() {
 }
 
 export async function dailyPanel({ compact = false } = {}) {
-  const [due, v] = await Promise.all([countDue(), wordOfDay()]);
+  const otherTrack = defaultTrack() === 'keigo' ? 'base' : 'keigo';
+  const [due, v, other] = await Promise.all([countDue(), wordOfDay(), trackSummary(otherTrack).catch(() => null)]);
   // Objectif du jour (réglages) : faites / prévues aujourd'hui
   const w = dayInfo();
   const done = w.doneToday, total = done + due;
@@ -40,7 +41,10 @@ export async function dailyPanel({ compact = false } = {}) {
     h('div.daily-goal-text',
       h('strong', due ? `${due} à réviser` : total ? 'Objectif du jour atteint' : 'Rien en attente'),
       h('span', `${done} faite${done > 1 ? 's' : ''} aujourd’hui · série `, streakBadge(streak), ' j'),
-      due ? h('a.daily-cta', { href: '#/revision' }, 'Réviser maintenant') : null));
+      due ? h('a.daily-cta', { href: '#/revision' }, 'Réviser maintenant') : null,
+      // L'autre file (keigo en mode complet) : à part, avec son propre compteur
+      other?.started ? h('a.daily-other', { href: trackHref(otherTrack) }, h('b', { lang: 'ja' }, otherTrack === 'keigo' ? '敬' : '復'),
+        otherTrack === 'keigo' ? ` Keigo : ${other.due ? `${other.due} à réviser` : 'à jour ✓'}` : ` Base : ${other.due ? `${other.due} à réviser` : 'à jour ✓'}`) : null));
 
   let word = null;
   if (v) {
@@ -75,7 +79,7 @@ export function mountDaily() {
 }
 
 // --- Colonne de droite, sous « En ligne » : point de grammaire du jour ------------
-import { sentenceHTML, sentenceText, sentenceLine } from './review.js?v=20261218145242';
+import { sentenceHTML, sentenceText, sentenceLine } from './review.js?v=20261218152243';
 
 export async function grammarOfDay() {
   const levels = S.getSettings().studyFocus === 'keigo' ? ['keigo'] : S.getSettings().grammarLevels?.length ? S.getSettings().grammarLevels : ['N5'];

@@ -1,16 +1,16 @@
 // Pages sociales : profil, communauté, connexion / inscription, rang N5 → N1.
-import { h, $, toast, jr, ruby, reducedMotion } from './util.js?v=20261218145242';
-import * as D from './data.js?v=20261218145242';
-import * as S from './srs.js?v=20261218145242';
-import { wallpaperSVG } from './wallpaper.js?v=20261218145242';
-import * as C from './cloud.js?v=20261218145242';
-import { play } from './sfx.js?v=20261218145242';
-import { computeRank, rankLabel, rankTitle, RANK_NAMES, THRESHOLD, pct as toPct, playerLevel, publicScores, myXp } from './level.js?v=20261218145242';
-import { streakFor, withAura, streakBadge, auraTier, AURAS, nextAura, flame, weekStrip } from './aura.js?v=20261218145242';
+import { h, $, toast, jr, ruby, reducedMotion } from './util.js?v=20261218152243';
+import * as D from './data.js?v=20261218152243';
+import * as S from './srs.js?v=20261218152243';
+import { wallpaperSVG } from './wallpaper.js?v=20261218152243';
+import * as C from './cloud.js?v=20261218152243';
+import { play } from './sfx.js?v=20261218152243';
+import { computeRank, rankLabel, rankTitle, RANK_NAMES, THRESHOLD, pct as toPct, playerLevel, publicScores, myXp } from './level.js?v=20261218152243';
+import { streakFor, withAura, streakBadge, auraTier, AURAS, nextAura, flame, weekStrip } from './aura.js?v=20261218152243';
 // Pour moi, l'XP vient toujours de ma progression locale (la plus à jour) : même Lv partout
 const xpFor = p => (p?.id && p.id === C.currentUser()?.id ? (myXp() ?? p.xp) : p?.xp);
-import { GAMES } from './gamelist.js?v=20261218145242';
-import * as L from './links.js?v=20261218145242';
+import { GAMES } from './gamelist.js?v=20261218152243';
+import * as L from './links.js?v=20261218152243';
 
 const fmtDate = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 const initials = name => (name || '?').slice(0, 2).toUpperCase();
@@ -212,8 +212,9 @@ export async function profilePage(main, id) {
     const reactBox = h('section.glass.react-box');
     const linksBox = me ? linksSection(isMe ? null : p) : null;
     const badges = isMe ? h('div.badges-slot') : null;
-    if (badges) import('./quests.js?v=20261218145242').then(m => badges.replaceWith(m.badgesSection())).catch(() => {});
-    main.replaceChildren(...[header, stats, isMe ? streakCard() : null, badges, scoresSection(isMe ? publicScores() : p.scores, { mine: isMe }), linksBox, reactBox].filter(Boolean));
+    if (badges) import('./quests.js?v=20261218152243').then(m => badges.replaceWith(m.badgesSection())).catch(() => {});
+    const aptitudes = isMe ? engageSlot() : publicStatsSlot(p.scores);
+    main.replaceChildren(...[header, stats, isMe ? streakCard() : null, aptitudes, badges, scoresSection(isMe ? publicScores() : p.scores, { mine: isMe }), linksBox, reactBox].filter(Boolean));
 
     if (isMe) {
       const list = await C.reactionsFor(p.id).catch(() => []);
@@ -238,6 +239,22 @@ export async function profilePage(main, id) {
           h('span.stamp-count', counts[k] || 0)))));
     }
   }
+}
+
+/** Mes 5 aptitudes (radar) et mon calendrier d'activité, chargés à part (le profil s'affiche sans attendre) */
+function engageSlot() {
+  const slot = h('div.engage-slot');
+  Promise.all([import('./stats5.js?v=20261218152243'), import('./engage.js?v=20261218152243')]).then(async ([St, E]) => {
+    const card = await St.statsCard();
+    if (slot.isConnected || slot.parentNode) slot.replaceChildren(card, E.activityHeatmap());
+  }).catch(() => {});
+  return slot;
+}
+/** Aptitudes d'un autre élève (rangs publiés avec ses scores) */
+function publicStatsSlot(scores) {
+  const slot = h('div.engage-slot');
+  import('./stats5.js?v=20261218152243').then(St => { const el = St.publicStats(scores?.stats5); if (el) slot.replaceChildren(el); }).catch(() => {});
+  return slot;
 }
 
 /** Grande carte de série (mon profil) : flamme, palier d'aura et semaine 月→日 */
@@ -273,7 +290,8 @@ async function localProfile(main) {
     h('section.profile-stats',
       h('div.glass.rank-card', rankBlock(r), levelBar(r.xp)),
       h('div.stat-chips', chip(r.xp, 'XP'), streakChip(r.streak), chip(r.learned, 'cartes apprises'))),
-    (() => { const slot = h('div.badges-slot'); import('./quests.js?v=20261218145242').then(m => slot.replaceWith(m.badgesSection())).catch(() => {}); return slot; })(),
+    engageSlot(),
+    (() => { const slot = h('div.badges-slot'); import('./quests.js?v=20261218152243').then(m => slot.replaceWith(m.badgesSection())).catch(() => {}); return slot; })(),
     scoresSection(publicScores(), { mine: true }),
     h('section.glass.react-box',
       C.enabled
@@ -352,6 +370,8 @@ export async function communityPage(main) {
     search, grid].filter(Boolean));
   try { await load(); }
   catch (err) { return offlineCard(main, 'Impossible de charger la communauté', err, '#/communaute', head); }
+  // Ligue de la semaine : classement par points gagnés depuis lundi (remise à zéro chaque lundi)
+  import('./engage.js?v=20261218152243').then(E => E.leagueSection()).then(sec => { if (sec && search.isConnected) search.before(sec); }).catch(() => {});
   // Mises à jour en direct tant qu'on reste sur la page
   let pt; const offOnline = C.onOnline(() => { clearTimeout(pt); pt = setTimeout(() => { if (grid.isConnected) paint(); }, 250); });
   const refresh = setInterval(() => { if (!grid.isConnected) return; if (document.visibilityState === 'visible') load().catch(() => {}); }, 45000);

@@ -1,16 +1,16 @@
 // Leçons guidées : grammaire seule, vocabulaire seul, ou les deux mélangés.
 // Une leçon se parcourt carte par carte (voix, accent, exemples), puis se termine par
 // un quiz, l'ajout aux révisions et un exercice de thème.
-import { h, ruby, kana, toast, store, shuffle, jr } from './util.js?v=20261218145242';
-import * as D from './data.js?v=20261218145242';
-import * as S from './srs.js?v=20261218145242';
-import { runSession, practiceItems, vocabPractice, typedCloze, typedVocab, wordAudio, gramAudio, sentenceHTML, sentenceText, vocabExamplesEl, sentenceLine } from './review.js?v=20261218145242';
-import { speakBtn, speak } from './voice.js?v=20261218145242';
-import { itemScore, isMastered, LESSON_CREDIT } from './level.js?v=20261218145242';
-import { play } from './sfx.js?v=20261218145242';
-import { strokeOrder } from './strokes.js?v=20261218145242';
-import { celebrate, verdict } from './celebrate.js?v=20261218145242';
-import { loadNotes, noteBox } from './notes.js?v=20261218145242';
+import { h, ruby, kana, toast, store, shuffle, jr } from './util.js?v=20261218152243';
+import * as D from './data.js?v=20261218152243';
+import * as S from './srs.js?v=20261218152243';
+import { runSession, practiceItems, vocabPractice, typedCloze, typedVocab, wordAudio, gramAudio, sentenceHTML, sentenceText, vocabExamplesEl, sentenceLine, trackSummary, trackHref } from './review.js?v=20261218152243';
+import { speakBtn, speak } from './voice.js?v=20261218152243';
+import { itemScore, isMastered, LESSON_CREDIT } from './level.js?v=20261218152243';
+import { play } from './sfx.js?v=20261218152243';
+import { strokeOrder } from './strokes.js?v=20261218152243';
+import { celebrate, verdict } from './celebrate.js?v=20261218152243';
+import { loadNotes, noteBox } from './notes.js?v=20261218152243';
 
 const KINDS = {
   g: { label: 'Grammaire', jp: '文法', desc: 'Les points de grammaire d’une leçon, avec leurs exemples.' },
@@ -159,7 +159,7 @@ const lessonsHead = () => h('header.page-head', h('h1', h('span.jp-head', { lang
 export async function lessonsHub(main, lv) {
   lv = lv || (S.getSettings().studyFocus === 'keigo' ? 'keigo' : 'N5');
   if (lv === 'nombres') {
-    const { numbersHub } = await import('./numbers.js?v=20261218145242');
+    const { numbersHub } = await import('./numbers.js?v=20261218152243');
     main.replaceChildren(lessonsHead(), tabsFor('nombres'), numbersHub());
     return;
   }
@@ -216,10 +216,18 @@ export async function lessonsHub(main, lv) {
     if (animate) { grid.classList.remove('regrid'); void grid.offsetWidth; grid.classList.add('regrid'); }
   };
   render();
-  const banner = lv === 'keigo' ? (await import('./keigo.js?v=20261218145242')).keigoBanner() : null;
-  const scenes = lv === 'keigo' ? await import('./scenes.js?v=20261218145242').then(m => m.scenesSection()).catch(() => null) : null;
+  const banner = lv === 'keigo' ? (await import('./keigo.js?v=20261218152243')).keigoBanner() : null;
+  const scenes = lv === 'keigo' ? await import('./scenes.js?v=20261218152243').then(m => m.scenesSection()).catch(() => null) : null;
   const focus = lv === 'keigo' ? focusToggle(() => lessonsHub(main, lv)) : null;
-  main.replaceChildren(lessonsHead(), tabsFor(lv), ...[focus, banner, scenes].filter(Boolean),
+  // Révisions keigo : leur propre file, lancée d'ici quand on veut se mettre au keigo
+  const krev = lv === 'keigo' ? await trackSummary('keigo').then(sum => h('a.track-strip.keigo.big', { href: trackHref('keigo'), class: `track-strip keigo big${sum.due ? '' : ' done'}` },
+    h('span.ts-k', { lang: 'ja', 'aria-hidden': 'true' }, '敬'),
+    h('span.ts-txt',
+      h('strong', 'Révisions keigo'),
+      h('small', sum.due ? `${sum.due} carte${sum.due > 1 ? 's' : ''} de keigo à réviser · séparées des révisions de base` : sum.started ? `À jour ✓ · ${sum.done} faite${sum.done > 1 ? 's' : ''} aujourd’hui` : 'Valide une leçon de keigo ci-dessous pour lancer ta file de révision keigo'),
+      h('span.ts-bar', h('i', { style: { width: `${Math.min(100, Math.round(sum.done / Math.max(1, sum.target) * 100))}%` } }))),
+    h('span.ts-go', sum.due ? '▶' : '✓'))).catch(() => null) : null;
+  main.replaceChildren(lessonsHead(), tabsFor(lv), ...[focus, krev, banner, scenes].filter(Boolean),
     lv === 'keigo' ? h('h2.sc-lessons-title', 'Leçons de keigo') : null,
     h('div.lesson-controls', seg, countSeg), desc, grid);
 }

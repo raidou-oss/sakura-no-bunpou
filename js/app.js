@@ -1,32 +1,32 @@
 // 桜の文法 — routeur et pages principales.
-import { h, $, $$, ruby, blossom, toast, reducedMotion, shuffle, store, stack, jr } from './util.js?v=20261218145242';
-import * as D from './data.js?v=20261218145242';
-import * as S from './srs.js?v=20261218145242';
-import { buildSrsQueue, dayInfo, DAILY_CHOICES, runSession, countDue, sentenceHTML, practiceItems, wordAudio, gramAudio, sentenceText, vocabExamplesEl, sentenceLine, regSwitch } from './review.js?v=20261218145242';
-import { speakBtn, supported as voiceOK, japaneseVoices, refreshVoice, speak, speakLines, voiceHelp, voiceQuality } from './voice.js?v=20261218145242';
-import { levelMastery, computeRank, rankLabel, rankTitle, RANK_NAMES, lessonProgress, lessonMastery, progressByLevel, isMastered, pct as toPct } from './level.js?v=20261218145242';
-import * as C from './cloud.js?v=20261218145242';
-import { wallpaperSVG, sectionWallpaperSVG, mountWallpaper } from './wallpaper.js?v=20261218145242';
-import { decorateHead } from './dyn.js?v=20261218145242';
-import { keigoGuide, keigoBanner } from './keigo.js?v=20261218145242';
-import { numbersLesson } from './numbers.js?v=20261218145242';
-import { sweep, enter, moveIndicator, bootSweep } from './transition.js?v=20261218145242';
-import { play, setVolume } from './sfx.js?v=20261218145242';
-import { mountDaily, dailyPanel, mountSideExtras } from './daily.js?v=20261218145242';
-import { celebrate, verdict } from './celebrate.js?v=20261218145242';
-import { lessonsHub, lessonPage } from './lessons.js?v=20261218145242';
-import { kanaPage, kanaQuiz } from './kana.js?v=20261218145242';
-import { initGloss } from './gloss.js?v=20261218145242';
-import { loadNotes, noteBox } from './notes.js?v=20261218145242';
-import { initLinks } from './links.js?v=20261218145242';
-import { streakBadge, weekStrip } from './aura.js?v=20261218145242';
-import { initLevelUp } from './levelup.js?v=20261218145242';
-import { confidentsPage } from './confidents.js?v=20261218145242';
-import { initTilt } from './tilt.js?v=20261218145242';
-import { profilePage, communityPage, accountPage, portalPage, rankBlock, navAccount, gauge, mountOnline, passwordBox } from './social.js?v=20261218145242';
+import { h, $, $$, ruby, blossom, toast, reducedMotion, shuffle, store, stack, jr } from './util.js?v=20261218152243';
+import * as D from './data.js?v=20261218152243';
+import * as S from './srs.js?v=20261218152243';
+import { buildSrsQueue, dayInfo, DAILY_CHOICES, KEIGO_CHOICES, runSession, countDue, sentenceHTML, practiceItems, wordAudio, gramAudio, sentenceText, vocabExamplesEl, sentenceLine, regSwitch, defaultTrack, trackSummary, dailyTarget, trackHref } from './review.js?v=20261218152243';
+import { speakBtn, supported as voiceOK, japaneseVoices, refreshVoice, speak, speakLines, voiceHelp, voiceQuality } from './voice.js?v=20261218152243';
+import { levelMastery, computeRank, rankLabel, rankTitle, RANK_NAMES, lessonProgress, lessonMastery, progressByLevel, isMastered, pct as toPct } from './level.js?v=20261218152243';
+import * as C from './cloud.js?v=20261218152243';
+import { wallpaperSVG, sectionWallpaperSVG, mountWallpaper } from './wallpaper.js?v=20261218152243';
+import { decorateHead } from './dyn.js?v=20261218152243';
+import { keigoGuide, keigoBanner } from './keigo.js?v=20261218152243';
+import { numbersLesson } from './numbers.js?v=20261218152243';
+import { sweep, enter, moveIndicator, bootSweep } from './transition.js?v=20261218152243';
+import { play, setVolume } from './sfx.js?v=20261218152243';
+import { mountDaily, dailyPanel, mountSideExtras } from './daily.js?v=20261218152243';
+import { celebrate, verdict } from './celebrate.js?v=20261218152243';
+import { lessonsHub, lessonPage } from './lessons.js?v=20261218152243';
+import { kanaPage, kanaQuiz } from './kana.js?v=20261218152243';
+import { initGloss } from './gloss.js?v=20261218152243';
+import { loadNotes, noteBox } from './notes.js?v=20261218152243';
+import { initLinks } from './links.js?v=20261218152243';
+import { streakBadge, weekStrip } from './aura.js?v=20261218152243';
+import { initLevelUp } from './levelup.js?v=20261218152243';
+import { confidentsPage } from './confidents.js?v=20261218152243';
+import { initTilt } from './tilt.js?v=20261218152243';
+import { profilePage, communityPage, accountPage, portalPage, rankBlock, navAccount, gauge, mountOnline, passwordBox } from './social.js?v=20261218152243';
 
 const main = $('#main');
-import { GAMES } from './gamelist.js?v=20261218145242';
+import { GAMES } from './gamelist.js?v=20261218152243';
 
 const furiFor = lv => {
   const f = S.getSettings().furigana;
@@ -36,21 +36,24 @@ const furiFor = lv => {
 // --- Routeur --------------------------------------------------------------------
 const routes = [
   [/^\/?$/, home],
-  [/^\/revision$/, revision],
+  [/^\/revision(?:\/(keigo|base))?$/, revision],
+  [/^\/palais$/, () => import('./palace.js?v=20261218152243').then(m => m.palacePage(main))],
+  [/^\/palais\/boss$/, () => import('./palace.js?v=20261218152243').then(m => m.bossPage(main))],
+  [/^\/blocus$/, () => import('./blocus.js?v=20261218152243').then(m => m.blocusPage(main))],
   [/^\/entrainement\/(N[1-5]|keigo|kansai|extra)(?:\/(\d+))?$/, practice],
   [/^\/grammaire(?:\/(N[1-5]|keigo|kansai|extra))?$/, grammarList],
   [/^\/keigo$/, () => keigoGuide(main)],
-  [/^\/keigo\/scene\/(\d+)$/, n => import('./scenes.js?v=20261218145242').then(m => m.scenePage(main, Number(n)))],
+  [/^\/keigo\/scene\/(\d+)$/, n => import('./scenes.js?v=20261218152243').then(m => m.scenePage(main, Number(n)))],
   [/^\/nombres$/, (params) => numbersLesson(main, params)],
   [/^\/point\/(\d+)$/, grammarPoint],
   [/^\/vocabulaire(?:\/(N[1-5]))?$/, vocabList],
   [/^\/vocabulaire\/(N[1-5])\/(\d+)$/, vocabUnit],
-  [/^\/jlpt$/, () => import('./jlpt.js?v=20261218145242').then(m => m.jlptPage(main))],
-  [/^\/express$/, () => import('./quests.js?v=20261218145242').then(m => m.expressPage(main))],
+  [/^\/jlpt$/, () => import('./jlpt.js?v=20261218152243').then(m => m.jlptPage(main))],
+  [/^\/express$/, () => import('./quests.js?v=20261218152243').then(m => m.expressPage(main))],
   [/^\/jeux$/, gamesHub],
   [/^\/jeux\/(\w+)$/, game],
   [/^\/reglages$/, settingsPage],
-  [/^\/app$/, () => import('./vitrine.js?v=20261218145242').then(m => m.installPage(main))],
+  [/^\/app$/, () => import('./vitrine.js?v=20261218152243').then(m => m.installPage(main))],
   [/^\/profil(?:\/([0-9a-f-]{36}))?$/, id => profilePage(main, id)],
   [/^\/communaute$/, () => communityPage(main)],
   [/^\/confidents$/, () => confidentsPage(main)],
@@ -81,7 +84,7 @@ async function route(opts) {
       $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === ({ point: 'grammaire', entrainement: 'grammaire', compte: 'profil', lecon: 'lecons', 'kana-quiz': 'kana', app: 'reglages', keigo: 'lecons' }[section] || section)));
       $$('.nav a').forEach(a => a.classList.contains('active') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       try {
-        const kanji = { home: '庭', revision: '復習', entrainement: '練習', grammaire: '文法', point: '文法', vocabulaire: '単語', jeux: '遊び', communaute: '仲間', profil: '自分', compte: '自分', reglages: '設定', app: '導入', lecons: '授業', lecon: '授業', kana: '仮名', 'kana-quiz': '仮名', confidents: '絆', jlpt: '試験' }[section] || '桜';
+        const kanji = { home: '庭', revision: p.endsWith('/keigo') ? '敬語' : '復習', entrainement: '練習', grammaire: '文法', point: '文法', vocabulaire: '単語', jeux: '遊び', communaute: '仲間', profil: '自分', compte: '自分', reglages: '設定', app: '導入', lecons: '授業', lecon: '授業', kana: '仮名', 'kana-quiz': '仮名', confidents: '絆', jlpt: '試験', palais: '城', blocus: '集中', express: '五分' }[section] || '桜';
         moveIndicator();
         // Changer de niveau dans une même section (onglets N5…N1) : pas de balayage, juste un fondu doux
         const LV_PAGE = /^\/(grammaire|vocabulaire|lecons)(?:\/(?:N[1-5]|keigo|nombres|kansai|extra))?$/;
@@ -117,7 +120,8 @@ window.addEventListener('hashchange', route);
 
 // Fond de page : celui du portail (voilé) sur l'accueil, un fond dédié par section ailleurs
 const WP_SECTION = { lecons: 'grammaire', lecon: 'grammaire', revision: 'revision', entrainement: 'revision', grammaire: 'grammaire', point: 'grammaire', vocabulaire: 'vocabulaire',
-  jeux: 'jeux', communaute: 'communaute', profil: 'profil', compte: 'profil', reglages: 'reglages', kana: 'vocabulaire', 'kana-quiz': 'vocabulaire', confidents: 'communaute', jlpt: 'revision' };
+  jeux: 'jeux', communaute: 'communaute', profil: 'profil', compte: 'profil', reglages: 'reglages', kana: 'vocabulaire', 'kana-quiz': 'vocabulaire', confidents: 'communaute', jlpt: 'revision',
+  palais: 'jeux', blocus: 'revision', express: 'revision' };
 function setWallpaper(locked) {
   let wrap = $('#page-wallpaper');
   if (locked) { wrap?.remove(); return; }       // le portail a le sien (mêmes id de dégradés)
@@ -174,7 +178,8 @@ async function resumeRow() {
 }
 
 async function home() {
-  const [{ queue, dueCount }, mastery] = await Promise.all([buildSrsQueue(), levelMastery()]);
+  const track = defaultTrack(), other = track === 'keigo' ? 'base' : 'keigo';
+  const [{ queue, dueCount }, mastery, otherSum] = await Promise.all([buildSrsQueue({ track }), levelMastery(), trackSummary(other)]);
   const rank = await computeRank(mastery);
   const streak = S.streak();
   const days = S.lastDays(7);
@@ -192,12 +197,13 @@ async function home() {
       rankBlock(rank),
       h('p.today-title', 'Aujourd’hui'),
       queue.length
-        ? h('div.counters', counter(dueCount, 'à réviser', 'due'))
+        ? h('div.counters', counter(dueCount, track === 'keigo' ? 'à réviser en keigo' : 'à réviser', 'due'))
         : h('p.today-done', dayInfo().doneToday > 0 ? 'Révisions du jour faites ✓ Apprends du nouveau dans les Leçons, ou entraîne-toi librement.' : 'Rien à réviser pour l’instant. Apprends du nouveau dans les Leçons, ou entraîne-toi librement.'),
       dayGauge(dayInfo()),
       queue.length
-        ? h('a.btn.primary.big.wide', { href: '#/revision' }, 'Commencer la révision')
+        ? h('a.btn.primary.big.wide', { href: '#/revision' }, track === 'keigo' ? 'Commencer la révision keigo' : 'Commencer la révision')
         : h('a.btn.primary.big.wide', { href: set.studyFocus === 'keigo' ? '#/lecons/keigo' : '#/lecons' }, set.studyFocus === 'keigo' ? 'Apprendre du keigo (Leçons)' : 'Apprendre du nouveau (Leçons)'),
+      otherTrackStrip(otherSum),
       h('div.streak',
         h('span.streak-text', streakBadge(streak, { big: true }),
           h('span', streak ? (streak > 1 ? ' jours d’affilée' : ' jour d’affilée') : ' Ta série commence aujourd’hui'),
@@ -230,48 +236,78 @@ async function home() {
 
   // Sur téléphone, la barre latérale n'existe pas : le panneau du jour se place sous l'en-tête
   // Modules secondaires chargés à part : s'ils sont bloqués (bloqueur de pub…), le site marche quand même
-  const ticket = await import('./jlpt.js?v=20261218145242').then(m => m.jlptTicket()).catch(() => null);
+  const ticket = await import('./jlpt.js?v=20261218152243').then(m => m.jlptTicket()).catch(() => null);
   if (ticket) hero.querySelector('.hero-copy').append(ticket);
-  const promo = await import('./vitrine.js?v=20261218145242').then(m => m.appPromo()).catch(() => null);
+  const promo = await import('./vitrine.js?v=20261218152243').then(m => m.appPromo()).catch(() => null);
   if (promo) hero.querySelector('.hero-copy').append(promo);
-  const Q = await import('./quests.js?v=20261218145242').catch(() => null);
+  const Q = await import('./quests.js?v=20261218152243').catch(() => null);
   if (Q) hero.querySelector('.hero-copy').append(Q.expressButton());
-  main.replaceChildren(hero, h('div.daily-mobile', await dailyPanel({ compact: true })), ...(Q ? [Q.questsPanel()] : []), garden, games);
+  // Palais de la semaine, おみくじ, aptitudes, ligue, blocus, rituel, série en danger (engage.js)
+  const E = await import('./engage.js?v=20261218152243').catch(() => null);
+  const hub = E ? await E.homeHub().catch(err => { console.warn(err); return null; }) : null;
+  if (E) {
+    const alert = E.streakBanner();
+    if (alert) hero.querySelector('.hero-copy').prepend(alert);
+    hero.querySelector('.hero-copy').append(E.ritualNote());
+  }
+  main.replaceChildren(...[hero, h('div.daily-mobile', await dailyPanel({ compact: true })), Q ? Q.questsPanel() : null, hub, garden, games].filter(Boolean));
 }
 
 // --- Révisions -----------------------------------------------------------------
-async function revision(params) {
+async function revision(track, params) {
+  track = track || defaultTrack();
+  const keigo = track === 'keigo';
+  const other = keigo ? 'base' : 'keigo';
   const extra = Math.min(30, Number(params?.get?.('plus')) || 0);
-  const { queue } = await buildSrsQueue({ extra });
+  const { queue } = await buildSrsQueue({ extra, track });
   if (!queue.length) {
-    const w = dayInfo();
-    const [{ queue: more }] = await Promise.all([buildSrsQueue({ extra: 5 })]);
+    const w = dayInfo(Date.now(), track);
+    const [{ queue: more }, otherSum] = await Promise.all([buildSrsQueue({ extra: 5, track }), trackSummary(other)]);
     const doneDay = w.quota > 0 && w.left === 0;
     const set = S.getSettings();
-    main.replaceChildren(h('div.card.empty.rev-done',
+    const otherBtn = otherSum.due ? h('a.btn', { href: trackHref(other) }, other === 'keigo' ? `敬語 Révisions keigo (${otherSum.due})` : `Révisions de base (${otherSum.due})`) : null;
+    main.replaceChildren(h(`div.card.empty.rev-done${keigo ? '.v-keigo' : ''}`,
+      keigo ? h('p.session-tag', h('span', { lang: 'ja' }, '敬語'), ' Révisions keigo · file séparée') : null,
       h('div', { html: blossom(doneDay || !w.quota ? 1 : w.doneToday / w.quota, 96, '') }),
-      h('h2', doneDay ? 'Objectif du jour atteint ✓' : 'Rien à réviser pour l’instant'),
+      h('h2', doneDay ? (keigo ? 'Keigo du jour : fait ✓' : 'Objectif du jour atteint ✓') : keigo ? 'Rien à réviser en keigo pour l’instant' : 'Rien à réviser pour l’instant'),
       h('p', doneDay
         ? `${w.doneToday} élément${w.doneToday > 1 ? 's' : ''} révisé${w.doneToday > 1 ? 's' : ''} aujourd’hui. Tu peux continuer : l’algorithme te propose les suivants.`
-        : 'Les révisions reprennent ce que tu as appris dans les Leçons, au moment où tu risques de l’oublier. Valide des leçons pour les alimenter.'),
+        : keigo ? 'Le keigo a sa propre file : elle reprend les leçons et le vocabulaire de keigo que tu as validés, au moment où tu risques de les oublier. Valide une leçon de keigo (ou joue une scène) pour la lancer.'
+          : 'Les révisions reprennent ce que tu as appris dans les Leçons, au moment où tu risques de l’oublier. Valide des leçons pour les alimenter.'),
       dayGauge(w),
       h('div.actions',
-        more.length ? h('a.btn.primary', { href: '#/revision?plus=5' }, `Réviser quand même (${more.length})`) : null,
-        h('a.btn', { href: '#/lecons' }, 'Aller aux Leçons'),
-        (set.grammarLevels.length ? set.grammarLevels : ['N5']).slice(0, 1).map(lv => h('a.btn.ghost', { href: `#/entrainement/${lv}` }, `Entraînement ${lv}`))),
-      h('p.small', h('a', { href: '#/reglages' }, `Objectif : ${w.target} révisions par jour · modifier`))));
+        more.length ? h('a.btn.primary', { href: trackHref(track, 5) }, `Réviser quand même (${more.length})`) : null,
+        h('a.btn', { href: keigo ? '#/lecons/keigo' : '#/lecons' }, keigo ? 'Leçons et scènes de keigo' : 'Aller aux Leçons'),
+        otherBtn,
+        keigo ? null : (set.grammarLevels.length ? set.grammarLevels : ['N5']).slice(0, 1).map(lv => h('a.btn.ghost', { href: `#/entrainement/${lv}` }, `Entraînement ${lv}`))),
+      h('p.small', h('a', { href: '#/reglages' }, `Objectif : ${w.target} révisions${keigo ? ' de keigo' : ''} par jour · modifier`))));
     return;
   }
-  runSession(main, { mode: 'srs', queue, onDone: refreshBadge });
+  runSession(main, { mode: 'srs', queue, onDone: refreshBadge, variant: keigo ? 'keigo' : null, track, kind: 'review', title: keigo ? 'Révisions keigo' : 'Révisions' });
 }
 
 /** Jauge « aujourd'hui » : révisions faites / objectif du jour (on peut dépasser) */
 function dayGauge(w) {
   const pct = Math.min(100, Math.round(w.done / Math.max(1, w.target) * 100));
-  return h('div.week-gauge', { role: 'img', 'aria-label': `Aujourd’hui : ${w.done} révisions sur ${w.target}` },
-    h('div.wg-top', h('span', 'Révisions du jour'), h('b', `${w.done} / ${w.target}`)),
+  const what = w.track === 'keigo' ? 'Révisions keigo du jour' : 'Révisions du jour';
+  return h('div.week-gauge', { role: 'img', 'aria-label': `${what} : ${w.done} sur ${w.target}` },
+    h('div.wg-top', h('span', what), h('b', `${w.done} / ${w.target}`)),
     h('div.wg-bar', h('i', { style: { width: `${pct}%` } })),
     h('div.wg-sub.small', w.left > 0 ? `Encore ${w.left} pour l’objectif du jour` : w.done > w.target ? `Objectif dépassé de ${w.done - w.target} ✓` : 'Objectif du jour atteint ✓'));
+}
+
+/** Bandeau de la file « d'à côté » sur l'accueil (keigo en mode complet, base en mode keigo) */
+function otherTrackStrip(sum) {
+  if (!sum.started) return null;
+  const keigo = sum.track === 'keigo';
+  const pct = Math.min(100, Math.round(sum.done / Math.max(1, sum.target) * 100));
+  return h('a.track-strip', { href: trackHref(sum.track), class: `track-strip${keigo ? ' keigo' : ''}${sum.due ? '' : ' done'}` },
+    h('span.ts-k', { lang: 'ja', 'aria-hidden': 'true' }, keigo ? '敬' : '復'),
+    h('span.ts-txt',
+      h('strong', keigo ? 'Révisions keigo' : 'Révisions de base'),
+      h('small', sum.due ? `${sum.due} à réviser · file séparée` : sum.done ? `Fait aujourd’hui ✓ (${sum.done})` : 'Rien en attente'),
+      h('span.ts-bar', h('i', { style: { width: `${pct}%` } }))),
+    h('span.ts-go', sum.due ? '▶' : '✓'));
 }
 
 async function practice(lv, lesson) {
@@ -532,7 +568,7 @@ function voiceSettings(s) {
   return box;
 }
 
-const dailyTargetSetting = () => { const n = Number(S.getSettings().revPerDay); return DAILY_CHOICES.includes(n) ? n : 10; };
+const dailyTargetSetting = () => dailyTarget('base');
 function settingsPage() {
   const s = S.getSettings();
   const levelBoxes = (field, label) => h('fieldset',
@@ -566,7 +602,7 @@ function settingsPage() {
       (() => {
         const st = h('p.small.rev-per');
         const box = h('div.study-set');
-        const draw = () => import('./etude.js?v=20261218145242').then(E => {
+        const draw = () => import('./etude.js?v=20261218152243').then(E => {
           const on = E.enabled(), g = E.goalHours();
           const val = h('b.study-goal-val', `${g} h`);
           const sayG = n => { st.textContent = `${n} h par semaine ≈ ${Math.round(n * 60 / 7)} min par jour. Clique sur le minuteur quand tu étudies : il décompte le temps restant de la semaine (du lundi au dimanche) et se met en pause dès que tu quittes le site (alt-tab, autre appli).`; };
@@ -593,6 +629,12 @@ function settingsPage() {
         return h('fieldset', h('legend', 'Nombre de révisions par jour'),
           h('div.checks.rev-chips', DAILY_CHOICES.map(n => h('label.check', h('input', { type: 'radio', name: 'revday', checked: cur === n, onchange: () => { S.setSettings({ revPerDay: n }); say(n); toast(`${n} révisions par jour`); refreshBadge(); } }), h('span', String(n))))),
           per);
+      })(),
+      (() => {
+        const cur = dailyTarget('keigo');
+        return h('fieldset', h('legend', h('span', { lang: 'ja' }, '敬語'), ' Révisions keigo par jour (file séparée)'),
+          h('div.checks.rev-chips', KEIGO_CHOICES.map(n => h('label.check', h('input', { type: 'radio', name: 'kday', checked: cur === n, onchange: () => { S.setSettings({ keigoPerDay: n }); toast(`${n} révisions de keigo par jour`); refreshBadge(); } }), h('span', String(n))))),
+          h('p.small', 'Le keigo a sa propre file de révision, à part des révisions de base : elle ne se mélange jamais aux autres cartes. Tu la lances quand tu veux te mettre au keigo (accueil, onglet 敬語 des Leçons).'));
       })(),
       h('h2', 'Affichage'), furi,
       h('div.checks',
@@ -715,9 +757,11 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 initGloss();
 initTilt();
-import('./immersion.js?v=20261218145242').then(m => m.initFullscreen()).catch(() => {});
-import('./etude.js?v=20261218145242').then(m => m.initStudy()).catch(() => {});
-import('./quests.js?v=20261218145242').then(m => m.initQuests()).catch(() => {});
+import('./immersion.js?v=20261218152243').then(m => m.initFullscreen()).catch(() => {});
+import('./etude.js?v=20261218152243').then(m => m.initStudy()).catch(() => {});
+import('./quests.js?v=20261218152243').then(m => m.initQuests()).catch(() => {});
+import('./engage.js?v=20261218152243').then(m => m.initEngage()).catch(() => {});
+import('./blocus.js?v=20261218152243').then(m => m.initBlocus()).catch(() => {});
 if (C.enabled) initLinks();
 initLevelUp();
 // L'indication du bouton Kanji Dojo s'efface dès qu'on fait défiler la page

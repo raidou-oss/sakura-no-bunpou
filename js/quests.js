@@ -1,17 +1,19 @@
 // 任務 Quêtes du jour, 花びら (pétales), お守り (protège la série) et 実績 (succès).
 // Tout est rangé dans la progression du compte avec des compteurs qui ne font que monter,
 // pour que la synchro entre appareils garde toujours le plus grand (aucune perte, aucun doublon).
-import { h, toast, dayKey, today, DAY, reducedMotion } from './util.js?v=20261218145242';
-import * as S from './srs.js?v=20261218145242';
-import { play as sfx } from './sfx.js?v=20261218145242';
-import { celebrate } from './celebrate.js?v=20261218145242';
+import { h, toast, dayKey, today, DAY, reducedMotion } from './util.js?v=20261218152243';
+import * as S from './srs.js?v=20261218152243';
+import { play as sfx } from './sfx.js?v=20261218152243';
+import { celebrate } from './celebrate.js?v=20261218152243';
+import { dayInfo, dailyTarget, trackHref } from './review.js?v=20261218152243';
 
 // --- Quêtes -----------------------------------------------------------------------------------------
-const dailyTarget = () => { const n = Number(S.getSettings().revPerDay); return [10, 20, 30, 40, 50, 60].includes(n) ? n : 10; };
-const reviewedToday = () => { const d = S.allStats().days?.[dayKey()]; return d ? (d.rv ? Object.keys(d.rv).length : d.rev || 0) : 0; };
+// Les révisions de base et de keigo sont deux files séparées : chacune a sa quête
 const focusKeigo = () => S.getSettings().studyFocus === 'keigo';
+const mainTrack = () => (focusKeigo() ? 'keigo' : 'base');
 export const QUESTS = {
-  rev: { k: '復', label: n => `Faire ${n} révisions`, target: dailyTarget, prog: () => reviewedToday(), href: () => '#/revision', reward: 20 },
+  rev: { k: '復', label: n => (focusKeigo() ? `Faire ${n} révisions de keigo` : `Faire ${n} révisions`), target: () => dailyTarget(mainTrack()), prog: () => dayInfo(Date.now(), mainTrack()).done, href: () => '#/revision', reward: 20 },
+  krev: { k: '敬', label: n => `Faire ${n} révisions de keigo`, target: () => Math.min(10, dailyTarget('keigo')), prog: () => dayInfo(Date.now(), 'keigo').done, href: () => trackHref('keigo'), reward: 20 },
   lesson: { k: '授', label: () => 'Valider une leçon', target: () => 1, prog: () => S.todayStats().les || 0, href: () => (focusKeigo() ? '#/lecons/keigo' : '#/lecons'), reward: 25 },
   conj: { k: '活', label: n => `Réussir ${n} conjugaisons au 活用道場`, target: () => 15, prog: c => c.conj || 0, href: () => '#/jeux/katsuyou', reward: 20 },
   listen: { k: '聴', label: n => `Réussir ${n} écoutes au 聴解 Dojo`, target: () => 8, prog: c => c.listen || 0, href: () => '#/jeux/chokai', reward: 20 },
@@ -23,8 +25,13 @@ export const QUESTS = {
 const seeded = seed => () => { seed = (seed * 1103515245 + 12345) >>> 0; return seed / 4294967296; };
 const hash = s => [...s].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381);
 /** Les 3 quêtes du jour (toujours les mêmes pour un jour donné) */
+/** Le keigo était-il déjà commencé avant aujourd'hui ? (la liste des quêtes ne doit pas changer en cours de journée) */
+function keigoStarted(day) {
+  const start = new Date(`${day}T00:00:00`).getTime();
+  return Object.entries(S.getExtra('lessonsDone', {}) || {}).some(([k, t]) => k.startsWith('keigo:') && Number(t) < start);
+}
 export function todayQuests(day = dayKey()) {
-  const pool = focusKeigo() ? ['lesson', 'scene', 'conj', 'listen', 'study'] : ['lesson', 'conj', 'listen', 'games', 'mock', 'study'];
+  const pool = focusKeigo() ? ['lesson', 'scene', 'conj', 'listen', 'study'] : ['lesson', 'conj', 'listen', 'games', 'mock', 'study', ...(keigoStarted(day) ? ['krev', 'krev'] : [])];
   const rnd = seeded(hash(day + (focusKeigo() ? 'k' : '')));
   const picked = ['rev'];
   while (picked.length < 3) { const q = pool[Math.floor(rnd() * pool.length)]; if (!picked.includes(q)) picked.push(q); }
@@ -40,8 +47,12 @@ function saveDay(rec) {
 }
 export const petals = () => { const p = S.getExtra('petals', {}) || {}; return Math.max(0, (p.earned || 0) - (p.spent || 0)); };
 const addPetals = n => { const p = { earned: 0, spent: 0, ...(S.getExtra('petals', {}) || {}) }; p.earned += n; S.setExtra('petals', p); };
+/** Pétales gagnés ailleurs (combos, おみくじ, palais…) */
+export const awardPetals = n => { if (n > 0) { addPetals(Math.round(n)); setTimeout(() => window.dispatchEvent(new CustomEvent('sakura:quests')), 0); } };
 export const omamori = () => { const o = S.getExtra('omamori', {}) || {}; return Math.max(0, (o.earned || 0) - (o.spent || 0)); };
-const OM_MAX = 3, OM_PRICE = 120;
+export const OM_MAX = 3, OM_PRICE = 120;
+/** お守り gagnée (palais…) : au maximum, elle se change en 50 pétales */
+export const giveOmamori = () => grantOmamori();
 function grantOmamori() {
   if (omamori() >= OM_MAX) { addPetals(50); return false; }
   const o = { earned: 0, spent: 0, used: {}, ...(S.getExtra('omamori', {}) || {}) }; o.earned++; S.setExtra('omamori', o); return true;
@@ -151,6 +162,13 @@ export const BADGES = [
   ['study-10h', '勉', 'Dix heures d’étude', '10 heures au minuteur d’études', () => studyTotal() >= 36000],
   ['night', '夜', 'Oiseau de nuit', 'Travailler entre minuit et 4 h', () => !!(S.getExtra('flags', {}) || {}).night],
   ['early', '朝', 'Lève-tôt', 'Travailler avant 7 h du matin', () => !!(S.getExtra('flags', {}) || {}).early],
+  ['combo-10', '連', 'Combo ×10', '10 bonnes réponses du premier coup d’affilée', () => counter('combo') >= 10],
+  ['combo-25', '舞', 'Combo ×25', '25 bonnes réponses du premier coup d’affilée', () => counter('combo') >= 25],
+  ['palace-1', '城', 'Premier palais', 'Vaincre le boss d’un palais de la semaine', () => Object.keys(S.getExtra('treasures', {}) || {}).length >= 1],
+  ['palace-4', '宝', 'Chasseur de trésors', 'Rapporter 4 trésors de palais', () => Object.keys(S.getExtra('treasures', {}) || {}).length >= 4],
+  ['daikichi', '吉', 'Grande chance', 'Tirer un 大吉 à l’おみくじ', () => !!(S.getExtra('flags', {}) || {}).daikichi],
+  ['blocus-10', '集', 'Blocus maîtrisé', 'Faire 10 pauses Sakura en mode blocus', () => Object.values(S.getExtra('blocus', {}) || {}).reduce((a, d) => a + (d.p || 0), 0) >= 10],
+  ['stat-5', '極', 'Aptitude au sommet', 'Monter une aptitude au rang 5', () => Object.values(S.getExtra('stats5', {}) || {}).some(v => v >= 5)],
 ];
 export const unlocked = () => S.getExtra('badges', {}) || {};
 function checkBadges() {
@@ -163,7 +181,7 @@ function checkBadges() {
 }
 
 // --- Bandeau « quête accomplie / succès débloqué » façon Persona -----------------------------------------
-function pop(kicker, title, sub, k, kind = 'quest') {
+export function pop(kicker, title, sub, k, kind = 'quest') {
   const el = h(`div.q-pop.${kind}`, { role: 'status' },
     h('span.q-pop-k', { lang: 'ja', 'aria-hidden': 'true' }, k),
     h('span.q-pop-t', h('small', { lang: 'ja' }, kicker), h('strong', title), h('em', sub)));
@@ -228,8 +246,8 @@ export function expressButton() {
 
 // --- Séance express ----------------------------------------------------------------------------------
 export async function expressPage(main) {
-  const R = await import('./review.js?v=20261218145242');
-  const D = await import('./data.js?v=20261218145242');
+  const R = await import('./review.js?v=20261218152243');
+  const D = await import('./data.js?v=20261218152243');
   const { queue } = await R.buildSrsQueue({ extra: 4 });
   const end = [h('a.btn.primary', { href: '#/jeux/katsuyou' }, 'Encore 90 s : 活用道場'), h('a.btn', { href: '#/' }, 'Accueil')];
   if (queue.length) return R.runSession(main, { mode: 'srs', queue: queue.slice(0, 8), title: '5 minutes', extraActions: end });

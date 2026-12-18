@@ -117,6 +117,9 @@ export function shuffle(arr) {
 export const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 export const sample = (arr, n) => shuffle(arr).slice(0, n);
 
+/** Petite vibration (téléphone), seulement après une vraie interaction de l'utilisateur */
+export const buzz = pattern => { try { if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(pattern); } catch {} };
+
 export const DAY = 86400000;
 export const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 // Jour LOCAL (et non UTC) : sinon, en France, l'activité était rangée sur la veille entre minuit et 1-2 h,

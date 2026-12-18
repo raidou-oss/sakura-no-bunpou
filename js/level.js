@@ -13,8 +13,9 @@
 // 3. Rang : on valide un niveau quand grammaire ≥ 55 % ET vocabulaire ≥ 45 %.
 //    La jauge du rang mélange les deux (60 % grammaire, 40 % vocabulaire), chacune plafonnée
 //    à son seuil : impossible de passer N4 en ne faisant que du vocabulaire.
-import * as D from './data.js?v=20261218145242';
-import * as S from './srs.js?v=20261218145242';
+import * as D from './data.js?v=20261218152243';
+import * as S from './srs.js?v=20261218152243';
+import { weekId, weekPoints } from './week.js?v=20261218152243';
 
 export const MATURE = S.MATURE;                     // 21 jours
 export const THRESHOLD = { grammar: 0.55, vocab: 0.45 };
@@ -51,7 +52,7 @@ export const LESSON_CREDIT = 0.3;
 export const isMastered = c => !!c && c.i >= MATURE && (c.r || 0) >= 4 && (c.e || 0) >= 2.3;
 let coveredP = null, coveredAt = 0;
 async function coveredKeys() {
-  if (!coveredP || Date.now() - coveredAt > 5000) { coveredAt = Date.now(); coveredP = import('./lessons.js?v=20261218145242').then(m => m.lessonCoveredKeys()).catch(() => new Set()); }
+  if (!coveredP || Date.now() - coveredAt > 5000) { coveredAt = Date.now(); coveredP = import('./lessons.js?v=20261218152243').then(m => m.lessonCoveredKeys()).catch(() => new Set()); }
   return coveredP;
 }
 /** Score total d'un élément : révisions espacées + jeux / exercices */
@@ -194,5 +195,10 @@ export function publicScores() {
     lessons: Object.keys(S.getExtra('lessonsDone', {})).length,
     streak: S.streak(), streakDay: S.streakDay(),
     kana, ok, ko,
+    // Ligue de la semaine : points de la semaine en cours (identifiée par son lundi)
+    week: { w: weekId(), p: weekPoints() },
+    // Aptitudes (rangs atteints) et trésors du palais, montrés sur le profil public
+    stats5: S.getExtra('stats5', {}) || {},
+    treasures: Object.keys(S.getExtra('treasures', {}) || {}).length,
   };
 }

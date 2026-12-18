@@ -1,13 +1,13 @@
 // Séances de révision : phrases à trous, sens des points de grammaire, vocabulaire.
-import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261218145242';
-import { strokeOrder } from './strokes.js?v=20261218145242';
-import { speak, speakBtn } from './voice.js?v=20261218145242';
-import { pitchSVG } from './pitch.js?v=20261218145242';
-import { play } from './sfx.js?v=20261218145242';
-import { burst, celebrate, verdict } from './celebrate.js?v=20261218145242';
-import * as D from './data.js?v=20261218145242';
-import * as S from './srs.js?v=20261218145242';
-import { noteBox } from './notes.js?v=20261218145242';
+import { h, ruby, shuffle, sample, pick, blossom, toast, plain, kana, answerRegex, normJa, bindRomaji, kanaKeyboardToggle, reducedMotion, hitFx, HIT_WORDS, smoothType } from './util.js?v=20261218152243';
+import { strokeOrder } from './strokes.js?v=20261218152243';
+import { speak, speakBtn } from './voice.js?v=20261218152243';
+import { pitchSVG } from './pitch.js?v=20261218152243';
+import { play } from './sfx.js?v=20261218152243';
+import { burst, celebrate, verdict } from './celebrate.js?v=20261218152243';
+import * as D from './data.js?v=20261218152243';
+import * as S from './srs.js?v=20261218152243';
+import { noteBox } from './notes.js?v=20261218152243';
 
 const showFuri = lv => {
   const f = S.getSettings().furigana;
@@ -129,14 +129,42 @@ export function sentenceHTML(s, { fill = false, furi = true, cls = '' } = {}) {
 // (leçons validées, ajouts manuels, cartes déjà révisées), on estime la probabilité de s'en souvenir
 // maintenant, et on prend ceux qui risquent le plus d'être oubliés (pondérés par les erreurs passées).
 export const DAILY_CHOICES = [10, 20, 30, 40, 50, 60];
+export const KEIGO_CHOICES = [5, 10, 15, 20, 30];
 const HOUR = 3600 * 1000, DAY_MS = 24 * HOUR;
-export const dailyTarget = () => { const n = Number(S.getSettings().revPerDay); return DAILY_CHOICES.includes(n) ? n : 10; };
 
-/** Où en est la journée (jour local) : faites / objectif du jour */
-export function dayInfo(now = Date.now()) {
-  const doneToday = S.reviewedOn(dayKeyOf(now));
-  const target = dailyTarget();
-  return { target, done: doneToday, doneToday, quota: target, left: Math.max(0, target - doneToday) };
+// --- Deux files de révision séparées : « base » (tout le japonais) et « keigo » -------------------------
+// Le keigo a sa propre file, son propre objectif du jour et sa propre entrée : on sait quand on s'y lance.
+// En mode « keigo uniquement », c'est la file keigo qui devient la file principale.
+export const TRACKS = ['base', 'keigo'];
+export const defaultTrack = () => (S.getSettings().studyFocus === 'keigo' ? 'keigo' : 'base');
+const normTrack = t => (TRACKS.includes(t) ? t : defaultTrack());
+let KEIGO_G = null;                    // clés « g:id » des points de keigo (chargées une fois)
+export async function keigoReady() {
+  if (!KEIGO_G) KEIGO_G = new Set((await D.grammar()).filter(g => g.lv === 'keigo').map(g => `g:${g.id}`));
+  return KEIGO_G;
+}
+keigoReady().catch(() => {});
+/** La carte appartient-elle à la file keigo ? (points de keigo + vocabulaire keigo) */
+export const isKeigoKey = k => k.startsWith('v:keigo:') || !!KEIGO_G?.has(k);
+const inTrack = (k, track) => (track === 'keigo') === isKeigoKey(k);
+
+/** Lien vers une file de révision : la file principale garde l'adresse courte #/revision */
+export const trackHref = (track, plus = 0) => `#/revision${normTrack(track) === defaultTrack() ? '' : `/${normTrack(track)}`}${plus ? `?plus=${plus}` : ''}`;
+
+export const dailyTarget = (track = defaultTrack()) => {
+  const s = S.getSettings();
+  if (normTrack(track) === 'keigo') { const n = Number(s.keigoPerDay); return KEIGO_CHOICES.includes(n) ? n : 10; }
+  const n = Number(s.revPerDay); return DAILY_CHOICES.includes(n) ? n : 10;
+};
+
+/** Où en est la journée (jour local) pour une file : faites / objectif du jour */
+export function dayInfo(now = Date.now(), track = defaultTrack()) {
+  track = normTrack(track);
+  const keys = S.reviewedKeysOn(dayKeyOf(now));
+  // Anciens jours sans le détail des clés : tout compte pour la file de base
+  const doneToday = keys.length ? keys.filter(k => inTrack(k, track)).length : track === 'base' ? S.reviewedOn(dayKeyOf(now)) : 0;
+  const target = dailyTarget(track);
+  return { track, target, done: doneToday, doneToday, quota: target, left: Math.max(0, target - doneToday) };
 }
 const dayKeyOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
@@ -144,7 +172,7 @@ let learnedP = null, learnedAt = 0;
 const learnedMap = () => {
   if (!learnedP || Date.now() - learnedAt > 8000) {
     learnedAt = Date.now();
-    learnedP = import('./lessons.js?v=20261218145242').then(m => m.lessonLearnedAt()).catch(() => new Map());
+    learnedP = import('./lessons.js?v=20261218152243').then(m => m.lessonLearnedAt()).catch(() => new Map());
   }
   return learnedP;
 };
@@ -165,19 +193,19 @@ function recall(card, gm, learned, now) {
   return Math.pow(0.9, ((now - t) / DAY_MS) / stability);
 }
 
-/** Les éléments à réviser maintenant, du plus urgent au moins urgent ; `extra` : en plus du quota du jour */
-export async function buildSrsQueue({ extra = 0 } = {}) {
+/** Les éléments à réviser maintenant, du plus urgent au moins urgent ; `extra` : en plus du quota du jour.
+ *  `track` : 'base' (tout sauf le keigo) ou 'keigo' (points et vocabulaire de keigo) */
+export async function buildSrsQueue({ extra = 0, track } = {}) {
+  track = normTrack(track);
   const now = Date.now();
   const cards = S.allCards(), gm = S.practiceStats();
   const removed = S.getExtra('removed', {}) || {};
   const learned = await learnedMap();
+  await keigoReady();
   const keys = new Set([...Object.keys(cards), ...learned.keys()]);
-  // Mode « keigo uniquement » : seules les cartes de keigo (points et vocabulaire) passent
-  const keigoOnly = S.getSettings().studyFocus === 'keigo';
-  const keigoIds = keigoOnly ? new Set((await D.grammar()).filter(g => g.lv === 'keigo').map(g => `g:${g.id}`)) : null;
   const scored = [];
   for (const k of keys) {
-    if (keigoOnly && !keigoIds.has(k) && !k.startsWith('v:keigo:')) continue;
+    if (!inTrack(k, track)) continue;
     const c = cards[k];
     if (!c && removed[k]) continue;                                // retiré volontairement des révisions
     if (S.reviewedToday(k) && !(c && c.r === 0 && c.d <= now)) continue;   // déjà vu aujourd'hui (sauf raté à reprendre)
@@ -189,17 +217,33 @@ export async function buildSrsQueue({ extra = 0 } = {}) {
   // D'abord ce qui est à risque (rappel estimé < 90 %), puis, pour remplir le quota, le moins solide (sauf ce qu'on vient d'apprendre)
   const atRisk = scored.filter(x => x.R < 0.9).sort((a, b) => b.p - a.p);
   const filler = scored.filter(x => x.R >= 0.9 && !x.fresh).sort((a, b) => a.R - b.R);
-  const { left } = dayInfo(now);
+  const { left } = dayInfo(now, track);
   const n = left + extra;
   const picked = [...atRisk, ...filler].slice(0, n).map(x => x.k);
   // Mélange léger : grammaire et vocabulaire alternent, les plus urgents restent en tête
   const queue = picked.map((k, i) => ({ k, o: i + Math.random() * 4 })).sort((a, b) => a.o - b.o).map(x => x.k);
-  return { queue, dueCount: queue.length, pending: atRisk.length };
+  return { queue, dueCount: queue.length, pending: atRisk.length, available: scored.length, track };
 }
 
-export async function countDue() {
-  return (await buildSrsQueue()).queue.length;
+export async function countDue(track) {
+  return (await buildSrsQueue({ track })).queue.length;
 }
+/** Résumé d'une file pour l'accueil : à réviser, faites aujourd'hui, objectif, et s'il y a quoi que ce soit dedans */
+export async function trackSummary(track) {
+  const q = await buildSrsQueue({ track });
+  const w = dayInfo(Date.now(), track);
+  return { ...w, due: q.queue.length, available: q.available, started: q.available > 0 || w.done > 0 };
+}
+/** Clés de la file (pour les modes de jeu qui piochent dans ce qu'on a appris : boss du palais…) */
+export async function learnedKeys(track) {
+  track = track ? normTrack(track) : null;
+  const learned = await learnedMap();
+  await keigoReady();
+  const removed = S.getExtra('removed', {}) || {}, cards = S.allCards();
+  return [...new Set([...Object.keys(cards), ...learned.keys()])].filter(k => !(!cards[k] && removed[k]) && (!track || inTrack(k, track)));
+}
+/** Une clé de révision → question prête (pour les séances « entraînement » construites à la main) */
+export const questionFor = key => resolve(key, null);
 
 // --- Résolution d'une clé en question --------------------------------------------
 async function resolve(key, last) {
@@ -364,11 +408,14 @@ export function practiceItems(sents, grammarById) {
  * mode 'srs' : `queue` = clés de cartes, les réponses sont notées.
  * mode 'practice' : `items` = questions prêtes, rien n'est enregistré.
  */
-export async function runSession(root, { mode = 'srs', queue = [], items = [], title = 'Révisions', onDone, onAnswer, extraActions = null, untilCorrect = false, celebrateEnd = true, typed = true }) {
+export async function runSession(root, { mode = 'srs', queue = [], items = [], title = 'Révisions', onDone, onAnswer, extraActions = null, untilCorrect = false, celebrateEnd = true, typed = true,
+  variant = null, track = null, stopWhen = null, kind = null }) {
   const list = mode === 'srs' ? [...queue] : [...items];
   const total = list.length;
   const retries = new Map();
-  let idx = 0, ok = 0, seen = 0, lastSentence = null, keyHandler = null, askedAt = 0, combo = 0, qNum = 0;
+  let idx = 0, ok = 0, seen = 0, lastSentence = null, keyHandler = null, askedAt = 0, combo = 0, qNum = 0, bestCombo = 0;
+  // Qui écoute (pétales, combos, objectifs) sait de quelle séance il s'agit
+  const sessionInfo = { mode, track: mode === 'srs' ? normTrack(track) : track, kind: kind || (mode === 'srs' ? 'review' : 'practice'), title };
   // Compteur de combo (réussites du premier coup d'affilée), affiché dans le coin de la carte
   const comboEl = h('span.type-combo', { 'aria-live': 'polite' });
   const paintCombo = () => {
@@ -382,7 +429,8 @@ export async function runSession(root, { mode = 'srs', queue = [], items = [], t
   const counter = h('span.session-count');
   const stage = h('div.stage');
   root.replaceChildren(
-    h('div.session',
+    h(`div.session${variant ? `.v-${variant}` : ''}`,
+      variant === 'keigo' ? h('p.session-tag', h('span', { lang: 'ja' }, '敬語'), ' Révisions keigo · file séparée') : null,
       h('header.session-head',
         h('a.session-quit', { href: '#/', 'aria-label': 'Quitter la séance' }, '×'),
         bar, counter),
@@ -404,7 +452,7 @@ export async function runSession(root, { mode = 'srs', queue = [], items = [], t
 
   async function next() {
     updateBar();
-    if (idx >= list.length) return finish();
+    if (idx >= list.length || stopWhen?.()) return finish();
     const entry = list[idx];
     let item = mode === 'srs' ? await resolve(entry, lastSentence) : entry;
     if (typed) item = await toTyped(item);
@@ -474,7 +522,7 @@ export async function runSession(root, { mode = 'srs', queue = [], items = [], t
       onclick: () => answer(item, o, buttons),
     }, h('span.option-key', { 'aria-hidden': 'true' }, i + 1),
       jpOpts ? h('span.option-text', { html: ruby(item.disp?.[o] || o, furi) }) : h('span.option-text', o)));
-    stage.replaceChildren(h('div.card.question', ...prompt, h('div.options', buttons)));
+    stage.replaceChildren(h('div.card.question', comboEl, ...prompt, h('div.options', buttons)));
     play('card');
     setKeys(e => {
       const n = Number(e.key);
@@ -679,6 +727,12 @@ export async function runSession(root, { mode = 'srs', queue = [], items = [], t
     card.append(reveal, actions);
     actions.querySelector('button')?.focus({ preventScroll: true });
     card.classList.add(right ? 'is-right' : 'is-wrong');
+    // Combo des réponses à choix (les réponses écrites le calculent déjà dans finishTyped)
+    const clean = right && !gaveUp && !(typedInfo?.tries || typedInfo?.hints);
+    if (!input) { combo = clean ? combo + 1 : 0; paintCombo(); }
+    bestCombo = Math.max(bestCombo, combo);
+    // Pétales qui tombent, paliers de combo, objectifs : écoutés ailleurs (engage.js)
+    try { window.dispatchEvent(new CustomEvent('sakura:answer', { detail: { right, clean, combo, card, info: sessionInfo, item } })); } catch {}
     // Le mot se place dans la phrase comme une particule sur l'écran de chargement
     if (right) requestAnimationFrame(() => hitFx(card.querySelector('.jp.big mark.filled') || input?.closest('.answer-bar') || card, { card, stamp: pick(HIT_WORDS) }));
   }
@@ -709,16 +763,19 @@ export async function runSession(root, { mode = 'srs', queue = [], items = [], t
   function finish() {
     setKeys(null);
     const rate = seen ? Math.round((ok / seen) * 100) : 0;
-    if (seen && celebrateEnd) celebrate({ ...verdict(ok / seen), detail: `${ok} / ${seen} bonnes réponses` });
-    stage.replaceChildren(h('div.card.finish',
+    if (seen && celebrateEnd) celebrate({ ...verdict(ok / seen), detail: `${ok} / ${seen} bonnes réponses${bestCombo >= 3 ? ` · combo max ×${bestCombo}` : ''}` });
+    const card = h('div.card.finish',
       h('div.finish-flower', { html: blossom(seen ? ok / seen : 0, 120, `${rate} % de bonnes réponses`) }),
       h('h2', seen ? 'Séance terminée' : 'Rien à réviser pour le moment'),
       seen ? h('p', `${total} carte${total > 1 ? 's' : ''}, ${rate} % de bonnes réponses du premier coup ou après reprise.`) : h('p', 'Reviens plus tard ou ajoute des leçons depuis la grammaire.'),
       missed.size ? h('p.small', `${missed.size} carte${missed.size > 1 ? 's' : ''} à retravailler : ${mode === 'srs' ? 'elles reviendront bientôt.' : 'refais un tour pour les fixer.'}`) : null,
       h('div.actions', ...(extraActions || [
         h('a.btn.primary', { href: '#/' }, 'Retour à l’accueil'),
-        h('a.btn', { href: '#/jeux' }, 'Jouer un peu')]))));
-    onDone && onDone({ ok, seen, missed: missed.size });
+        h('a.btn', { href: '#/jeux' }, 'Jouer un peu')])));
+    stage.replaceChildren(card);
+    onDone && onDone({ ok, seen, missed: missed.size, bestCombo });
+    // « Et maintenant ? » : l'objectif le plus proche et un bouton pour enchaîner (engage.js)
+    try { window.dispatchEvent(new CustomEvent('sakura:session-end', { detail: { card, ok, seen, bestCombo, missed: missed.size, info: sessionInfo } })); } catch {}
   }
 
   next();

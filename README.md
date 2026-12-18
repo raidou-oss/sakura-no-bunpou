@@ -5,10 +5,20 @@ Site pour apprendre la grammaire japonaise du JLPT N5 au N1, dans une ambiance c
 - **Révisions en répétition espacée** : phrases à trous, sens des points de grammaire et vocabulaire. Une carte ratée revient plus loin dans la séance puis le lendemain ; une carte réussie revient de plus en plus tard (variante de SM-2, comme Anki).
 - **Grammaire** : 979 points (N5 → N1, kansai-ben, hors JLPT), 514 phrases d'exemple avec furigana et traduction.
 - **Vocabulaire** : ~9 100 mots rangés par unité.
-- **Fiches « Comment ça marche »** : construction, usage et piège pour chaque point du N5 et du N4 (`tools/grammar_notes/*.txt`, compilées par `python3 tools/build_grammar_notes.py`), affichées dans les leçons, sur la fiche du point et après une erreur.
+- **Fiches « Comment ça marche »** : construction, usage et piège pour chaque point du N5, du N4 et du N3 (`tools/grammar_notes/*.txt`, compilées par `python3 tools/build_grammar_notes.py`), affichées dans les leçons, sur la fiche du point et après une erreur.
 - **Centre JLPT** (`#/jlpt`) : compte à rebours jusqu'à la prochaine session (premier dimanche de juillet et de décembre), objectif et plan quotidien, examens blancs au format officiel (漢字読み, 表記, 文脈規定, 文法, ★ 文の組み立て, 聴解) avec score estimé sur 180 et corrigé ; les erreurs partent en révision.
 - **Parcours keigo** : mode « keigo uniquement » (accueil, révisions, mot et point du jour, jeux recentrés), 10 scènes dialoguées à deux voix avec jeu de rôle (`js/scenes.js`).
-- **Quêtes du jour, お守り et succès** : 3 quêtes par jour (pétales 花びら), une お守り gagnée protège la série un jour d'absence, 24 succès sur le profil, séance express de 5 minutes.
+- **Révisions keigo à part** : le keigo a sa propre file de révision (`#/revision/keigo`), son propre objectif du jour (réglages) et son entrée sur l'accueil et dans l'onglet 敬語 des Leçons ; il ne se mélange jamais aux révisions de base. En mode « keigo uniquement », c'est la file keigo qui devient la file principale (et la file de base passe en `#/revision/base`).
+- **Quêtes du jour, お守り et succès** : 3 quêtes par jour (pétales 花びら), une お守り gagnée protège la série un jour d'absence, 31 succès sur le profil, séance express de 5 minutes.
+- **Ce qui donne envie de revenir** (`js/engage.js`), toujours gagné par de vraies bonnes réponses :
+  - pétales qui tombent au hasard sur une bonne réponse du premier coup (plus souvent en combo et les jours de chance), paliers de combo 1 MORE! / SHOWTIME! / ALL-OUT ATTACK! ;
+  - « Et maintenant ? » en fin de séance : les objectifs les plus proches d'abord, et « Encore 5 cartes » ;
+  - **城 Palais de la semaine** (`js/palace.js`) : chaque lundi une nouvelle Ombre (yōkai), infiltration par les révisions, leçons et jours actifs, carte de visite (予告状) à 75 %, boss en 10 coups et 3 vies sur les cartes qui résistent le plus, trésors à collectionner ;
+  - **おみくじ** (`js/omikuji.js`) : tirage du jour débloqué par la première activité, vrais proverbes japonais avec furigana, chance du jour, 凶 à attacher à l'arbre ;
+  - **能力 5 aptitudes** façon Persona (`js/stats5.js`) : Savoir, Persévérance, Courage, Charme (keigo), Habileté, chacune calculée sur ce que tu fais vraiment, avec radar et bandeau RANK UP ;
+  - **週間リーグ Ligue de la semaine** (communauté) : points de la semaine (`js/week.js`), remise à zéro chaque lundi ;
+  - série en danger le soir, « nouveau départ » après une pause, calendrier d'activité, semaine de lancement (7 premiers jours) ;
+  - **集中 Mode blocus** (`js/blocus.js`) : blocs de travail 25/5, 50/10 ou 90/15 pour tes autres cours, Sakura devient la pause (5 cartes, 90 s de conjugaison ou une minute de respiration), pastille visible partout, rituel « quand… alors… » et rappel quotidien à ajouter à l'agenda (.ics ou Google Agenda).
 - **Voix** : voix japonaise native d'Android dans l'app, découpage des longues phrases, dialogues à deux voix, appui long pour écouter lentement, aide pour installer une voix naturelle selon l'appareil.
 - **Mini-jeux** :
   - **活用道場 Katsuyō Dōjō** : conjugaison (N5 → N3) et keigo, en chrono ou en entraînement ; les formes ratées reviennent plus souvent (`js/conj.js`).
