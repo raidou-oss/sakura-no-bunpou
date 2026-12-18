@@ -3925,3 +3925,8 @@ a.q-item:hover { transform: translateX(3px); border-color: var(--cyan); }
 .badge-grid strong { font-size: .9rem; }
 .badge-grid small { font-size: .74rem; color: var(--mist); line-height: 1.3; }
 .badge-grid li.off strong { color: var(--mist); }
+/* Serveur des comptes injoignable (portail) */
+.server-down { margin: 0 0 14px; padding: 14px 16px; background: linear-gradient(100deg, rgba(70, 12, 44, .97), rgba(10, 22, 64, .97)); color: var(--ink); border: 1px solid rgba(255, 107, 149, .5); border-left: 4px solid var(--ko); line-height: 1.5; }
+.server-down p { margin: 0 0 8px; }
+.server-down .btn { margin-top: 4px; }
+.form-extra .btn.primary { margin-top: 10px; }

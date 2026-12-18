@@ -1,10 +1,10 @@
 // 場面 Scènes de keigo : de vrais dialogues (hôtel, bureau, téléphone, entretien…), lus à deux voix,
 // avec des notes sur chaque forme, puis un jeu de rôle où l'on choisit soi-même la bonne réplique.
-import { h, ruby, jr, shuffle, toast } from './util.js?v=20261217131558';
-import * as S from './srs.js?v=20261217131558';
-import { speak, speakLines, stop as stopVoice, supported as voiceOK } from './voice.js?v=20261217131558';
-import { play as sfx } from './sfx.js?v=20261217131558';
-import { burst, celebrate } from './celebrate.js?v=20261217131558';
+import { h, ruby, jr, shuffle, toast } from './util.js?v=20261218124958';
+import * as S from './srs.js?v=20261218124958';
+import { speak, speakLines, stop as stopVoice, supported as voiceOK } from './voice.js?v=20261218124958';
+import { play as sfx } from './sfx.js?v=20261218124958';
+import { burst, celebrate } from './celebrate.js?v=20261218124958';
 
 // Chaque scène : contexte, rôles (A = l'autre, B = toi), répliques [qui, japonais, français, note],
 // et questions de jeu de rôle : à la réplique `at`, trouver la bonne parmi des pièges expliqués.

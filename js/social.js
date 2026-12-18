@@ -1,16 +1,16 @@
 // Pages sociales : profil, communauté, connexion / inscription, rang N5 → N1.
-import { h, $, toast, jr, ruby, reducedMotion } from './util.js?v=20261217131558';
-import * as D from './data.js?v=20261217131558';
-import * as S from './srs.js?v=20261217131558';
-import { wallpaperSVG } from './wallpaper.js?v=20261217131558';
-import * as C from './cloud.js?v=20261217131558';
-import { play } from './sfx.js?v=20261217131558';
-import { computeRank, rankLabel, rankTitle, RANK_NAMES, THRESHOLD, pct as toPct, playerLevel, publicScores, myXp } from './level.js?v=20261217131558';
-import { streakFor, withAura, streakBadge, auraTier, AURAS, nextAura, flame, weekStrip } from './aura.js?v=20261217131558';
+import { h, $, toast, jr, ruby, reducedMotion } from './util.js?v=20261218124958';
+import * as D from './data.js?v=20261218124958';
+import * as S from './srs.js?v=20261218124958';
+import { wallpaperSVG } from './wallpaper.js?v=20261218124958';
+import * as C from './cloud.js?v=20261218124958';
+import { play } from './sfx.js?v=20261218124958';
+import { computeRank, rankLabel, rankTitle, RANK_NAMES, THRESHOLD, pct as toPct, playerLevel, publicScores, myXp } from './level.js?v=20261218124958';
+import { streakFor, withAura, streakBadge, auraTier, AURAS, nextAura, flame, weekStrip } from './aura.js?v=20261218124958';
 // Pour moi, l'XP vient toujours de ma progression locale (la plus à jour) : même Lv partout
 const xpFor = p => (p?.id && p.id === C.currentUser()?.id ? (myXp() ?? p.xp) : p?.xp);
-import { GAMES } from './gamelist.js?v=20261217131558';
-import * as L from './links.js?v=20261217131558';
+import { GAMES } from './gamelist.js?v=20261218124958';
+import * as L from './links.js?v=20261218124958';
 
 const fmtDate = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 const initials = name => (name || '?').slice(0, 2).toUpperCase();
@@ -212,7 +212,7 @@ export async function profilePage(main, id) {
     const reactBox = h('section.glass.react-box');
     const linksBox = me ? linksSection(isMe ? null : p) : null;
     const badges = isMe ? h('div.badges-slot') : null;
-    if (badges) import('./quests.js?v=20261217131558').then(m => badges.replaceWith(m.badgesSection())).catch(() => {});
+    if (badges) import('./quests.js?v=20261218124958').then(m => badges.replaceWith(m.badgesSection())).catch(() => {});
     main.replaceChildren(...[header, stats, isMe ? streakCard() : null, badges, scoresSection(isMe ? publicScores() : p.scores, { mine: isMe }), linksBox, reactBox].filter(Boolean));
 
     if (isMe) {
@@ -273,7 +273,7 @@ async function localProfile(main) {
     h('section.profile-stats',
       h('div.glass.rank-card', rankBlock(r), levelBar(r.xp)),
       h('div.stat-chips', chip(r.xp, 'XP'), streakChip(r.streak), chip(r.learned, 'cartes apprises'))),
-    (() => { const slot = h('div.badges-slot'); import('./quests.js?v=20261217131558').then(m => slot.replaceWith(m.badgesSection())).catch(() => {}); return slot; })(),
+    (() => { const slot = h('div.badges-slot'); import('./quests.js?v=20261218124958').then(m => slot.replaceWith(m.badgesSection())).catch(() => {}); return slot; })(),
     scoresSection(publicScores(), { mine: true }),
     h('section.glass.react-box',
       C.enabled
@@ -424,6 +424,18 @@ export function portalPage(main) {
         h('li', h('span.kanji-pop', { lang: 'ja' }, '仲間'), h('span', 'Ton rang de N5 à N1, ton profil, et des réactions entre élèves.')))),
     slot));
   accountPage(slot, { portal: true });
+  // Serveur des comptes injoignable : on le dit tout de suite, et on peut continuer sans compte
+  C.serverReachable().then(ok => {
+    if (ok || !slot.isConnected) return;
+    slot.prepend(h('div.server-down', { role: 'alert' },
+      h('p', h('strong', 'Le serveur des comptes ne répond pas pour l’instant.'), ' Il est peut-être en pause : la connexion reviendra dès qu’il sera relancé.'),
+      h('p.small', 'En attendant, tu peux réviser et jouer sans compte : ta progression reste sur cet appareil et se fusionnera avec ton compte à ta prochaine connexion.'),
+      guestButton()));
+  });
+}
+/** « Continuer sans compte » : ouvre le site pour cette visite, la progression reste sur l'appareil */
+function guestButton() {
+  return h('button.btn.primary', { type: 'button', onclick: () => { C.setGuest(true); toast('Mode sans compte : ta progression reste sur cet appareil'); location.hash = '#/'; window.dispatchEvent(new Event('hashchange')); } }, 'Continuer sans compte');
 }
 
 /** Pseudo : 2 à 20 caractères, japonais compris (kana, kanji), sans espaces ni symboles à risque */
@@ -475,7 +487,7 @@ export async function accountPage(main, { portal = false } = {}) {
             submit.disabled = false; return;
           }
         } else if (mode === 'login') {
-          await C.signInWithLogin(ident.value.trim(), pass.value);
+          await C.within(C.signInWithLogin(ident.value.trim(), pass.value), 15000, C.SERVER_DOWN);
         } else {
           lastEmail = email.value.trim();
           await C.resetPassword(lastEmail);
@@ -486,6 +498,7 @@ export async function accountPage(main, { portal = false } = {}) {
         toast('Bienvenue !'); if (!portal) location.hash = '#/profil';
       } catch (err) {
         say(err.message); submit.disabled = false;
+        if (err.message === C.SERVER_DOWN) extra.append(guestButton());
         if (/Confirme d’abord/.test(err.message) && mode === 'login' && ident.value.includes('@'))
           extra.append(resendButton('Renvoyer l’e-mail de confirmation', () => C.resendConfirmation(ident.value.trim())));
       }

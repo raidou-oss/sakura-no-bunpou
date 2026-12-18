@@ -1,8 +1,8 @@
 // Comptes en ligne avec Supabase : connexion, profils, photos, réactions, synchro de la progression.
 // Tout est facultatif : sans configuration (js/config.js vide), le site marche en local.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261217131558';
-import * as S from './srs.js?v=20261217131558';
-import { computeRank, publicScores } from './level.js?v=20261217131558';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261218124958';
+import * as S from './srs.js?v=20261218124958';
+import { computeRank, publicScores } from './level.js?v=20261218124958';
 
 export const enabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
@@ -43,10 +43,26 @@ const fetchWithTimeout = (url, opts = {}) => {
 export const within = (p, ms = 12000, msg = 'Le serveur ne répond pas pour l’instant.') =>
   Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
 
+// --- Serveur des comptes injoignable (projet Supabase en pause, réseau coupé…) ------------------------
+export const SERVER_DOWN = 'Le serveur des comptes ne répond pas pour l’instant (il est peut-être en pause). Tu peux continuer sans compte : ta progression reste sur cet appareil et se fusionnera avec ton compte à ta prochaine connexion.';
+/** Le serveur répond-il ? (simple requête, sans passer par le client Supabase et son verrou) */
+export async function serverReachable(ms = 6000) {
+  if (!enabled) return false;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(`${SUPABASE_URL}/auth/v1/health`, { headers: { apikey: SUPABASE_ANON_KEY }, signal: ctl.signal }); return r.status < 500; }
+  catch { return false; }
+  finally { clearTimeout(t); }
+}
+// Mode « sans compte » : le temps de la visite (onglet), le site s'ouvre sans passer par le portail
+const GUEST = 'sakura.guest';
+export const guestMode = () => { try { return sessionStorage.getItem(GUEST) === '1'; } catch { return false; } };
+export function setGuest(on) { try { on ? sessionStorage.setItem(GUEST, '1') : sessionStorage.removeItem(GUEST); } catch {} }
+
 async function sb() {
   if (!enabled) throw new Error('Les comptes ne sont pas encore activés sur ce site.');
   if (!client) {
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm')
+      .catch(() => { throw new Error('Le module des comptes n’a pas pu se charger (bloqueur de publicité ou réseau ?). Recharge la page, ou continue sans compte.'); });
     client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, lock: tabLock },
       global: { fetch: fetchWithTimeout },
@@ -61,6 +77,7 @@ async function sb() {
 const fail = (error, fallback) => {
   if (!error) return;
   const m = error.message || '';
+  if (/Failed to fetch|NetworkError|Load failed|aborted|AbortError|ERR_NAME|network/i.test(m) || error.status === 0 || error.name === 'AuthRetryableFetchError') throw new Error(SERVER_DOWN);
   if (/Invalid login credentials/i.test(m)) throw new Error('Identifiant ou mot de passe incorrect.');
   if (/rate limit|too many|security purposes/i.test(m)) throw new Error('Le site a atteint sa limite d’e-mails pour l’instant (le service gratuit n’en envoie que quelques-uns par heure). Réessaie un peu plus tard, ou demande à l’administrateur du site de désactiver la confirmation par e-mail.');
   if (/Email not confirmed/i.test(m)) throw new Error('Confirme d’abord ton adresse : un e-mail t’a été envoyé.');
@@ -109,6 +126,7 @@ export async function signIn(email, password) {
   const c = await sb();
   const { error } = await c.auth.signInWithPassword({ email, password });
   fail(error);
+  setGuest(false);
 }
 export async function updatePassword(password) {
   const c = await sb();

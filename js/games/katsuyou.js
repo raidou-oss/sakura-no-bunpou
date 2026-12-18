@@ -1,12 +1,12 @@
 // 活用道場 Katsuyō Dōjō : conjugue verbes et adjectifs (N5 → N3) ou passe-les en keigo.
 // Chrono : 90 s, chaque bonne réponse rapporte des points et 2 s ; sans chrono : on prend son temps, la règle s'affiche à chaque fois.
 // Les formes les moins réussies reviennent plus souvent (statistiques gardées avec le compte).
-import { play as sfx } from '../sfx.js?v=20261217131558';
-import { burst } from '../celebrate.js?v=20261217131558';
-import { h, ruby, jr, shuffle, pick, toast, answerRegex, normJa, kanaKeyboardToggle, hitFx, HIT_WORDS, reducedMotion } from '../util.js?v=20261217131558';
-import * as S from '../srs.js?v=20261217131558';
-import { speak, speakBtn } from '../voice.js?v=20261217131558';
-import { VERBS, ADJS, FORMS, LEVEL_FORMS, makeItem, formsFor, keigoItems, groupLabel, plainOf, kanaOf } from '../conj.js?v=20261217131558';
+import { play as sfx } from '../sfx.js?v=20261218124958';
+import { burst } from '../celebrate.js?v=20261218124958';
+import { h, ruby, jr, shuffle, pick, toast, answerRegex, normJa, kanaKeyboardToggle, hitFx, HIT_WORDS, reducedMotion } from '../util.js?v=20261218124958';
+import * as S from '../srs.js?v=20261218124958';
+import { speak, speakBtn } from '../voice.js?v=20261218124958';
+import { VERBS, ADJS, FORMS, LEVEL_FORMS, makeItem, formsFor, keigoItems, groupLabel, plainOf, kanaOf } from '../conj.js?v=20261218124958';
 
 const LEVELS = [['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['keigo', '敬語 Keigo']];
 const TIME = 90, BONUS = 2;

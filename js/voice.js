@@ -4,8 +4,8 @@
 //    Google 日本語 sur Chrome, Kyoko/O-ren sur Apple…).
 // Les textes longs sont découpés en phrases (Chrome coupe au-delà d'une quinzaine de secondes) ; les dialogues
 // alternent deux voix (ou deux timbres s'il n'y a qu'une voix).
-import { h, toast } from './util.js?v=20261217131558';
-import * as S from './srs.js?v=20261217131558';
+import { h, toast } from './util.js?v=20261218124958';
+import * as S from './srs.js?v=20261218124958';
 
 const app = typeof window !== 'undefined' && typeof window.SakuraApp?.speak === 'function' ? window.SakuraApp : null;
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
