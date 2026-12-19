@@ -255,7 +255,7 @@ html.native .native-only{display:flex!important}
 .howto p{margin:6px 0 0;font-size:14px}
 .inbox{border:2px solid var(--red);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;background:var(--bg)}
 .inbox[hidden]{display:none}
-#settings:not([data-ai=anthropic]) .ai-anthropic,#settings:not([data-ai=mistral]) .ai-mistral,#settings:not([data-ai=bridge]) .ai-bridge{display:none}
+#settings:not([data-ai=groq]) .ai-groq,#settings:not([data-ai=anthropic]) .ai-anthropic,#settings:not([data-ai=mistral]) .ai-mistral,#settings:not([data-ai=bridge]) .ai-bridge{display:none}
 .sites{gap:6px}.chk{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;min-height:40px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
 .ideas{background:var(--soft);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;margin-bottom:8px}
 .ideas[hidden]{display:none}
@@ -317,8 +317,13 @@ html.native .native-only{display:flex!important}
     <h3 class="ptitle" style="margin:0">Réglages</h3>
     <div class="native-block sgroup">
       <h4>IA</h4>
-      <label class="f">IA utilisée<select id="c-provider"><option value="bridge">Claude avec mon abonnement (copier-coller)</option><option value="mistral">Mistral (offre gratuite Experiment)</option><option value="anthropic">Claude avec une clé API (payant à l'usage)</option></select></label>
+      <label class="f">IA utilisée<select id="c-provider"><option value="bridge">Claude avec mon abonnement (copier-coller)</option><option value="groq">Groq (gratuit, sans carte bancaire)</option><option value="mistral">Mistral (offre gratuite Experiment)</option><option value="anthropic">Claude avec une clé API (payant à l'usage)</option></select></label>
       <p class="ai-bridge">Sans clé : Postul prépare le texte et ouvre Claude, tu envoies le message toi-même, puis tu copies la réponse de Claude et tu la colles dans Postul.</p>
+      <div class="pgrid ai-groq">
+        <label class="f">Clé API Groq<input id="c-gkey" type="password" placeholder="gsk_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="f">Modèle Groq<select id="c-gmodel"><option value="openai/gpt-oss-120b">GPT-OSS 120B : conseillé</option><option value="openai/gpt-oss-20b">GPT-OSS 20B : plus rapide</option><option value="qwen/qwen3.8-27b">Qwen3 27B</option></select></label>
+      </div>
+      <p class="ai-groq">Clé gratuite sur console.groq.com, sans carte bancaire. Environ 100 requêtes et 200 000 jetons par jour, soit une vingtaine de candidatures : ces plafonds ont changé récemment et peuvent encore bouger.</p>
       <div class="pgrid ai-mistral">
         <label class="f">Clé API Mistral<input id="c-mkey" type="password" placeholder="clé de console.mistral.ai" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <label class="f">Modèle Mistral<select id="c-mmodel"><option value="ministral-14b-latest">Ministral 14B : gratuit, conseillé</option><option value="ministral-8b-latest">Ministral 8B : gratuit, plus rapide</option><option value="mistral-medium-latest">Mistral Medium : offre payante</option><option value="mistral-large-latest">Mistral Large : offre payante</option></select></label>
@@ -637,12 +642,63 @@ async function mistralDirect(prompt) {
   }
   throw new Error(`Mistral : ${last}`);
 }
-// L'IA choisie dans Réglages : Claude ou Mistral
-const useMistral = () => CONF.aiProvider === 'mistral';
+const GROQ_FREE = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];
+async function groqDirect(prompt) {
+  const wanted = CONF.groqModel || GROQ_FREE[0];
+  const models = [wanted, ...GROQ_FREE.filter(m => m !== wanted)];
+  let last = '';
+  for (const model of models) {
+    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${CONF.groqKey}` },
+      body: JSON.stringify({ model, max_tokens: 4000, messages: [{ role: 'user', content: prompt }] })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) return j.choices?.[0]?.message?.content || '';
+    last = j.error?.message || j.message || 'erreur ' + r.status;
+    if (r.status !== 404 && r.status !== 429) break; // clé fausse : inutile d'essayer un autre modèle
+  }
+  throw new Error(`Groq : ${last}`);
+}
+
+// L'IA choisie dans Réglages, puis les autres clés réglées si elle est à court
+const AIS = {
+  groq: { name: 'Groq', key: () => CONF.groqKey, run: groqDirect },
+  mistral: { name: 'Mistral', key: () => CONF.mistralKey, run: mistralDirect },
+  anthropic: { name: 'Claude', key: () => CONF.aiKey, run: claudeDirect },
+  bridge: { name: 'Claude (copier-coller)', key: () => true, run: bridgeAsk },
+};
 const useBridge = () => CONF.aiProvider === 'bridge';
-const aiReady = () => useBridge() || Boolean(useMistral() ? CONF.mistralKey : CONF.aiKey);
-const aiName = () => useMistral() ? 'Mistral' : 'Claude';
-const aiDirect = prompt => useBridge() ? bridgeAsk(prompt) : useMistral() ? mistralDirect(prompt) : claudeDirect(prompt);
+const aiName = () => AIS[CONF.aiProvider]?.name || 'Claude';
+// Celle que tu as choisie d'abord, puis tes autres clés. Le pont reste manuel : jamais en repli automatique.
+function aiChain() {
+  const first = AIS[CONF.aiProvider] ? CONF.aiProvider : 'anthropic';
+  const rest = Object.keys(AIS).filter(k => k !== first && k !== 'bridge' && AIS[k].key());
+  return [first, ...rest].filter(k => AIS[k].key());
+}
+const aiReady = () => aiChain().length > 0;
+let lastAI = null;      // quelle IA a répondu en dernier
+let aiSwitched = null;  // message quand on a dû basculer
+async function aiDirect(prompt) {
+  const chain = aiChain();
+  if (!chain.length) throw new Error('Aucune clé d’IA réglée.');
+  const tried = [];
+  for (const k of chain) {
+    try {
+      const out = await AIS[k].run(prompt);
+      lastAI = AIS[k].name;
+      aiSwitched = tried.length ? `${tried.join(' · ')} → ${AIS[k].name} a pris le relais.` : null;
+      return out;
+    }
+    catch (e) {
+      tried.push(`${AIS[k].name} : ${e.message.replace(/^[^:]+ : /, '')}`);
+      if (e?.name === 'AbortError') break;
+    }
+  }
+  const err = new Error(tried.join(' · '));
+  err.allFailed = true;
+  throw err;
+}
 
 // Pont avec Claude : c'est toi qui envoies le message dans Claude, Postul récupère la réponse que tu colles
 // Ouvre un lien dans TON navigateur (Chrome), avec ta session habituelle
@@ -686,10 +742,10 @@ async function aiText(prompt, onWords) {
 async function generate(p, o, onWords) {
   try {
     const text = await aiText(`${RULES}\n\nPROFIL DU CANDIDAT (JSON) :\n${profileJSON(p)}${styleBlock(p)}\n\nOFFRE :\n${offerText(o)}`, onWords);
-    if (text) return { ...sanitize(extractJson(text), p, o), ai: true };
+    if (text) return { ...sanitize(extractJson(text), p, o), ai: true, by: lastAI, switched: aiSwitched };
   } catch (e) {
-    if (aiReady()) throw e; // ta clé est réglée : on montre l'erreur au lieu d'un CV standard
     console.warn('IA indisponible, CV standard', e);
+    return { ...fallback(p, o), ai: false, aiNote: e.message };
   }
   return { ...fallback(p, o), ai: false };
 }
@@ -1028,7 +1084,7 @@ function renderNote(warns = noteWarns, total = noteTotal) {
   const w = $('#warn'); const parts = [];
   if (S.profile.isExample) parts.push(`<span>Profil d'exemple (Camille)</span><button class="btn ghost sm" id="b-goprof">Mettre le mien</button>`);
   if (siteLoading) parts.push(`<span>Lecture des offres sur ${esc(siteLoading)}…</span>`);
-  if (NATIVE && !backend && !aiReady()) parts.push(`<span>Ajoute ta clé d'IA (Mistral gratuit ou Claude) pour que l'IA écrive tes candidatures.</span><button class="btn ghost sm" id="b-goconf">Réglages</button>`);
+  if (NATIVE && !backend && !aiReady()) parts.push(`<span>Ajoute ta clé d'IA (Groq ou Mistral, gratuites) pour que l'IA écrive tes candidatures. Sans clé, Postul sort un CV standard tiré de ton profil.</span><button class="btn ghost sm" id="b-goconf">Réglages</button>`);
   if (warns.length) parts.push(`<span>${warns.map(esc).join(' · ')}</span>`);
   w.innerHTML = parts.join(''); w.hidden = !parts.length;
   $('#b-goprof')?.addEventListener('click', () => go('profil'));
@@ -1198,7 +1254,8 @@ function renderReview() {
   if (!rv) return;
   const d = rv.draft;
   $$('#review .tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === rv.tab)));
-  $('#rv-ai').textContent = d.ai ? 'Rédigé par l’IA à partir de ton profil, pour cette offre.' : 'CV et lettre standard, tirés du profil (IA indisponible).';
+  $('#rv-ai').textContent = d.ai ? `Rédigé par ${d.by || 'l’IA'} à partir de ton profil, pour cette offre.${d.switched ? ' ' + d.switched : ''}`
+    : 'CV et lettre standard, tirés du profil.' + (d.aiNote ? ` IA indisponible — ${d.aiNote}` : ' Aucune IA réglée.');
   const pane = $('#rv-doc');
   if (rv.tab === 'cv') pane.innerHTML = cvHTML(S.profile, d.cv);
   else if (rv.tab === 'lettre') {
@@ -1242,7 +1299,7 @@ async function reviseDemo(p, o, draft, msg, history) {
   const past = history.slice(-6).map(h => `${h.role === 'user' ? 'Candidat' : 'IA'} : ${h.text}`).join('\n');
   const prompt = `${REVISE_RULES}\n\nPROFIL DU CANDIDAT (JSON) :\n${profileJSON(p)}${styleBlock(p)}\n\nOFFRE :\n${offerText(o)}\n\nCANDIDATURE ACTUELLE (JSON) :\n${JSON.stringify({ cv: draft.cv, lettre: draft.lettre, email: draft.email })}${past ? `\n\nÉCHANGES PRÉCÉDENTS :\n${past}` : ''}\n\nDEMANDE DU CANDIDAT : ${msg}`;
   const text = await aiText(prompt);
-  if (!text) throw new Error(NATIVE ? "ajoute ta clé d’IA (Mistral ou Claude) dans Profil → Réglages" : "l'IA n'est pas disponible ici");
+  if (!text) throw new Error(NATIVE ? "ajoute ta clé d’IA (Groq, Mistral ou Claude) dans Profil → Réglages" : "l'IA n'est pas disponible ici");
   const out = extractJson(text);
   return { draft: sanitize(out, p, o), reply: out.reponse || 'Retouche faite.' };
 }
@@ -1805,7 +1862,7 @@ $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg')
 $$('.tabs button').forEach(b => b.addEventListener('click', () => { docTab = b.dataset.t; renderDoc(); }));
 
 $('#b-addexp').addEventListener('click', () => addRep('exp'));
-const CFIELDS = { url: 'c-url', token: 'c-token', aiProvider: 'c-provider', mistralKey: 'c-mkey', mistralModel: 'c-mmodel', aiKey: 'c-aikey', aiModel: 'c-model', ftId: 'c-ftid', ftSecret: 'c-ftsecret', azId: 'c-azid', azKey: 'c-azkey' };
+const CFIELDS = { url: 'c-url', token: 'c-token', aiProvider: 'c-provider', groqKey: 'c-gkey', groqModel: 'c-gmodel', mistralKey: 'c-mkey', mistralModel: 'c-mmodel', aiKey: 'c-aikey', aiModel: 'c-model', ftId: 'c-ftid', ftSecret: 'c-ftsecret', azId: 'c-azid', azKey: 'c-azkey' };
 for (const [k, id] of Object.entries(CFIELDS)) if (CONF[k]) $('#' + id).value = CONF[k];
 $('#c-autoweb').checked = S.autoWeb !== false;
 $('#settings').dataset.ai = $('#c-provider').value;
@@ -1825,7 +1882,7 @@ $('#b-conf').addEventListener('click', async () => {
   if (url) notes.push(!backend ? 'Serveur injoignable : vérifie l’adresse et le Wi-Fi.' : authOk ? 'Connecté au serveur Postul.' : 'Serveur trouvé, mais le code d’accès est faux.');
   if (!backend && useBridge()) notes.push('Mode Claude avec ton abonnement : Postul ouvrira Claude à chaque rédaction.');
   else if (!backend && aiReady()) {
-    try { await aiDirect('Réponds seulement : OK'); notes.push(`Clé ${aiName()} valide.`); }
+    try { await aiDirect('Réponds seulement : OK'); notes.push(aiSwitched ? `${aiSwitched} Candidatures assurées.` : `Clé ${lastAI || aiName()} valide.`); }
     catch (e) { notes.push(e.message); }
   }
   if (!backend && localSources()) notes.push(noteWarns.length ? noteWarns.join(' · ') : 'Offres réelles chargées.');
@@ -1844,7 +1901,7 @@ $('#b-ideas').addEventListener('click', async () => {
     let text;
     if (backend) text = (await post('api/ideas', { profile: p, target })).text;
     else text = await aiText(`${IDEAS_RULES}\n\nPROFIL (JSON) :\n${profileJSON(p)}\n\nMÉTIER VISÉ : ${target || 'non précisé'}`);
-    if (!text) throw new Error(NATIVE ? 'ajoute ta clé d’IA (Mistral ou Claude) dans Réglages' : "l'IA n'est pas disponible ici");
+    if (!text) throw new Error(NATIVE ? 'ajoute ta clé d’IA (Groq, Mistral ou Claude) dans Réglages' : "l'IA n'est pas disponible ici");
     box.textContent = text.trim();
   } catch (e) { box.textContent = 'Impossible : ' + e.message; }
   btn.disabled = false;
@@ -1869,7 +1926,7 @@ async function parseText() {
       const j = await r.json(); if (!r.ok) throw new Error(j.error); p = j.profile;
     } else {
       const out = await aiText(`${PARSE_RULES}\n\nTEXTE DU CV :\n${text.slice(0, 12000)}`);
-      if (!out) throw new Error(NATIVE ? 'Ajoute ta clé d’IA (Mistral ou Claude) dans Réglages (plus bas).' : "L'IA n'est pas disponible ici.");
+      if (!out) throw new Error(NATIVE ? 'Ajoute ta clé d’IA (Groq, Mistral ou Claude) dans Réglages (plus bas).' : "L'IA n'est pas disponible ici.");
       p = extractJson(out);
     }
     p.experiences = Array.isArray(p.experiences) ? p.experiences : [];
